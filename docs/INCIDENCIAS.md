@@ -57,8 +57,10 @@ ejecutó el agente.
 
 - Descripción: sin Unity Catalog, Spark OSS con metastore Hive no aplica permisos.
 - Impacto: la seguridad se demuestra con vistas restringidas y metadatos, con una sola identidad.
-- Mitigación: vistas por rol, comentarios, propiedades de tabla y linaje (F08); el intento real de
-  `GRANT` se registra con su error.
+- Mitigación: vistas por rol, comentarios, propiedades de tabla y linaje (F08). Intento real de
+  `GRANT SELECT ON TABLE wn_gold.vw_caster_equipo_anio TO \`caster\`` (Observado, F08):
+  `ParseException: [INVALID_STATEMENT_OR_CLAUSE] The statement or clause: GRANT is not valid.
+  SQLSTATE: 42601` (`docs/evidencias/F08/seguridad_gobierno.md`).
 - Mejora futura: Unity Catalog OSS o Databricks.
 
 ## LIM-04 — Spark local en Docker en lugar de Azure Databricks
