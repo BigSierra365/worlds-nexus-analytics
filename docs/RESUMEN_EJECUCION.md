@@ -11,3 +11,4 @@ Estado: Parcialmente acreditado — registro de la ejecución del prompt 2 (una 
 | F04 Silver + calidad | Acreditado | #6 | C.2, C.6, E.1, E.2; C.3, H.3 (parciales) | Reglas probadas con casos construidos |
 | F05 Gold + marts | Acreditado | #7 | #1, C.3, C.4, C.5; D.2 (parcial) | Victorias de campeones estimadas |
 | F07 Orquestación | Acreditado | #8 | F.1–F.4, H.2; F.5 (parcial) | No es Lakeflow Jobs; programación documentada |
+| F06 Carga incremental | Acreditado | #9 | D.1, D.2, D.3, E.1 | Segunda carga preparada; INC-05 recuperada con RESTORE |

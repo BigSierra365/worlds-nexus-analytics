@@ -188,6 +188,29 @@ def test_silver_merge_idempotente_y_correccion(spark, tmp_path):
     r2 = silver.construir_silver(spark, cfg, "sample", "e2", [2020])
     assert r2["equipo_anio"] == {"operacion": "merge", "insertadas": 0, "actualizadas": 0}
     assert spark.table("wn_test_s_silver.equipo_anio").count() == 8
+    version_antes = spark.sql("DESCRIBE HISTORY wn_test_s_silver.equipo_anio").first()["version"]
+    # fichero corregido: mismo nombre, un valor distinto -> 1 fila actualizada, 0 insertadas
+    import shutil
+    origen = next(f.ruta for f in ficheros if f.entidad == "teams")
+    lineas = origen.read_bytes().decode("utf-8").split("\n")
+    campos = lineas[1].split(",")
+    campos[5] = str(int(campos[5]) + 1)  # K + 1
+    lineas[1] = ",".join(campos)
+    corr = tmp_path / "entrada" / "teams" / origen.name
+    corr.parent.mkdir(parents=True)
+    corr.write_bytes("\n".join(lineas).encode("utf-8"))
+    shutil.copyfile(next(f.ruta for f in ficheros if f.entidad == "champions"),
+                    tmp_path / "entrada" / "champions_2020_main_event.csv")
+    nuevos = wio.descubrir_ficheros(cfg, "sample", None, entrada=tmp_path / "entrada")
+    b = bronze.ingerir(spark, cfg, "sample", nuevos, "e3")
+    assert len(b.cargados) == 1 and len(b.omitidos) == 1  # solo el corregido es nuevo
+    r3 = silver.construir_silver(spark, cfg, "sample", "e3", [2020])
+    assert r3["equipo_anio"] == {"operacion": "merge", "insertadas": 0, "actualizadas": 1}
+    # time travel: la versión anterior conserva el valor original
+    t = "wn_test_s_silver.equipo_anio"
+    k_ahora = spark.sql(f"SELECT sum(kills) s FROM {t}").first()["s"]
+    k_antes = spark.sql(f"SELECT sum(kills) s FROM {t} VERSION AS OF {version_antes}").first()["s"]
+    assert k_ahora == k_antes + 1
 
 
 # --- gold: Wilson -------------------------------------------------------------------------------

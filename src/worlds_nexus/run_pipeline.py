@@ -82,7 +82,11 @@ def _tarea(nombre: str, spark, cfg: dict, args, id_ejec: str, log) -> dict:
     if nombre == "ingesta_bronze":
         ficheros = wio.descubrir_ficheros(cfg, ds, args.lista_anios)
         if args.entrada:
-            ficheros += wio.descubrir_ficheros(cfg, ds, args.lista_anios, entrada=args.entrada)
+            # La carpeta de entrada sustituye a los ficheros del dataset con el mismo nombre
+            # (fichero corregido) y no se filtra por años (puede traer años nuevos).
+            extra = wio.descubrir_ficheros(cfg, ds, None, entrada=args.entrada)
+            nombres_extra = {f.nombre for f in extra}
+            ficheros = [f for f in ficheros if f.nombre not in nombres_extra] + extra
         res = bronze.ingerir(spark, cfg, ds, ficheros, id_ejec)
         log.info("ingesta_bronze: %d ficheros cargados, %d omitidos (ya cargados), %d filas",
                  len(res.cargados), len(res.omitidos), res.filas_escritas)

@@ -92,3 +92,18 @@ ejecutó el agente.
   (`docs/evidencias/F07/run_tras_inc04.md`).
 - Estado: Resuelta.
 - Evidencia: `docs/evidencias/F07/run_reintento.md` (síntoma) y `run_tras_inc04.md` (verificación).
+
+## INC-05 — El notebook de la carga incremental falló después de aplicar las cargas
+
+- Fase / fecha: F06, 2026-12-03 (Observado).
+- Síntoma (literal, recortado): `ParseException` en
+  `spark.sql("SELECT version, operation, ... FROM (DESCRIBE HISTORY wn_silver.equipo_anio)")`.
+- Causa: confirmada — Spark SQL no admite `DESCRIBE HISTORY` como subconsulta. Para entonces el
+  notebook ya había ejecutado las cargas 2a y 2b, así que repetirlo no partiría del estado inicial.
+- Solución aplicada: `RESTORE TABLE ... TO VERSION AS OF` de bronze (v1), silver (v0) y hechos de
+  gold (v0) a su estado tras la carga inicial; las consultas de historial pasan a
+  `spark.sql("DESCRIBE HISTORY t").selectExpr(...)`; nueva ejecución completa del notebook.
+- Verificación: tras el RESTORE, 96/600 filas en cada capa (`docs/evidencias/F06/restore_inc05.md`);
+  segunda ejecución del notebook sin errores (`docs/evidencias/F06/carga_incremental.md`). El
+  historial Delta muestra la versión `RESTORE` entre las dos cargas.
+- Estado: Resuelta.
