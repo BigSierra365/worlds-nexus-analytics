@@ -1,4 +1,4 @@
-Estado: Parcialmente acreditado — se añaden decisiones al cerrar cada fase
+Estado: Acreditado — decisiones D-01 a D-18 tomadas durante F00–F09
 
 # Decisiones (ADR breves)
 
