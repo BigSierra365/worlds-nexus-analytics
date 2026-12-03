@@ -10,7 +10,7 @@ Estados permitidos: `Acreditado` · `Parcialmente acreditado` · `No demostrado`
 | # | Punto del enunciado | Cómo se cubre en Worlds Nexus | Fase | Estado | Evidencia | Límite |
 |---|---|---|---|---|---|---|
 | 1 | Escenario: caso de negocio pequeño, datos reales/públicos/sintéticos; *data mart* con mínimo 3 marts | Analítica de Worlds de LoL 2020–2026 para analistas/casters; 4 marts | F05 | Pendiente | | |
-| 2 | Restricciones: Databricks previsto; sin secretos; costes y parada de recursos | `DECISIONES_ENTORNO.md` + `COMPARATIVA.md`; `.env` ignorado; procedimiento de parada (`docker compose stop`) | F01, F11 | Pendiente | | LIM-04 |
+| 2 | Restricciones: Databricks previsto; sin secretos; costes y parada de recursos | `DECISIONES_ENTORNO.md` + `COMPARATIVA.md`; `.env` ignorado; procedimiento de parada (`docker compose stop`) | F01, F11 | Parcialmente acreditado | docs/DECISIONES_ENTORNO.md; docs/COMPARATIVA.md; docs/INCIDENCIAS.md (LIM-04) | LIM-04; se cierra en F11 |
 | 3 | Al menos un bloque A–H con requisitos y pruebas | Se implementan A–H (tabla siguiente) | todas | Pendiente | | |
 | 11 | Diagrama de arquitectura coherente con lo implementado | `docs/arquitectura.png` (+ mermaid en README) | F11 | Pendiente | | |
 | 12 | Todo en GitHub con estructura orientativa | Repo público `worlds-nexus-analytics` (estructura en README) | F00 | Parcialmente acreditado | docs/evidencias/F00/arbol.md; PR de F00 | Estructura completa al cerrar F11 |
@@ -26,7 +26,7 @@ Estados permitidos: `Acreditado` · `Parcialmente acreditado` · `No demostrado`
 
 | Bloque | Requisito esencial del enunciado | Implementación | Fase | Estado | Evidencia | Límite |
 |---|---|---|---|---|---|---|
-| A | Cómputo justificado | Spark Standalone 1 master + 3 workers; recursos por app; comparación con SQL warehouse/serverless/job compute | F01 | Pendiente | | |
+| A | Cómputo justificado | Spark Standalone 1 master + 3 workers; recursos por app; comparación con SQL warehouse/serverless/job compute | F01 | Acreditado | notebooks/00_entorno.ipynb; docs/evidencias/F01/; docs/DECISIONES_ENTORNO.md; docs/COMPARATIVA.md; f01-01-master-ui.png | Workers en contenedores, no máquinas físicas |
 | A | Catálogos, esquemas y tablas; convenciones; ≥1 tabla y vista; managed vs external | `wn_bronze/silver/gold/ops`; bronze externa, resto managed; `vw_*` | F02 | Pendiente | | Hive ≠ Unity Catalog |
 | A | Mostrar qué se creó, cómo se accede y por qué | `SHOW DATABASES/TABLES`, `DESCRIBE EXTENDED` guardados | F02 | Pendiente | | |
 | B | ≥2 medidas de seguridad/gobierno con demostración verificable | (1) vistas restringidas por rol (columnas/filas); (2) `COMMENT` en tablas y columnas; (3) `TBLPROPERTIES` owner/etiquetas/clasificación; (4) tabla de linaje; (5) intento real de `GRANT` con error capturado | F08 | Pendiente | | LIM-03 (una sola identidad) |
