@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "concentracion",
   "position": {
-    "x": 24,
-    "y": 156,
+    "x": 16,
+    "y": 182,
     "z": 1600,
-    "height": 300,
-    "width": 612,
+    "height": 270,
+    "width": 619,
     "tabOrder": 500
   },
   "visual": {

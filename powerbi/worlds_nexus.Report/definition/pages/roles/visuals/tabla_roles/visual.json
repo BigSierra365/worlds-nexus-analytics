@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "tabla_roles",
   "position": {
-    "x": 24,
-    "y": 464,
+    "x": 16,
+    "y": 462,
     "z": 1800,
-    "height": 220,
-    "width": 1232,
+    "height": 224,
+    "width": 1248,
     "tabOrder": 700
   },
   "visual": {

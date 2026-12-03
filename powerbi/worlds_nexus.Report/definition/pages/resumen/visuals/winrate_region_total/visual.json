@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "winrate_region_total",
   "position": {
-    "x": 24,
-    "y": 508,
+    "x": 16,
+    "y": 428,
     "z": 2000,
-    "height": 176,
-    "width": 612,
+    "height": 258,
+    "width": 619,
     "tabOrder": 900
   },
   "visual": {

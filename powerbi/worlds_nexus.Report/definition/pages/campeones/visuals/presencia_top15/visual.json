@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "presencia_top15",
   "position": {
-    "x": 24,
-    "y": 156,
+    "x": 16,
+    "y": 182,
     "z": 2000,
-    "height": 528,
-    "width": 612,
+    "height": 310,
+    "width": 619,
     "tabOrder": 900
   },
   "visual": {

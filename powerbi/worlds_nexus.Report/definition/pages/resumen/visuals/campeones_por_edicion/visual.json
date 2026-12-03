@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "campeones_por_edicion",
   "position": {
-    "x": 644,
-    "y": 196,
+    "x": 645,
+    "y": 182,
     "z": 1900,
-    "height": 300,
-    "width": 612,
+    "height": 236,
+    "width": 619,
     "tabOrder": 800
   },
   "visual": {

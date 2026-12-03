@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "tabla_campeones",
   "position": {
-    "x": 644,
-    "y": 464,
+    "x": 16,
+    "y": 502,
     "z": 2200,
-    "height": 220,
-    "width": 612,
+    "height": 184,
+    "width": 1248,
     "tabOrder": 1100
   },
   "visual": {

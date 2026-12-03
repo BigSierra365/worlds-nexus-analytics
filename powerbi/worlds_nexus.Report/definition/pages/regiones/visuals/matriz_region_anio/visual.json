@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "matriz_region_anio",
   "position": {
-    "x": 24,
-    "y": 156,
+    "x": 16,
+    "y": 182,
     "z": 1600,
-    "height": 528,
-    "width": 760,
+    "height": 504,
+    "width": 660,
     "tabOrder": 500
   },
   "visual": {

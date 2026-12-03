@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "tabla_equipos",
   "position": {
-    "x": 644,
-    "y": 426,
+    "x": 645,
+    "y": 439,
     "z": 2200,
-    "height": 258,
-    "width": 612,
+    "height": 247,
+    "width": 619,
     "tabOrder": 1100
   },
   "visual": {

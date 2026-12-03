@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "oro_vs_winrate",
   "position": {
-    "x": 644,
-    "y": 156,
+    "x": 645,
+    "y": 182,
     "z": 2100,
-    "height": 262,
-    "width": 612,
+    "height": 247,
+    "width": 619,
     "tabOrder": 1000
   },
   "visual": {

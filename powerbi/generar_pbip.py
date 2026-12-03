@@ -708,6 +708,26 @@ def tema() -> dict:
 
 V_SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json"
 ANCHO, ALTO = 1280, 720
+# Rejilla: margen 16, separación 10. Cabecera hasta y=80, fila de filtros/KPI y=84..172,
+# contenido y=182..686 y pie y=690..718.
+MX, GAP = 16, 10
+UTIL = ANCHO - 2 * MX
+Y_FILA, H_FILA = 84, 88
+Y_CONT, Y_FIN = 182, 686
+H_CONT = Y_FIN - Y_CONT
+MITAD = (UTIL - GAP) // 2
+X_DER = MX + MITAD + GAP
+
+
+def fila(n: int) -> list[tuple[int, int]]:
+    """Reparte el ancho útil en n huecos iguales (x, ancho) sin dejar píxeles sueltos."""
+    libre = UTIL - GAP * (n - 1)
+    res, x = [], MX
+    for i in range(n):
+        w = libre // n + (1 if i < libre % n else 0)
+        res.append((x, w))
+        x += w + GAP
+    return res
 
 
 def col(entidad: str, prop: str) -> dict:
@@ -1045,10 +1065,10 @@ def filtro_topn(nombre: str, entidad: str, columna: str, medida: dict, n: int) -
 def cabecera(p: Pagina, paginas_nav: bool = True) -> None:
     p.add(
         "cabecera",
-        24,
-        14,
-        760,
-        62,
+        MX,
+        4,
+        650,
+        76,
         texto(
             [
                 [("WORLDS NEXUS  ·  WORLDS DE LEAGUE OF LEGENDS 2020–2026", st(9, DORADO, True))],
@@ -1059,10 +1079,10 @@ def cabecera(p: Pagina, paginas_nav: bool = True) -> None:
     if paginas_nav:
         p.add(
             "navegacion",
-            792,
-            24,
-            464,
-            36,
+            676,
+            22,
+            ANCHO - MX - 676,
+            40,
             {
                 "visualType": "pageNavigator",
                 "visualContainerObjects": contenedor(None, alt="Navegación entre páginas"),
@@ -1071,10 +1091,10 @@ def cabecera(p: Pagina, paginas_nav: bool = True) -> None:
         )
     p.add(
         "pie",
-        24,
-        692,
-        1232,
-        22,
+        MX,
+        690,
+        UTIL,
+        28,
         texto(
             [
                 [
@@ -1110,14 +1130,14 @@ def pagina_resumen() -> Pagina:
         ("Equipos participantes", "Equipos distintos"),
         ("Campeones distintos", "Campeones distintos"),
     ]
-    for i, (m, etiqueta) in enumerate(kpis):
-        p.add(f"kpi_{i + 1}", 24 + i * 310, 88, 302, 96, tarjeta(M[m], etiqueta))
+    for i, ((m, etiqueta), (x, w)) in enumerate(zip(kpis, fila(4), strict=True)):
+        p.add(f"kpi_{i + 1}", x, Y_FILA, w, H_FILA, tarjeta(M[m], etiqueta))
     p.add(
         "partidas_por_edicion",
-        24,
-        196,
-        612,
-        300,
+        MX,
+        Y_CONT,
+        MITAD,
+        236,
         barras(
             "clusteredColumnChart",
             ANIO,
@@ -1132,10 +1152,10 @@ def pagina_resumen() -> Pagina:
     )
     p.add(
         "campeones_por_edicion",
-        644,
-        196,
-        612,
-        300,
+        X_DER,
+        Y_CONT,
+        MITAD,
+        236,
         lineas(
             ANIO,
             M["Campeones por edición"],
@@ -1148,10 +1168,10 @@ def pagina_resumen() -> Pagina:
     )
     p.add(
         "winrate_region_total",
-        24,
-        508,
-        612,
-        176,
+        MX,
+        Y_CONT + 246,
+        MITAD,
+        H_CONT - 246,
         barras(
             "clusteredBarChart",
             REGION,
@@ -1171,10 +1191,10 @@ def pagina_resumen() -> Pagina:
     )
     p.add(
         "como_leer",
-        644,
-        508,
-        612,
-        176,
+        X_DER,
+        Y_CONT + 246,
+        MITAD,
+        H_CONT - 246,
         {
             **texto(
                 [
@@ -1221,22 +1241,37 @@ def pagina_equipos() -> Pagina:
         "equipos", "Equipos", "Winrate e intervalos recalculados con el año y la región elegidos."
     )
     cabecera(p)
-    p.add("seg_anio", 24, 88, 200, 56, segmentador(ANIO, "Año", "anio", ULTIMO_ANIO))
-    p.add("seg_region", 232, 88, 200, 56, segmentador(REGION, "Región", "region"))
+    huecos = fila(6)
+    p.add(
+        "seg_anio",
+        huecos[0][0],
+        Y_FILA,
+        huecos[0][1],
+        H_FILA,
+        segmentador(ANIO, "Año", "anio", ULTIMO_ANIO),
+    )
+    p.add(
+        "seg_region",
+        huecos[1][0],
+        Y_FILA,
+        huecos[1][1],
+        H_FILA,
+        segmentador(REGION, "Región", "region"),
+    )
     kpis = [
         ("Equipos participantes", "Equipos"),
         ("Total partidas", "Partidas"),
         ("Kills por partida", "Kills por partida"),
         ("Duración media (min)", "Duración media (min)"),
     ]
-    for i, (m, etiqueta) in enumerate(kpis):
-        p.add(f"kpi_{i + 1}", 440 + i * 206, 88, 198, 56, tarjeta(M[m], etiqueta))
+    for i, ((m, etiqueta), (x, w)) in enumerate(zip(kpis, huecos[2:], strict=True)):
+        p.add(f"kpi_{i + 1}", x, Y_FILA, w, H_FILA, tarjeta(M[m], etiqueta))
     p.add(
         "winrate_equipo",
-        24,
-        156,
-        612,
-        528,
+        MX,
+        Y_CONT,
+        MITAD,
+        H_CONT,
         barras(
             "clusteredBarChart",
             EQUIPO,
@@ -1257,10 +1292,10 @@ def pagina_equipos() -> Pagina:
     )
     p.add(
         "oro_vs_winrate",
-        644,
-        156,
-        612,
-        262,
+        X_DER,
+        Y_CONT,
+        MITAD,
+        (H_CONT - GAP) // 2,
         {
             "visualType": "scatterChart",
             "query": {
@@ -1289,10 +1324,10 @@ def pagina_equipos() -> Pagina:
     )
     p.add(
         "tabla_equipos",
-        644,
-        426,
-        612,
-        258,
+        X_DER,
+        Y_CONT + (H_CONT - GAP) // 2 + GAP,
+        MITAD,
+        H_CONT - (H_CONT - GAP) // 2 - GAP,
         tabla(
             [
                 (EQUIPO, "Equipo"),
@@ -1316,22 +1351,32 @@ def pagina_campeones() -> Pagina:
         "campeones", "Campeones", "Presencia = partidas en que el campeón fue elegido o baneado."
     )
     cabecera(p)
-    p.add("seg_anio", 24, 88, 200, 56, segmentador(ANIO, "Año", "anio", ULTIMO_ANIO))
-    p.add("seg_rol", 232, 88, 200, 56, segmentador(NOMBRE_ROL, "Rol", "rol"))
+    huecos = fila(6)
+    p.add(
+        "seg_anio",
+        huecos[0][0],
+        Y_FILA,
+        huecos[0][1],
+        H_FILA,
+        segmentador(ANIO, "Año", "anio", ULTIMO_ANIO),
+    )
+    p.add(
+        "seg_rol", huecos[1][0], Y_FILA, huecos[1][1], H_FILA, segmentador(NOMBRE_ROL, "Rol", "rol")
+    )
     kpis = [
         ("Campeones distintos", "Campeones distintos"),
         ("Partidas de campeón", "Selecciones"),
         ("Presencia (%)", "Presencia máxima"),
         ("Ban rate (%)", "Ban máximo"),
     ]
-    for i, (m, etiqueta) in enumerate(kpis):
-        p.add(f"kpi_{i + 1}", 440 + i * 206, 88, 198, 56, tarjeta(M[m], etiqueta))
+    for i, ((m, etiqueta), (x, w)) in enumerate(zip(kpis, huecos[2:], strict=True)):
+        p.add(f"kpi_{i + 1}", x, Y_FILA, w, H_FILA, tarjeta(M[m], etiqueta))
     p.add(
         "presencia_top15",
-        24,
-        156,
-        612,
-        528,
+        MX,
+        Y_CONT,
+        MITAD,
+        310,
         barras(
             "clusteredBarChart",
             CAMPEON,
@@ -1347,10 +1392,10 @@ def pagina_campeones() -> Pagina:
     )
     p.add(
         "winrate_top15",
-        644,
-        156,
-        612,
-        300,
+        X_DER,
+        Y_CONT,
+        MITAD,
+        310,
         barras(
             "clusteredBarChart",
             CAMPEON,
@@ -1374,10 +1419,10 @@ def pagina_campeones() -> Pagina:
     )
     p.add(
         "tabla_campeones",
-        644,
-        464,
-        612,
-        220,
+        MX,
+        Y_CONT + 320,
+        UTIL,
+        H_CONT - 320,
         tabla(
             [
                 (CAMPEON, "Campeón"),
@@ -1432,13 +1477,14 @@ def pagina_roles() -> Pagina:
             "howCreated": "User",
         }
     )
-    p.add("seg_rol", 24, 88, 200, 56, segmentador(NOMBRE_ROL, "Rol", "rol"))
+    (x0, w0), (x1, _), *_ = fila(4)
+    p.add("seg_rol", x0, Y_FILA, w0, H_FILA, segmentador(NOMBRE_ROL, "Rol", "rol"))
     p.add(
         "nota_roles",
-        232,
-        88,
-        1024,
-        56,
+        x1,
+        Y_FILA + 22,
+        ANCHO - MX - x1,
+        H_FILA - 22,
         texto(
             [
                 [
@@ -1453,10 +1499,10 @@ def pagina_roles() -> Pagina:
     )
     p.add(
         "concentracion",
-        24,
-        156,
-        612,
-        300,
+        MX,
+        Y_CONT,
+        MITAD,
+        270,
         lineas(
             ANIO,
             M["Concentración top 3 (%)"],
@@ -1468,10 +1514,10 @@ def pagina_roles() -> Pagina:
     )
     p.add(
         "kda",
-        644,
-        156,
-        612,
-        300,
+        X_DER,
+        Y_CONT,
+        MITAD,
+        270,
         lineas(
             ANIO,
             M["KDA ponderado"],
@@ -1484,10 +1530,10 @@ def pagina_roles() -> Pagina:
     mr = "mart_rol_anio"
     p.add(
         "tabla_roles",
-        24,
-        464,
-        1232,
-        220,
+        MX,
+        Y_CONT + 280,
+        UTIL,
+        H_CONT - 280,
         tabla(
             [
                 (ANIO, "Año"),
@@ -1513,13 +1559,14 @@ def pagina_regiones() -> Pagina:
         "La matriz muestra todas las ediciones; el año solo filtra la parte derecha.",
     )
     cabecera(p)
-    p.add("seg_anio", 24, 88, 200, 56, segmentador(ANIO, "Año", "anio", ULTIMO_ANIO))
+    (x0, w0), (x1, _), *_ = fila(4)
+    p.add("seg_anio", x0, Y_FILA, w0, H_FILA, segmentador(ANIO, "Año", "anio", ULTIMO_ANIO))
     p.add(
         "nota_regiones",
-        232,
-        88,
-        1024,
-        56,
+        x1,
+        Y_FILA + 22,
+        ANCHO - MX - x1,
+        H_FILA - 22,
         texto(
             [
                 [
@@ -1535,10 +1582,10 @@ def pagina_regiones() -> Pagina:
     winrate = M["Winrate (%)"]
     p.add(
         "matriz_region_anio",
-        24,
-        156,
-        760,
-        528,
+        MX,
+        Y_CONT,
+        660,
+        H_CONT,
         {
             "visualType": "pivotTable",
             "query": {
@@ -1606,10 +1653,10 @@ def pagina_regiones() -> Pagina:
     )
     p.add(
         "winrate_region",
-        792,
-        156,
-        464,
-        300,
+        MX + 670,
+        Y_CONT,
+        UTIL - 670,
+        250,
         barras(
             "clusteredBarChart",
             REGION,
@@ -1629,10 +1676,10 @@ def pagina_regiones() -> Pagina:
     )
     p.add(
         "tabla_regiones",
-        792,
-        464,
-        464,
-        220,
+        MX + 670,
+        Y_CONT + 260,
+        UTIL - 670,
+        H_CONT - 260,
         tabla(
             [
                 (REGION, "Región"),
@@ -1659,10 +1706,10 @@ def pagina_acerca() -> Pagina:
     h = lambda s: [(s, st(12, DORADO, True, "Segoe UI Semibold"))]  # noqa: E731
     p.add(
         "metodologia",
-        24,
-        88,
-        612,
-        596,
+        MX,
+        Y_FILA,
+        MITAD,
+        Y_FIN - Y_FILA,
         {
             **texto(
                 [
@@ -1697,10 +1744,10 @@ def pagina_acerca() -> Pagina:
     )
     p.add(
         "limites",
-        644,
-        88,
-        612,
-        596,
+        X_DER,
+        Y_FILA,
+        MITAD,
+        Y_FIN - Y_FILA,
         {
             **texto(
                 [

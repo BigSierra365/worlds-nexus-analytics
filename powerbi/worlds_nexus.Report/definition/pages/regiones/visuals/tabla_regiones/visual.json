@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "tabla_regiones",
   "position": {
-    "x": 792,
-    "y": 464,
+    "x": 686,
+    "y": 442,
     "z": 1800,
-    "height": 220,
-    "width": 464,
+    "height": 244,
+    "width": 578,
     "tabOrder": 700
   },
   "visual": {

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "nota_regiones",
   "position": {
-    "x": 232,
-    "y": 88,
+    "x": 331,
+    "y": 106,
     "z": 1500,
-    "height": 56,
-    "width": 1024,
+    "height": 66,
+    "width": 933,
     "tabOrder": 400
   },
   "visual": {
