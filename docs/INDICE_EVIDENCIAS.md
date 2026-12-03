@@ -1,0 +1,55 @@
+Estado: Parcialmente acreditado — se actualiza al cerrar cada fase
+
+# Índice de evidencias — Práctica 17 (DP-750)
+
+Fuente: enunciado *Práctica 17 - Proyecto Final DP-750*, puntos 1–19. Cada fila indica **Estado**, **Evidencia** (ruta en el repositorio) y **Límite**. Las filas de bloque se citan como `A.1`, `A.2`… según su orden dentro del bloque.
+Estados permitidos: `Acreditado` · `Parcialmente acreditado` · `No demostrado` · `Pendiente`. Columna **Límite** obligatoria si no es Acreditado o si la evidencia tiene alcance reducido.
+
+## Puntos generales
+
+| # | Punto del enunciado | Cómo se cubre en Worlds Nexus | Fase | Estado | Evidencia | Límite |
+|---|---|---|---|---|---|---|
+| 1 | Escenario: caso de negocio pequeño, datos reales/públicos/sintéticos; *data mart* con mínimo 3 marts | Analítica de Worlds de LoL 2020–2026 para analistas/casters; 4 marts | F05 | Pendiente | | |
+| 2 | Restricciones: Databricks previsto; sin secretos; costes y parada de recursos | `DECISIONES_ENTORNO.md` + `COMPARATIVA.md`; `.env` ignorado; procedimiento de parada (`docker compose stop`) | F01, F11 | Pendiente | | LIM-04 |
+| 3 | Al menos un bloque A–H con requisitos y pruebas | Se implementan A–H (tabla siguiente) | todas | Pendiente | | |
+| 11 | Diagrama de arquitectura coherente con lo implementado | `docs/arquitectura.png` (+ mermaid en README) | F11 | Pendiente | | |
+| 12 | Todo en GitHub con estructura orientativa | Repo público `worlds-nexus-analytics` (estructura en README) | F00 | Parcialmente acreditado | docs/evidencias/F00/arbol.md; PR de F00 | Estructura completa al cerrar F11 |
+| 13 | README: Descripción, Arquitectura, Tecnologías, Instalación y configuración, Datos y modelo, Ejemplos de ejecución, Conclusiones | `README.md` con esas 7 secciones exactas | F11 | Pendiente | | |
+| 14 | PDF: portada, objetivo, caso y fuentes, arquitectura, modelo, bloques, fragmentos, calidad/seguridad/automatización/optimización, capturas, problemas y soluciones, conclusiones | `docs/proyecto.md` → `docs/proyecto.pdf` (11 secciones) | F11 | Pendiente | | |
+| 15 | Presentación 8 slides (título y objetivo, problema, arquitectura, fuentes/tablas/procesamiento, funcionalidades DP-750, demostración, resultados y validaciones, conclusiones) | `presentation/worlds-nexus-dp750.pptx`; demo en directo o capturas | F11 | Pendiente | | |
+| 16 | Entregables: repo, README, PDF, PPTX, código y evidencias (notebooks, SQL/PySpark, datos de ejemplo, capturas, pruebas, instrucciones de config) | Checklist de entrega en `docs/INDICE_EVIDENCIAS.md` | F11 | Parcialmente acreditado | DATA_NOTICE.md; data/sample/; docs/expected_counts.json; docs/DICCIONARIO_DATOS.md | Faltan PDF, PPTX, notebooks y capturas (F11) |
+| 17 | Niveles: objetivo Nivel 3 (orquestación, monitorización, errores, seguridad, pruebas automatizadas, optimización demostrada) | Suma de F04–F10 | todas | Pendiente | | |
+| 18 | Demostrar que funciona: código→ejecución→resultado→validación; datos de ejemplo; antes/después; incremental; historial de jobs; pruebas ante entradas incorrectas; limitaciones | Notebooks ejecutados con salidas, `docs/evidencias/`, `PRUEBA_REPRODUCIBLE.md` | todas | Pendiente | | |
+| 19 | Correspondencia con áreas DP-750 (A 15–20 %, B 15–20 %, C/D/E 30–35 %, F/G/H 30–35 %) | Tabla de correspondencia en README y PDF | F11 | Pendiente | | |
+
+## Bloques A–H (puntos 3–10)
+
+| Bloque | Requisito esencial del enunciado | Implementación | Fase | Estado | Evidencia | Límite |
+|---|---|---|---|---|---|---|
+| A | Cómputo justificado | Spark Standalone 1 master + 3 workers; recursos por app; comparación con SQL warehouse/serverless/job compute | F01 | Pendiente | | |
+| A | Catálogos, esquemas y tablas; convenciones; ≥1 tabla y vista; managed vs external | `wn_bronze/silver/gold/ops`; bronze externa, resto managed; `vw_*` | F02 | Pendiente | | Hive ≠ Unity Catalog |
+| A | Mostrar qué se creó, cómo se accede y por qué | `SHOW DATABASES/TABLES`, `DESCRIBE EXTENDED` guardados | F02 | Pendiente | | |
+| B | ≥2 medidas de seguridad/gobierno con demostración verificable | (1) vistas restringidas por rol (columnas/filas); (2) `COMMENT` en tablas y columnas; (3) `TBLPROPERTIES` owner/etiquetas/clasificación; (4) tabla de linaje; (5) intento real de `GRANT` con error capturado | F08 | Pendiente | | LIM-03 (una sola identidad) |
+| C | Fuente identificable; carga con notebooks PySpark/SQL | 14 CSV; `notebooks/01_ingesta_bronze.ipynb` | F03 | Pendiente | | |
+| C | Tipos, nulos y duplicados | Esquema explícito, parseo de %, vacíos → null, R1 | F04 | Pendiente | | |
+| C | ≥2 transformaciones significativas | Normalización %, derivación de año/región, joins con dims, agregaciones por rol/región, Wilson | F04–F05 | Pendiente | | |
+| C | Escritura Delta | Todas las capas | F03–F05 | Pendiente | | |
+| C | Consultas origen vs resultado | Recuentos y sumas CSV ↔ bronze ↔ silver ↔ gold | F05 | Pendiente | | |
+| C | Explicar 5 puntos (procedencia, errores, transformaciones, estructura final, comprobación) | `docs/fases/F04/TECNICA.md` + README | F04 | Pendiente | | |
+| D | Delta + MERGE + segunda carga + deduplicación + claves | Carga 1: 2020–2025; Carga 2: 2026 + fichero corregido + fichero duplicado | F06 | Pendiente | | |
+| D | Modelado dimensional; Medallion; historial | dims/facts/marts; `DESCRIBE HISTORY`; `VERSION AS OF` | F05–F06 | Pendiente | | |
+| D | Demostrar segunda carga y cómo evita duplicados/pérdidas | Tabla antes/después con métricas MERGE (inserted/updated) | F06 | Pendiente | | |
+| E | ≥2 reglas documentadas y qué ocurre al incumplirlas | R1–R8; fichero sucio de prueba → cuarentena / parada | F04, F06 | Pendiente | | |
+| E | Separación válidos/rechazados; métricas; pruebas automáticas; schema drift | `cuarentena`, `calidad_metricas`, pytest, R8 | F04 | Pendiente | | |
+| F | Tareas y orden | `run_pipeline.py` + `jobs/configuracion.md` (DAG) | F07 | Pendiente | | No es Lakeflow Jobs |
+| F | Ejecución completa y resultado | Run real con `wn_ops.pipeline_ejecuciones` | F07 | Pendiente | | |
+| F | Error o entrada incorrecta | `--fallo-forzado` + fichero sucio; reintentos | F07 | Pendiente | | |
+| F | Observar estado | Tabla de ejecuciones, logs, Spark UI (captura) | F07 | Pendiente | | |
+| F | (valorado) disparador/programación/reintentos | Reintentos implementados; programación documentada (Programador de tareas / bucle) | F07 | Pendiente | | |
+| G | Estado inicial: tiempo, plan, operaciones costosas, tamaño | `explain("formatted")`, métricas Spark UI/REST, tiempos | F09 | Pendiente | | Volumen pequeño |
+| G | Mejora justificada y comparación antes/después | Poda de columnas, broadcast de dims, `shuffle.partitions`, `OPTIMIZE`/`ZORDER` | F09 | Pendiente | | Mejora puede ser nula; se reporta igual |
+| G | No `VACUUM` sin entender retención | Explicación; no se ejecuta con < 168 h | F09 | Pendiente | | |
+| H | Git/GitHub, ramas y PR | Rama por fase, PR squash | todas | Parcialmente acreditado | PR #1 y PR de F00 | Se completa con una rama y PR por fase |
+| H | Código reutilizable, config separada, parámetros | `src/`, `config/`, `--dataset`, `--anios` | F00, F07 | Parcialmente acreditado | config/pipeline.yaml; src/worlds_nexus/io.py | Parámetros CLI del pipeline en F07 |
+| H | Pruebas unitarias/integración/e2e | pytest (sin Spark + Spark) + CI | F04, F10 | Parcialmente acreditado | tests/test_transformaciones.py; .github/workflows/ci.yml; docs/evidencias/F00/pytest_no_spark.md | Solo tests sin Spark; tests Spark desde F03 |
+| H | Reproducir parte significativa desde el repo + config manual | `PRUEBA_REPRODUCIBLE.md`; ejecución limpia desde `git archive` con `data/sample`; `verify.py` | F10 | Pendiente | | No probado en otro equipo |

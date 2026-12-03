@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-y-tests:
+    name: ruff + pytest (sin Spark)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Dependencias
+        run: pip install -r requirements.txt
+      - name: Ruff
+        run: ruff check src scripts tests
+      - name: Tests sin Spark
+        env:
+          PYTHONPATH: src
+        run: pytest -m "not spark" -q
+
+  # Job Spark opcional: se activa en F10 (pyspark 4.1.x + delta-spark 4.3.0 sobre data/sample).
