@@ -38,8 +38,15 @@ def wilson(victorias, partidas, z: float):
 
 
 def _escribir(df, tabla: str) -> int:
-    df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(tabla)
-    return df.sparkSession.table(tabla).count()
+    """Crea la tabla la primera vez; después sobrescribe solo los datos (INSERT OVERWRITE) para no
+    alterar el esquema en el metastore Hive (INC-04)."""
+    spark = df.sparkSession
+    if spark.catalog.tableExists(tabla) and spark.table(tabla).columns == df.columns:
+        df.write.insertInto(tabla, overwrite=True)
+    else:
+        spark.sql(f"DROP TABLE IF EXISTS {tabla}")
+        df.write.format("delta").saveAsTable(tabla)
+    return spark.table(tabla).count()
 
 
 def construir_gold(spark, cfg: dict, dataset: str) -> dict:

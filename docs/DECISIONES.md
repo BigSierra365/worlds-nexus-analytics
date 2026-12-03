@@ -131,3 +131,11 @@ Formato: contexto → decisión → consecuencias.
   hash del registro. Claves sustitutas deterministas con `xxhash64` del nombre.
 - Consecuencias: una reconstrucción produce las mismas claves; el historial de los hechos muestra las
   inserciones y actualizaciones de cada carga.
+
+## D-16 — Orquestación con un lanzador Python y registro en Delta
+
+- Contexto: sin Lakeflow Jobs en local.
+- Decisión: `run_pipeline.py` ejecuta las 5 tareas en una sola sesión Spark, con reintentos por
+  tarea, `--fallo-forzado` (solo falla el primer intento), códigos de salida distintos por tipo de
+  error y registro en `<p>ops`. La programación se documenta con el Programador de tareas.
+- Consecuencias: un único comando reproduce el job; no hay UI de jobs ni alertas.

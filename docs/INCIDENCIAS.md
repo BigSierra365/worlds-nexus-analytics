@@ -76,3 +76,19 @@ ejecutó el agente.
 - Impacto: posible retirada si el titular lo pide.
 - Mitigación: atribución y SHA-256 en `DATA_NOTICE.md`; ficheros sin modificar; trabajo académico.
 - Mejora futura: confirmar los términos con el titular.
+
+## INC-04 — Errores `HiveAlterHandler` al reescribir dimensiones y marts
+
+- Fase / fecha: F07, 2026-12-03 (Observado).
+- Síntoma (literal, recortado):
+  `ERROR HiveAlterHandler: Failed to alter table wn_muestra_gold.dim_anio` /
+  `ERROR RetryingHMSHandler: InvalidOperationException(message:The following columns have types incompatible with the existing columns in their r[...]`
+- Causa: hipótesis — `saveAsTable(mode="overwrite", overwriteSchema=true)` sobre una tabla Delta ya
+  registrada hace que Spark intente alterar su esquema en el metastore Hive, que lo rechaza. Delta
+  escribía bien los datos: la verificación posterior dio 26 OK y 0 KO.
+- Solución aplicada: si la tabla ya existe con las mismas columnas, `insertInto(overwrite=True)`
+  (sustituye solo los datos); si no, se crea (`src/worlds_nexus/gold.py`, `_escribir`).
+- Verificación: ejecución completa posterior sin ninguna línea `ERROR` y con 26 OK
+  (`docs/evidencias/F07/run_tras_inc04.md`).
+- Estado: Resuelta.
+- Evidencia: `docs/evidencias/F07/run_reintento.md` (síntoma) y `run_tras_inc04.md` (verificación).
