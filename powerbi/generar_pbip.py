@@ -25,6 +25,8 @@ import uuid
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
+# Valor de RutaDatos en el repositorio: genérico, para no publicar rutas personales.
+MARCADOR_RUTA = "C:\\ruta\\al\\repositorio\\powerbi\\datos\\"
 NOMBRE = "worlds_nexus"
 NS = uuid.UUID("6f1f3c52-7a0e-4f55-9a52-3a7d1c2b9e10")
 
@@ -430,8 +432,9 @@ def tabla_tmdl(tabla: str, cols: list[tuple[str, str]]) -> str:
 
 def generar_modelo(ruta_datos: str) -> None:
     base = RAIZ / f"{NOMBRE}.SemanticModel"
-    if base.exists():
-        shutil.rmtree(base)
+    # Se conserva .pbi/ (caché de datos y ajustes locales de Power BI Desktop).
+    if (base / "definition").exists():
+        shutil.rmtree(base / "definition")
     tablas = {TABLA_MEDIDAS: [("auxiliar", "Int64.Type")], **leer_consultas()}
     orden = list(tablas)
     escribir(
@@ -1904,13 +1907,20 @@ def generar_informe() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    # Power Query no admite rutas relativas: por defecto, la ruta se resuelve a partir de la
+    # raíz del proyecto (<raíz>/powerbi/datos/) en el equipo donde se ejecuta el script.
     ap.add_argument(
         "--ruta-datos",
         default=str(RAIZ / "datos") + "\\",
-        help="Ruta absoluta de powerbi\\datos\\ (valor inicial del parámetro RutaDatos).",
+        help="Ruta de powerbi\\datos\\ (por defecto, resuelta desde la raíz del proyecto).",
+    )
+    ap.add_argument(
+        "--marcador",
+        action="store_true",
+        help="Escribe RutaDatos con un valor genérico (versión que se sube al repositorio).",
     )
     args = ap.parse_args()
-    ruta = args.ruta_datos.replace("/", "\\")
+    ruta = MARCADOR_RUTA if args.marcador else args.ruta_datos.replace("/", "\\")
     if not ruta.endswith("\\"):
         ruta += "\\"
     generar_modelo(ruta)
