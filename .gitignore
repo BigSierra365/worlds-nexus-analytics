@@ -1,0 +1,28 @@
+# Datos y estado del clúster (se regeneran con el pipeline)
+data/lake/**
+!data/lake/**/
+!data/lake/**/.gitkeep
+# Datos de origen: no redistribuibles, ver DATA_NOTICE.md
+!raw/.gitkeep
+# Secretos y entorno
+.env
+**/.env
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+# Sistema
+.DS_Store
+Thumbs.db
+# Claude Code: ajustes locales del usuario
+.claude/settings.local.json
+
+# Herramientas del agente (uso local; no forman parte del proyecto entregado)
+AGENTS.md
+CLAUDE.md
+docs/agentic/
+.claude/
+.specify/
+specs/
