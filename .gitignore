@@ -26,3 +26,5 @@ docs/agentic/
 .claude/
 .specify/
 specs/
+# Artefactos temporales de Playwright MCP
+.playwright-mcp/
