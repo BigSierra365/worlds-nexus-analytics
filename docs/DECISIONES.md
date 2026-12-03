@@ -45,3 +45,18 @@ Formato: contexto → decisión → consecuencias.
   `LØS`) quedan marcados como `verificado = no`.
 - Consecuencias: las comparaciones por región son por liga de origen. Un equipo sin mapeo va a
   cuarentena por R7.
+
+## D-06 — Bases de datos Hive con prefijo como sustituto de Unity Catalog
+
+- Contexto: Spark OSS 4.1.4 con Delta 4.3.0 solo ofrece `spark_catalog` sobre el metastore Hive
+  (Derby); un catálogo de tres niveles exigiría Unity Catalog OSS (otro servicio).
+- Decisión: catálogo lógico `worlds_nexus` = bases de datos `wn_bronze`, `wn_silver`, `wn_gold`,
+  `wn_ops`; correspondencia 1:1 con `worlds_nexus.<capa>.<tabla>`.
+- Consecuencias: sin permisos reales (LIM-03) y una sola conexión al metastore a la vez.
+
+## D-07 — Bronze externa; silver, gold y ops gestionadas
+
+- Contexto: el bloque A pide contrastar tablas gestionadas y externas.
+- Decisión: bronze con `LOCATION /opt/datos/bronze/<bd>/<tabla>`; el resto en el warehouse.
+- Consecuencias: bronze se puede volver a registrar desde su ruta; el resto se reconstruye con
+  `--full-refresh`.
