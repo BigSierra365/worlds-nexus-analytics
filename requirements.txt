@@ -1,0 +1,7 @@
+# Dependencias del proyecto (el clúster ya trae PySpark 4.1.4 y Delta 4.3.0 en la imagen)
+pyyaml>=6
+pytest>=8
+ruff
+# Solo para el job Spark opcional del CI (fuera del clúster):
+# pyspark>=4.1,<4.2
+# delta-spark==4.3.0

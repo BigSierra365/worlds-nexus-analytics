@@ -1,0 +1,78 @@
+Estado: Parcialmente acreditado — INC-01 a INC-03 comunicadas por Emmanuel antes de la sesión del agente; las nuevas se añaden al cerrar cada fase
+
+# Incidencias y limitaciones
+
+Formato según la guía de estilo: síntoma literal, causa (confirmada o hipótesis), solución,
+verificación y estado. **Comunicado** = lo hizo o vio Emmanuel y lo contó; **Observado** = lo
+ejecutó el agente.
+
+## INC-01 — Ficheros Team Stats duplicados en la primera descarga
+
+- Fase / fecha: preparación de datos, antes de F00 (Comunicado).
+- Síntoma: el cruce de partidas por año (equipos frente a campeones) no cuadraba; por md5,
+  `teams_2022` = `teams_2023` y `teams_2024` = `teams_2025`.
+- Causa: confirmada (Comunicado) — se descargó dos veces la misma tabla con nombres distintos.
+- Solución aplicada: nueva descarga de los ficheros afectados.
+- Verificación (Observado, F00): los 14 SHA-256 son distintos y la identidad
+  partidas(equipos) = partidas(campeones) cuadra en los 7 años
+  (`docs/evidencias/F00/conteos_referencia.md`).
+- Estado: Resuelta. Es el origen de las reglas R4 (cruce de partidas) y R8 (hash duplicado).
+- Evidencia: `docs/evidencias/F00/conteos_referencia.md`, `docs/expected_counts.json`.
+
+## INC-02 — `docker compose up` falló por el puerto 8080 ocupado
+
+- Fase / fecha: preparación del clúster, antes de F00 (Comunicado).
+- Síntoma: el puerto 8080 estaba ocupado por el clúster de la Clase 25.
+- Causa: confirmada (Comunicado) — otro clúster Spark en marcha.
+- Solución aplicada: se paró ese clúster con `docker compose stop` (sin `-v`).
+- Verificación (Observado, F00): `docker compose ps` muestra los 5 contenedores `nexus-*` en
+  marcha (`docs/evidencias/F00/compose_ps.md`).
+- Estado: Resuelta.
+
+## INC-03 — Delta 4.2.0 incompatible con Spark 4.1.4
+
+- Fase / fecha: preparación de la imagen, antes de F00 (Comunicado).
+- Síntoma (literal, Comunicado):
+  `NoClassDefFoundError: org/apache/spark/sql/catalyst/plans/logical/IgnoreCachedData`.
+- Causa: confirmada (Comunicado) — Delta 4.2.0 compilado contra otra versión de Spark.
+- Solución aplicada: Delta Lake 4.3.0 en la imagen.
+- Verificación: smoke test `SMOKE TEST DELTA: OK` (Comunicado; se repite y registra en F01).
+- Estado: Resuelta.
+
+## LIM-01 — Datos agregados
+
+- Descripción: las tablas de Oracle's Elixir son agregados por equipo-año y campeón-posición-año.
+- Impacto: no hay cruce equipo × campeón ni bans por equipo.
+- Mitigación: los marts se limitan a los análisis que permiten los agregados.
+- Mejora futura: usar los datos partida a partida de Oracle's Elixir.
+
+## LIM-02 — Sin datos por jugador
+
+- Descripción: decisión de alcance.
+- Impacto: no hay análisis de jugadores.
+- Mitigación: ninguna necesaria para los requisitos.
+- Mejora futura: tabla de jugadores desde los datos partida a partida.
+
+## LIM-03 — Sin GRANT/REVOKE en Spark OSS
+
+- Descripción: sin Unity Catalog, Spark OSS con metastore Hive no aplica permisos.
+- Impacto: la seguridad se demuestra con vistas restringidas y metadatos, con una sola identidad.
+- Mitigación: vistas por rol, comentarios, propiedades de tabla y linaje (F08); el intento real de
+  `GRANT` se registra con su error.
+- Mejora futura: Unity Catalog OSS o Databricks.
+
+## LIM-04 — Spark local en Docker en lugar de Azure Databricks
+
+- Descripción: el enunciado prevé Azure Databricks; se usa un clúster Spark Standalone local.
+- Impacto: equivalencias en lugar de servicios gestionados (Unity Catalog, Lakeflow Jobs, SQL
+  warehouse).
+- Mitigación: `docs/DECISIONES_ENTORNO.md` y `docs/COMPARATIVA.md`.
+- Mejora futura: desplegar el mismo código en Databricks.
+
+## LIM-05 — Datos de origen publicados sin licencia explícita de redistribución
+
+- Descripción: los CSV de `raw/` se publican en el repositorio (D-01) sin que Oracle's Elixir
+  haya publicado términos de redistribución que se hayan podido encontrar.
+- Impacto: posible retirada si el titular lo pide.
+- Mitigación: atribución y SHA-256 en `DATA_NOTICE.md`; ficheros sin modificar; trabajo académico.
+- Mejora futura: confirmar los términos con el titular.

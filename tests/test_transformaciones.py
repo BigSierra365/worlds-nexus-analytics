@@ -1,0 +1,91 @@
+"""Tests de transformaciones y utilidades.
+
+Sin marcador: no necesitan Spark (se ejecutan también en el CI).
+Con @pytest.mark.spark: se ejecutan dentro de nexus-jupyter.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from worlds_nexus import io as wio
+
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+# --- utilidades de ficheros (sin Spark) -------------------------------------------------------
+
+def test_anio_desde_nombre_valido():
+    assert wio.anio_desde_nombre("teams_2024_main_event.csv") == ("teams", 2024)
+    assert wio.anio_desde_nombre("/x/y/champions_2020_main_event.csv") == ("champions", 2020)
+
+
+@pytest.mark.parametrize("nombre", ["teams_24_main_event.csv", "equipos_2024.csv",
+                                    "teams_2024_main_event.txt"])
+def test_anio_desde_nombre_invalido(nombre):
+    with pytest.raises(wio.ErrorNombreFichero):
+        wio.anio_desde_nombre(nombre)
+
+
+def test_cabeceras_reales_cumplen_contrato():
+    for entidad in ("teams", "champions"):
+        for ruta in sorted((RAIZ / "raw" / entidad).glob("*.csv")):
+            assert wio.comparar_cabecera(entidad, wio.leer_cabecera(ruta)) == [], ruta.name
+
+
+def test_cabecera_con_deriva_se_detecta():
+    cab = [c for c, _ in wio.COLUMNAS_TEAMS]
+    assert wio.comparar_cabecera("teams", cab[:-1]) == ["faltan columnas: ['WCPM']"]
+    assert wio.comparar_cabecera("teams", cab + ["NUEVA"]) == ["columnas inesperadas: ['NUEVA']"]
+    invertida = [cab[1], cab[0]] + cab[2:]
+    assert wio.comparar_cabecera("teams", invertida) == ["mismas columnas en distinto orden"]
+
+
+def test_sha256_fichero(tmp_path):
+    f = tmp_path / "a.csv"
+    f.write_bytes(b"abc")
+    assert wio.sha256_fichero(f) == (
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    )
+
+
+def test_parsear_anios():
+    assert wio.parsear_anios("2020-2022") == [2020, 2021, 2022]
+    assert wio.parsear_anios("2020,2026") == [2020, 2026]
+    assert wio.parsear_anios(None) is None
+    with pytest.raises(ValueError):
+        wio.parsear_anios("2025-2020")
+
+
+def test_generador_muestra_determinista(tmp_path):
+    import generar_muestra
+
+    a = generar_muestra.generar(750, tmp_path / "a")
+    b = generar_muestra.generar(750, tmp_path / "b")
+    assert [p.read_bytes() for p in a] == [p.read_bytes() for p in b]
+    # La muestra del repositorio es la que produce la semilla 750
+    for p in a:
+        rel = p.relative_to(tmp_path / "a")
+        assert (RAIZ / "data" / "sample" / rel).read_bytes() == p.read_bytes(), rel
+
+
+def test_expected_counts_estructura():
+    ref = json.loads((RAIZ / "docs" / "expected_counts.json").read_text(encoding="utf-8"))
+    for ds in ("real", "sample"):
+        d = ref["datasets"][ds]
+        assert len(d["ficheros"]) == 14
+        for f in d["ficheros"].values():
+            assert {"entidad", "anio", "filas", "sha256"} <= f.keys()
+            assert len(f["sha256"]) == 64
+        for a in d["anios"].values():
+            assert a["r4_cuadra"] is True
+
+
+def test_expected_counts_coincide_con_raw():
+    ref = json.loads((RAIZ / "docs" / "expected_counts.json").read_text(encoding="utf-8"))
+    for nombre, f in ref["datasets"]["real"]["ficheros"].items():
+        ruta = RAIZ / "raw" / f["entidad"] / nombre
+        assert wio.sha256_fichero(ruta) == f["sha256"], nombre

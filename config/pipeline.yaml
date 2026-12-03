@@ -1,0 +1,51 @@
+# Configuración del pipeline Worlds Nexus (rutas del contenedor nexus-jupyter).
+# Sin secretos: los valores locales van en .env (ignorado).
+proyecto: worlds_nexus
+
+catalogo:
+  # Catálogo lógico worlds_nexus = prefijo de las bases de datos Hive (wn_bronze, wn_silver, ...).
+  # La muestra usa su propio prefijo para no mezclarse con los datos reales.
+  prefijo:
+    real: wn_
+    sample: wn_muestra_
+
+rutas:
+  bronze: /opt/datos/bronze          # tablas bronze EXTERNAS (D-03, D-05)
+  warehouse: /opt/datos/warehouse    # tablas gestionadas (spark-defaults.conf)
+  logs: /opt/datos/logs
+  entrada: /opt/datos/entrada
+
+datasets:
+  real:
+    teams: /opt/proyecto/raw/teams
+    champions: /opt/proyecto/raw/champions
+  sample:
+    teams: /opt/proyecto/data/sample/teams
+    champions: /opt/proyecto/data/sample/champions
+
+ficheros:
+  equipos_region: /opt/proyecto/config/equipos_region.csv
+  campeones: /opt/proyecto/config/campeones.csv
+
+anios:
+  disponibles: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  carga_inicial: [2020, 2021, 2022, 2023, 2024, 2025]
+  carga_incremental: [2026]
+
+calidad:
+  wilson_z: 1.96                     # intervalo de Wilson al 95 %
+  validar_campeones: false           # R5 opcional
+  umbral_partidas_mart: 5            # partidas mínimas para rankings y vistas de analista
+  rangos_por_anio:                   # R6 (valores observados en docs/expected_counts.json)
+    real:
+      equipos: {min: 16, max: 16}
+      partidas: {min: 70, max: 90}
+    sample:
+      equipos: {min: 8, max: 8}
+      partidas: {min: 10, max: 40}
+
+spark:
+  app_name: worlds-nexus-pipeline
+  shuffle_partitions: null           # null = valor por defecto de Spark (línea base de F09)
+
+referencia: /opt/proyecto/docs/expected_counts.json

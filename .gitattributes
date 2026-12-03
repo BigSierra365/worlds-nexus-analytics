@@ -1,0 +1,2 @@
+# Los CSV de origen y de muestra se guardan byte a byte: sus SHA-256 no deben cambiar al clonar.
+*.csv -text
