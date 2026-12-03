@@ -100,3 +100,39 @@ def test_sentencias_sql_catalogo_sustituye_variables():
     assert all("${" not in s for s in sentencias)
     assert any("LOCATION '/b/wn_x_bronze/teams_raw'" in s for s in sentencias)
     assert sum(s.startswith("CREATE DATABASE") for s in sentencias) == 4
+
+
+# --- bronze (Spark) ---------------------------------------------------------------------------
+
+def _cfg_test(tmp_path):
+    cfg = wio.cargar_config()
+    cfg["catalogo"]["prefijo"] = {"sample": "wn_test_", "real": "wn_test_real_"}
+    cfg["rutas"]["bronze"] = str(tmp_path / "bronze")
+    return cfg
+
+
+@pytest.mark.spark
+def test_bronze_ingesta_texto_literal_e_idempotente(spark, tmp_path):
+    from pyspark.sql import functions as F
+
+    from worlds_nexus import bronze, ops
+
+    cfg = _cfg_test(tmp_path)
+    ops.asegurar_catalogo(spark, cfg, "sample")
+    ficheros = wio.descubrir_ficheros(cfg, "sample", [2020, 2021])
+    res = bronze.ingerir(spark, cfg, "sample", ficheros, "test-1")
+    assert len(res.cargados) == 4
+    teams = spark.table("wn_test_bronze.teams_raw")
+    assert teams.count() == 16
+    # Texto literal: porcentajes con '%' y columnas técnicas presentes
+    fila = teams.where(F.col("_fichero_origen") == "teams_2020_main_event.csv").first()
+    assert fila["fb_pct"].endswith("%")
+    assert fila["_hash_fichero"] == next(f.sha256 for f in ficheros if f.nombre == fila[
+        "_fichero_origen"])
+    assert fila["_id_ejecucion"] == "test-1" and fila["_dataset"] == "sample"
+    camp = spark.table("wn_test_bronze.champions_raw")
+    assert camp.where(F.col("pos") == "-").count() > 0  # filas solo baneadas conservadas
+    # Segunda ingesta de los mismos ficheros: 0 filas nuevas
+    res2 = bronze.ingerir(spark, cfg, "sample", ficheros, "test-2")
+    assert res2.filas_escritas == 0 and len(res2.omitidos) == 4
+    assert spark.table("wn_test_bronze.teams_raw").count() == 16
