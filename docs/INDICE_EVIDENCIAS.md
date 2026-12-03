@@ -27,8 +27,8 @@ Estados permitidos: `Acreditado` · `Parcialmente acreditado` · `No demostrado`
 | Bloque | Requisito esencial del enunciado | Implementación | Fase | Estado | Evidencia | Límite |
 |---|---|---|---|---|---|---|
 | A | Cómputo justificado | Spark Standalone 1 master + 3 workers; recursos por app; comparación con SQL warehouse/serverless/job compute | F01 | Acreditado | notebooks/00_entorno.ipynb; docs/evidencias/F01/; docs/DECISIONES_ENTORNO.md; docs/COMPARATIVA.md; f01-01-master-ui.png | Workers en contenedores, no máquinas físicas |
-| A | Catálogos, esquemas y tablas; convenciones; ≥1 tabla y vista; managed vs external | `wn_bronze/silver/gold/ops`; bronze externa, resto managed; `vw_*` | F02 | Pendiente | | Hive ≠ Unity Catalog |
-| A | Mostrar qué se creó, cómo se accede y por qué | `SHOW DATABASES/TABLES`, `DESCRIBE EXTENDED` guardados | F02 | Pendiente | | |
+| A | Catálogos, esquemas y tablas; convenciones; ≥1 tabla y vista; managed vs external | `wn_bronze/silver/gold/ops`; bronze externa, resto managed; `vw_*` | F02 | Acreditado | sql/01_catalogo_y_tablas.sql; docs/evidencias/F02/; docs/ARQUITECTURA.md | Hive ≠ Unity Catalog |
+| A | Mostrar qué se creó, cómo se accede y por qué | `SHOW DATABASES/TABLES`, `DESCRIBE EXTENDED` guardados | F02 | Acreditado | docs/evidencias/F02/show_catalogo.md; describe_extended_*.md; docs/ARQUITECTURA.md |  |
 | B | ≥2 medidas de seguridad/gobierno con demostración verificable | (1) vistas restringidas por rol (columnas/filas); (2) `COMMENT` en tablas y columnas; (3) `TBLPROPERTIES` owner/etiquetas/clasificación; (4) tabla de linaje; (5) intento real de `GRANT` con error capturado | F08 | Pendiente | | LIM-03 (una sola identidad) |
 | C | Fuente identificable; carga con notebooks PySpark/SQL | 14 CSV; `notebooks/01_ingesta_bronze.ipynb` | F03 | Pendiente | | |
 | C | Tipos, nulos y duplicados | Esquema explícito, parseo de %, vacíos → null, R1 | F04 | Pendiente | | |

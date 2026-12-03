@@ -89,3 +89,14 @@ def test_expected_counts_coincide_con_raw():
     for nombre, f in ref["datasets"]["real"]["ficheros"].items():
         ruta = RAIZ / "raw" / f["entidad"] / nombre
         assert wio.sha256_fichero(ruta) == f["sha256"], nombre
+
+
+def test_sentencias_sql_catalogo_sustituye_variables():
+    from worlds_nexus import ops
+
+    texto = (RAIZ / "sql" / "01_catalogo_y_tablas.sql").read_text(encoding="utf-8")
+    sentencias = ops.sentencias_sql(texto, {"prefijo": "wn_x_", "ruta_bronze": "/b"})
+    assert len(sentencias) == 12
+    assert all("${" not in s for s in sentencias)
+    assert any("LOCATION '/b/wn_x_bronze/teams_raw'" in s for s in sentencias)
+    assert sum(s.startswith("CREATE DATABASE") for s in sentencias) == 4
