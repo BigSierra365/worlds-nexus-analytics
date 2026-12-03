@@ -136,3 +136,55 @@ def test_bronze_ingesta_texto_literal_e_idempotente(spark, tmp_path):
     res2 = bronze.ingerir(spark, cfg, "sample", ficheros, "test-2")
     assert res2.filas_escritas == 0 and len(res2.omitidos) == 4
     assert spark.table("wn_test_bronze.teams_raw").count() == 16
+
+
+# --- silver: parseo (Spark) -------------------------------------------------------------------
+
+@pytest.mark.spark
+def test_parseo_porcentajes_nulos_y_negativos(spark):
+    from decimal import Decimal
+
+    from pyspark.sql import functions as F
+
+    from worlds_nexus import silver
+
+    df = spark.createDataFrame([("45%",), ("2.9%",), ("",), ("-",), (None,), ("-4.1%",), ("abc",)],
+                               "v string")
+    filas = df.select(silver.pct_a_decimal(F.col("v")).alias("p")).collect()
+    assert [r.p for r in filas] == [Decimal("0.4500"), Decimal("0.0290"), None, None, None,
+                                    Decimal("-0.0410"), None]
+    n = spark.createDataFrame([("-1175",), ("12",), ("x",)], "v string").select(
+        silver.num_o_nulo(F.col("v"), "int").alias("n")).collect()
+    assert [r.n for r in n] == [-1175, 12, None]
+
+
+@pytest.mark.spark
+def test_mapeo_posicion_y_anio(spark):
+    from pyspark.sql import functions as F
+
+    from worlds_nexus import silver
+
+    df = spark.createDataFrame([("Top", "champions_2024_main_event.csv"),
+                                ("ADC", "champions_2020_main_event.csv"),
+                                ("-", "champions_2026_main_event.csv"),
+                                ("Mid", "champions_2021_main_event.csv")], "p string, f string")
+    filas = df.select(silver.mapear_posicion(F.col("p")).alias("pos"),
+                      silver.anio_de_fichero(F.col("f")).alias("anio")).collect()
+    assert [(r.pos, r.anio) for r in filas] == [("top", 2024), ("tirador", 2020),
+                                                ("ninguna", 2026), (None, 2021)]
+
+
+@pytest.mark.spark
+def test_silver_merge_idempotente_y_correccion(spark, tmp_path):
+    from worlds_nexus import bronze, ops, silver
+
+    cfg = _cfg_test(tmp_path)
+    cfg["catalogo"]["prefijo"]["sample"] = "wn_test_s_"
+    ops.asegurar_catalogo(spark, cfg, "sample")
+    ficheros = wio.descubrir_ficheros(cfg, "sample", [2020])
+    bronze.ingerir(spark, cfg, "sample", ficheros, "e1")
+    r1 = silver.construir_silver(spark, cfg, "sample", "e1", [2020])
+    assert r1["equipo_anio"]["insertadas"] == 8
+    r2 = silver.construir_silver(spark, cfg, "sample", "e2", [2020])
+    assert r2["equipo_anio"] == {"operacion": "merge", "insertadas": 0, "actualizadas": 0}
+    assert spark.table("wn_test_s_silver.equipo_anio").count() == 8
