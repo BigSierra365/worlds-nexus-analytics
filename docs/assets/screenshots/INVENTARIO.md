@@ -20,3 +20,4 @@ La interfaz de GitHub, de la Spark UI y de JupyterLab aparece en inglés porque 
 herramientas; los pies de captura están en español.
 
 Corrección (F12): la cabecera de este inventario decía «7 capturas» cuando había 6; con las 5 del dashboard son 11.
+Las capturas `f12-*` se tomaron con una ventana de 1440 × 2600 px y después se recortó solo el margen blanco inferior (con Pillow), sin modificar el contenido. Los hashes corresponden a la versión recortada.

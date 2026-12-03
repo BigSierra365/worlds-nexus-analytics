@@ -30,7 +30,7 @@ Script de Playwright (MCP) con ventana de 1440 × 2600 px. Para cada pestaña: c
 
 ## Re-verificación de las 08:16 (tras añadir la vista en tabla a Roles)
 
-La paleta categórica de la pestaña Roles (5 colores) pasó el validador de paleta de la skill dataviz con un aviso: contraste por debajo de 3:1 en 4 de los 5 colores. Ese aviso obliga a ofrecer una vista en tabla, así que se añadió el desplegable «Ver datos (tabla)» con las series de los dos gráficos de líneas y se repitió el recorrido. Las capturas `f12-0*.png` corresponden a esta ejecución.
+La paleta categórica de la pestaña Roles (5 colores) pasó el validador de paleta de la skill dataviz con un aviso: contraste por debajo de 3:1 en 4 de los 5 colores. Ese aviso obliga a ofrecer una vista en tabla, así que se añadió el desplegable «Ver datos (tabla)» con las series de los dos gráficos de líneas y se repitió el recorrido. Las capturas `f12-0*.png` corresponden a esta ejecución; después se recortó solo el margen blanco inferior para el PDF y el PPTX, sin modificar el contenido.
 
 ```text
 {"fecha":"2026-12-03T07:16:08.238Z","out":[{"pestaña":"Resumen","seleccionada":"true","clics":1,"graficos":2,"vistasTabla":1,"excepciones":0},{"pestaña":"Equipos","seleccionada":"true","clics":1,"graficos":2,"vistasTabla":1,"excepciones":0},{"pestaña":"Campeones","seleccionada":"true","clics":1,"graficos":2,"vistasTabla":1,"excepciones":0},{"pestaña":"Roles","seleccionada":"true","clics":1,"graficos":2,"vistasTabla":1,"excepciones":0},{"pestaña":"Regiones","seleccionada":"true","clics":3,"graficos":2,"vistasTabla":1,"excepciones":0}],"erroresConsola":[]}

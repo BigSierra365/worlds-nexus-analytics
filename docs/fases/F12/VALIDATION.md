@@ -72,6 +72,12 @@ Esta validación demuestra que las tablas Gold se pueden consumir fuera de Spark
 
 En Databricks, el equivalente sería un dashboard de Databricks SQL o Power BI conectado al SQL warehouse.
 
+## Documentación actualizada
+
+- `docs/proyecto.md` y `docs/proyecto.pdf`: subsección «Consumo: dashboard y Power BI» en el §8 y una captura en el §9. Se mantienen las 11 secciones. PDF regenerado con xhtml2pdf (0 errores): 7 páginas, con Arial y Consolas incrustadas. Se revisaron visualmente las páginas 3 y 6.
+- `presentation/worlds-nexus-dp750.pptx`: nueva diapositiva «Dashboard» (la 8.ª, antes de Conclusiones), con notas del ponente. Antes de regenerar el deck se comprobó que el texto de las 8 diapositivas existentes coincidía con el del generador de F11. `validate.py` de la skill de PPTX: `All validations PASSED!`. No se pudo renderizar el deck, porque en este equipo no hay LibreOffice ni PowerPoint. Como sustituto se hizo una comprobación geométrica: todas las formas caben en la diapositiva, el texto (0,6–6,2") y la imagen (6,4–12,9") no se solapan, y la altura estimada del texto es de 3,5" sobre 6,1" disponibles. Es el mismo límite que se declaró en F11.
+- README, `docs/EVIDENCIAS_ROADMAP.md`, `docs/DECISIONES.md` (D-19), `docs/INDICE_EVIDENCIAS.md`, `docs/DEMOSTRACION.md` (paso 8b) y `docs/assets/screenshots/INVENTARIO.md`.
+
 ## Evidencias
 
 - `docs/evidencias/F12/exportacion_gold.md` — salida literal de la exportación y tabla de recuentos y SHA-256.

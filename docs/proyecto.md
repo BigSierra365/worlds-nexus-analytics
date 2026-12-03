@@ -127,6 +127,17 @@ duplicado (código 2). Todo queda en `wn_ops` y en un log por ejecución (F07).
 
 VACUUM solo en `DRY RUN` con 168 h.
 
+**Consumo: dashboard y Power BI** (F12). `scripts/exportar_gold.py` exporta las 10 tablas de
+`wn_gold` a CSV en una sola sesión Spark, cerrada con `spark.stop()`. Las filas coinciden con Spark en
+las 10 y hay un manifiesto con el SHA-256 de cada fichero. Sobre esos CSV, un dashboard Streamlit +
+Plotly de 5 pestañas (Resumen, Equipos, Campeones, Roles, Regiones) muestra el winrate con su
+intervalo de Wilson y una vista en tabla. Las 5 pestañas se verificaron con Playwright sin
+excepciones ni errores de consola. La revisión visual detectó un defecto del propio dashboard: la
+presencia de un campeón se apilaba por encima del 100 % al repetirse en cada rol. Se corrigió
+agrupando por campeón. `powerbi/` contiene los mismos datos, consultas Power Query (cultura `en-US`),
+medidas DAX (Wilson con z = 1,96) y un tema. Límite: ambos leen una instantánea en CSV, no Delta en
+vivo, y el informe `.pbix` lo construye el autor (D-19).
+
 # 9. Capturas
 
 ![Master de Spark con 3 workers](assets/screenshots/f01-01-master-ui.png)
@@ -147,6 +158,11 @@ preparada a partir de los ficheros reales.*
 *Winrate por región con intervalo de Wilson (2020–2025). No acredita diferencias significativas
 cuando los intervalos se solapan.*
 
+![Dashboard: pestaña Regiones](assets/screenshots/f12-05-dashboard-regiones.png)
+
+*Dashboard Streamlit, pestaña Regiones: winrate por región y año, y de 2026 con Wilson. Lee la
+exportación CSV de Gold, no Delta en vivo; solo se verificaron los filtros por defecto.*
+
 Inventario completo con lo que no acredita cada captura: `docs/assets/screenshots/INVENTARIO.md`.
 
 # 10. Problemas encontrados y soluciones
@@ -159,7 +175,7 @@ Inventario completo con lo que no acredita cada captura: `docs/assets/screenshot
 | INC-04 | `HiveAlterHandler: Failed to alter table` al reescribir tablas gold | `insertInto(overwrite=True)` si la tabla existe | Resuelta |
 | INC-05 | `ParseException` a mitad del notebook de carga incremental | `RESTORE TABLE ... VERSION AS OF` y nueva ejecución | Resuelta |
 
-Detalle literal en `docs/INCIDENCIAS.md`. Decisiones (D-01 a D-18) en `docs/DECISIONES.md`.
+Detalle literal en `docs/INCIDENCIAS.md`. Decisiones (D-01 a D-19) en `docs/DECISIONES.md`.
 
 # 11. Conclusiones
 
