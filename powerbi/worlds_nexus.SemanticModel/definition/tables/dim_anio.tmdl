@@ -1,0 +1,50 @@
+table dim_anio
+	lineageTag: f3d42fa2-670f-53e3-aef0-b3e1f7175851
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a780858e-d9b1-5615-97d5-f7ebbca18bff
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column num_equipos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 172fbf39-85a4-5d54-849e-086c0010be76
+		summarizeBy: none
+		sourceColumn: num_equipos
+
+		annotation SummarizationSetBy = User
+
+	column num_partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: e3925076-afdb-5251-a7a6-4dd03780bcc1
+		summarizeBy: none
+		sourceColumn: num_partidas
+
+		annotation SummarizationSetBy = User
+
+	column num_campeones_distintos
+		dataType: int64
+		formatString: #,0
+		lineageTag: ab75059f-542b-5584-8214-39051c7dea03
+		summarizeBy: none
+		sourceColumn: num_campeones_distintos
+
+		annotation SummarizationSetBy = User
+
+	partition dim_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"num_equipos", Int64.Type}, {"num_partidas", Int64.Type}, {"num_campeones_distintos", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

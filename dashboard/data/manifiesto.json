@@ -1,0 +1,201 @@
+{
+  "origen": "spark_catalog.wn_gold",
+  "dataset": "real",
+  "fecha_exportacion_utc": "2026-12-03T07:08:10+00:00",
+  "tablas": {
+    "dim_anio": {
+      "filas_spark": 7,
+      "filas_csv": 7,
+      "columnas": [
+        "anio",
+        "num_equipos",
+        "num_partidas",
+        "num_campeones_distintos"
+      ],
+      "sha256": "2bc76eff0f06ae6c0f8c0171396e1aed1fa1a98e0f5cfce290ba79d17fcf5634"
+    },
+    "dim_equipo": {
+      "filas_spark": 43,
+      "filas_csv": 43,
+      "columnas": [
+        "sk_equipo",
+        "equipo",
+        "region",
+        "primer_anio",
+        "ultimo_anio",
+        "num_participaciones"
+      ],
+      "sha256": "710d06f1bdd40ee389ef85a5251e2238a78c0cab2233932073b3dd9d890b3e1e"
+    },
+    "dim_campeon": {
+      "filas_spark": 156,
+      "filas_csv": 156,
+      "columnas": [
+        "sk_campeon",
+        "campeon",
+        "primer_anio",
+        "ultimo_anio"
+      ],
+      "sha256": "3564f138ae2dd32683e617cf85960d7d34669fc3f4b8b7da9bea4d1ce843eaf4"
+    },
+    "dim_rol": {
+      "filas_spark": 6,
+      "filas_csv": 6,
+      "columnas": [
+        "rol",
+        "nombre_rol",
+        "orden"
+      ],
+      "sha256": "a6adbabafb9cc5bd164f704ab7617bfbfdb5ee6b44c042f578f7f6943128e092"
+    },
+    "fact_equipo_anio": {
+      "filas_spark": 112,
+      "filas_csv": 112,
+      "columnas": [
+        "anio",
+        "sk_equipo",
+        "partidas",
+        "victorias",
+        "derrotas",
+        "duracion_media_min",
+        "kills",
+        "muertes",
+        "ratio_kd",
+        "kills_combinadas_min",
+        "gpr",
+        "dif_oro_gastado_pct",
+        "rating_juego_temprano",
+        "rating_juego_medio_tardio",
+        "dif_oro_15",
+        "pct_primera_sangre",
+        "pct_primera_torre",
+        "pct_primeras_tres_torres",
+        "placas_por_partida",
+        "pct_heraldo",
+        "pct_larvas",
+        "pct_primer_dragon",
+        "pct_dragones",
+        "pct_dragon_ancestral",
+        "pct_primer_baron",
+        "pct_barones",
+        "pct_control_linea",
+        "pct_control_jungla",
+        "wards_min",
+        "wards_control_min",
+        "wards_limpiados_min",
+        "_hash_registro"
+      ],
+      "sha256": "a29d0b551ef4a3b9ef74e12f8d5d8c950df067b201cb28ef8280ebfcb1d501f8"
+    },
+    "fact_campeon_anio": {
+      "filas_spark": 708,
+      "filas_csv": 708,
+      "columnas": [
+        "anio",
+        "sk_campeon",
+        "rol",
+        "partidas",
+        "pct_pick",
+        "pct_ban",
+        "pct_presencia",
+        "pct_victorias",
+        "pct_counter_pick",
+        "kills",
+        "muertes",
+        "asistencias",
+        "kda",
+        "pct_participacion_kills",
+        "pct_muertes_equipo",
+        "pct_primera_sangre",
+        "dif_oro_10",
+        "dif_xp_10",
+        "dif_cs_10",
+        "cs_min",
+        "pct_cs_post15",
+        "dano_min",
+        "pct_dano",
+        "pct_oro",
+        "wards_min",
+        "wards_limpiados_min",
+        "victorias_estimadas",
+        "_hash_registro"
+      ],
+      "sha256": "729a7820a711c55505247e8175ab4e3055d39abb43e074debd9e38659e7f1090"
+    },
+    "mart_equipo_anio": {
+      "filas_spark": 112,
+      "filas_csv": 112,
+      "columnas": [
+        "anio",
+        "equipo",
+        "region",
+        "partidas",
+        "victorias",
+        "winrate",
+        "wilson_inf",
+        "wilson_sup",
+        "kills_por_partida",
+        "muertes_por_partida",
+        "dif_oro_15",
+        "duracion_media_min",
+        "ranking_winrate_anio"
+      ],
+      "sha256": "690e85acbcb6bfb31335c6ceb66c6267b7bacc4b5789ae7291ba15b56a2f9219"
+    },
+    "mart_campeon_anio": {
+      "filas_spark": 708,
+      "filas_csv": 708,
+      "columnas": [
+        "anio",
+        "campeon",
+        "rol",
+        "partidas",
+        "victorias_estimadas",
+        "winrate",
+        "wilson_inf",
+        "wilson_sup",
+        "pct_presencia",
+        "pct_ban",
+        "kda",
+        "dano_min"
+      ],
+      "sha256": "fec261fc0e7824773365dbcce52604212d939e0e773684483a28914ccb5eeb43"
+    },
+    "mart_rol_anio": {
+      "filas_spark": 35,
+      "filas_csv": 35,
+      "columnas": [
+        "anio",
+        "rol",
+        "partidas_rol",
+        "campeones_distintos",
+        "concentracion_top3",
+        "kda_ponderado",
+        "dano_min_ponderado",
+        "cs_min_ponderado",
+        "campeon_mas_jugado",
+        "partidas_campeon_mas_jugado",
+        "winrate_campeon_mas_jugado",
+        "wilson_inf",
+        "wilson_sup"
+      ],
+      "sha256": "0358a5cb4022c3842142a1676290506f6a8b4075d53b465464cc386551fb731e"
+    },
+    "mart_region_anio": {
+      "filas_spark": 43,
+      "filas_csv": 43,
+      "columnas": [
+        "anio",
+        "region",
+        "equipos",
+        "partidas",
+        "victorias",
+        "winrate",
+        "wilson_inf",
+        "wilson_sup",
+        "mejor_equipo"
+      ],
+      "sha256": "077b52b114c84e65ec32fbad393b657217af409fbef4e6dd9f0647c1909d0715"
+    }
+  }
+}

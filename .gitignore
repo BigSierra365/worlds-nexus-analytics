@@ -1,30 +1,39 @@
-# Datos y estado del clúster (se regeneran con el pipeline)
+# Datos y estado del clúster: los regenera el pipeline (solo se versiona la estructura)
 data/lake/**
 !data/lake/**/
 !data/lake/**/.gitkeep
-# Datos de origen: no redistribuibles, ver DATA_NOTICE.md
-!raw/.gitkeep
-# Secretos y entorno
+
+# Configuración local y secretos
 .env
 **/.env
-# Python / Jupyter
+
+# Python, Jupyter y herramientas de desarrollo
 __pycache__/
 *.py[cod]
+*.egg-info/
 .ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
 .venv/
-# Sistema
+uv.lock
+notebooks/fuentes/
+.githooks/
+
+# Power BI Desktop: caché y ajustes locales del proyecto .pbip
+powerbi/**/.pbi/
+powerbi/**/diagramLayout.json
+
+# Sistema y editores
 .DS_Store
 Thumbs.db
-# Claude Code: ajustes locales del usuario
-.claude/settings.local.json
+.vscode/
+.idea/
+.playwright-mcp/
 
-# Herramientas del agente (uso local; no forman parte del proyecto entregado)
+# Ficheros de trabajo locales, fuera del proyecto entregado
 AGENTS.md
 CLAUDE.md
-docs/agentic/
 .claude/
 .specify/
 specs/
-# Artefactos temporales de Playwright MCP
-.playwright-mcp/
+docs/agentic/

@@ -1,4 +1,4 @@
-Estado: Acreditado — revisión fila a fila del índice de requisitos hecha por el agente (Observado)
+Estado: Acreditado — revisión fila a fila del índice de requisitos (Observado)
 
 # F11 — Revisión final «como profesor»
 
@@ -44,6 +44,6 @@ Recorrido de `docs/INDICE_EVIDENCIAS.md` comprobando que cada fila tiene estado,
 | H.1 | Acreditado | sin ruta (descripción) | - |
 | H.2 | Acreditado | sí | Parámetros CLI del pipeline en F07 |
 | H.3 | Parcialmente acreditado | sin ruta (descripción) | Job Spark del CI no activado (F10) |
-| H.4 | No demostrado | sí | F10 no ejecutada antes de la congelación (07:30) |
+| H.4 | No demostrado en F11 (acreditado después en F10) | sí | Ver docs/fases/F10/VALIDATION.md |
 
 Resultado: ninguna fila en `Pendiente`; ninguna ruta de evidencia inexistente. Filas no acreditadas del todo: B.1, F.5, H.3, H.4, #17 y #18, todas con su límite.

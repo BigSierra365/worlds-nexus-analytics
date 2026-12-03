@@ -1,0 +1,93 @@
+table mart_region_anio
+	lineageTag: f756517e-57ec-5746-a747-67d72f0fd925
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: afe2fc88-7bf1-5b41-9277-d18ad2f5f2f7
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 1dfeb146-963d-5c2b-a787-4004d865f3fe
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column equipos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 85c54638-581e-5c07-9b01-fb5c6d62e0b5
+		summarizeBy: none
+		sourceColumn: equipos
+
+		annotation SummarizationSetBy = User
+
+	column partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 01adae35-9fc7-5d71-acbc-f00d0e7abc08
+		summarizeBy: none
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = User
+
+	column victorias
+		dataType: int64
+		formatString: #,0
+		lineageTag: fab31d06-2756-5349-8543-3acec1c78e29
+		summarizeBy: none
+		sourceColumn: victorias
+
+		annotation SummarizationSetBy = User
+
+	column winrate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 188b6c70-bc3a-5ca9-82a4-6ec460038b75
+		summarizeBy: none
+		sourceColumn: winrate
+
+		annotation SummarizationSetBy = User
+
+	column wilson_inf
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 809c9cc5-d08d-5e4e-8c27-e2a85f427cf9
+		summarizeBy: none
+		sourceColumn: wilson_inf
+
+		annotation SummarizationSetBy = User
+
+	column wilson_sup
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 80a67d9b-fb7b-5bc5-9dc3-c17616716202
+		summarizeBy: none
+		sourceColumn: wilson_sup
+
+		annotation SummarizationSetBy = User
+
+	column mejor_equipo
+		dataType: string
+		lineageTag: 47a44747-53a1-552e-9c19-5f94b2c6a637
+		summarizeBy: none
+		sourceColumn: mejor_equipo
+
+		annotation SummarizationSetBy = User
+
+	partition mart_region_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "mart_region_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"region", type text}, {"equipos", Int64.Type}, {"partidas", Int64.Type}, {"victorias", Int64.Type}, {"winrate", type number}, {"wilson_inf", type number}, {"wilson_sup", type number}, {"mejor_equipo", type text}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

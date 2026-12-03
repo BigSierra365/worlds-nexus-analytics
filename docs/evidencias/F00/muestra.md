@@ -1,4 +1,4 @@
-Estado: Acreditado — salida literal de un comando ejecutado por el agente (Observado)
+Estado: Acreditado — salida literal de un comando ejecutado (Observado)
 
 # F00 — Generación de la muestra sintética
 

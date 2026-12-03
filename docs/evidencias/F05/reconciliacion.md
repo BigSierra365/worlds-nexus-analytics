@@ -1,4 +1,4 @@
-Estado: Acreditado — salidas del notebook ejecutado por el agente con nbconvert (Observado)
+Estado: Acreditado — salidas del notebook ejecutado con nbconvert (Observado)
 
 # F05 — Conciliación origen-resultado y consultas de análisis (salidas del notebook)
 

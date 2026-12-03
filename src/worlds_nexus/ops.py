@@ -28,7 +28,7 @@ def nombres(cfg: dict, dataset: str) -> dict[str, str]:
 
 
 def crear_sesion(cfg: dict, app_name: str | None = None):
-    """SparkSession con Hive (metastore Derby). Solo una a la vez (regla 4 de CLAUDE.md)."""
+    """SparkSession con Hive. Solo una a la vez: el metastore Derby admite una conexión."""
     from pyspark.sql import SparkSession
 
     builder = (

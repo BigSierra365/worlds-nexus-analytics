@@ -1,0 +1,6 @@
+/// Carpeta con los CSV exportados (powerbi\datos\), terminada en barra invertida.
+expression RutaDatos = "C:\ruta\al\repositorio\powerbi\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4c69d46c-a345-5dd9-bd5b-1d84fe292aff
+
+	annotation PBI_ResultType = Text
+

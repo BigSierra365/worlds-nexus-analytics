@@ -2,7 +2,7 @@
 
 El fixture `spark` crea una sesión local (local[2], sin Hive, Delta activado) para los tests
 marcados con `spark`. Debe ejecutarse dentro de nexus-jupyter y nunca a la vez que otra
-aplicación Spark (metastore Derby, regla 4 de CLAUDE.md).
+aplicación Spark (el metastore Derby admite una sola conexión).
 """
 
 from __future__ import annotations

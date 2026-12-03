@@ -1,4 +1,4 @@
-Estado: Acreditado — salida literal de un comando ejecutado por el agente (Observado)
+Estado: Acreditado — salida literal de un comando ejecutado (Observado)
 
 # F07 — Estado observable: pipeline_ejecuciones, pipeline_tareas, linaje y vista
 

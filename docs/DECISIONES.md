@@ -1,4 +1,4 @@
-Estado: Acreditado — decisiones D-01 a D-18 tomadas durante F00–F09
+Estado: Acreditado — decisiones D-01 a D-20 tomadas durante F00–F12
 
 # Decisiones (ADR breves)
 
@@ -14,7 +14,8 @@ Formato: contexto → decisión → consecuencias.
 
 ## D-02 — Constitución del proyecto v1.0.0
 
-- Contexto: desarrollo agéntico (Claude Code + Spec Kit) con revisión del autor.
+- Contexto: un proyecto con muchas fases y una entrega evaluada necesita reglas comunes antes de
+  escribir código.
 - Decisión: se adopta una constitución de 9 principios (evidencia antes que afirmación,
   trazabilidad, stack cerrado, idempotencia, calidad explícita, seguridad, operación segura del
   clúster, entrega incremental y simplicidad proporcional).
@@ -159,3 +160,30 @@ Formato: contexto → decisión → consecuencias.
   (anio)` se demuestra pero no aporta con 1 fichero; `VACUUM` solo en `DRY RUN` con 168 h.
 - Consecuencias: el valor por defecto del pipeline no cambia (`spark.shuffle_partitions: null` en la
   configuración) porque la mejora es pequeña y depende del volumen.
+
+## D-19 — Dashboard y Power BI sobre una exportación CSV de Gold
+
+- Contexto: los marts deben poder consumirse fuera de Spark, en un dashboard (Streamlit con
+  Plotly) y en Power BI; el metastore Derby solo admite una sesión Spark, `streamlit`
+  no está en la imagen y Power BI Desktop no lee Delta de un metastore Hive dentro de Docker.
+- Decisión: `scripts/exportar_gold.py` exporta las 10 tablas de `wn_gold` a CSV en una sola sesión
+  Spark (cerrada con `spark.stop()`), con un manifiesto de filas y SHA-256. El dashboard se ejecuta en
+  el host sin Spark y Power BI usa los mismos CSV. No se tocan los pipelines, los notebooks ni la
+  imagen Docker.
+- Consecuencias: el consumo es una instantánea y hay que repetir la exportación tras cada carga. El
+  winrate de Power BI se recalcula con DAX (Wilson con z = 1,96, igual que el pipeline) para respetar
+  los filtros. En Databricks, el equivalente sería un dashboard de Databricks SQL o Power BI
+  conectado al SQL warehouse.
+
+## D-20 — Informe Power BI como proyecto `.pbip` generado por código
+
+- Contexto: un `.pbix` es binario, no se puede revisar en un PR y guarda rutas absolutas del
+  equipo donde se creó.
+- Decisión: `powerbi/generar_pbip.py` escribe un proyecto Power BI (`.pbip`) en texto: modelo TMDL,
+  informe PBIR de 6 páginas validado contra los esquemas de Microsoft, tema y `medidas.dax`. Todas
+  las medidas viven en la tabla `_Medidas` (INC-06). Como Power Query no admite rutas relativas, el
+  script calcula `<raíz del proyecto>/powerbi/datos/` en cada equipo; en el repositorio el
+  parámetro `RutaDatos` lleva un valor genérico.
+- Consecuencias: el informe es versionable y reproducible, y cualquier cambio de medida o de
+  maquetación se hace en el generador. Tras abrir el proyecto hay que actualizar el modelo una vez,
+  porque el `.pbip` no guarda datos.

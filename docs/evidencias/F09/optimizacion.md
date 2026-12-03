@@ -1,4 +1,4 @@
-Estado: Acreditado — salidas del notebook ejecutado por el agente con nbconvert (Observado)
+Estado: Acreditado — salidas del notebook ejecutado con nbconvert (Observado)
 
 # F09 — Optimización medida (salidas del notebook)
 

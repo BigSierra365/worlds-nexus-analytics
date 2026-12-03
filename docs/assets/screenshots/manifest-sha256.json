@@ -1,8 +1,15 @@
 {
-  "f01-01-master-ui.png": "ef2f896cba4808ad3a67977eae9ba328e9f7d28433430cf8a8c47ee6c4916390",
-  "f07-01-spark-ui-jobs.png": "f07820228f76c606ba14abe3edc1d0756633c897cb84e9bddb3e485eb48080a7",
-  "f07-02-spark-ui-executors.png": "8277ba52588191b4c07ea22d351a40647255e7e876dee4c5941b4fd5b04e4d7d",
+  "f01-01-master-ui.png": "df70fdafb986bc43f52f03d77c6ed3870f4ff4c5af01a753e2915459e0b57184",
+  "f07-01-spark-ui-jobs.png": "6d0c30a00894baa0a45dc57043dcf667d47cd6eda764e7f048f682046552bb0c",
+  "f07-02-spark-ui-executors.png": "1da64f47a332b5c8ecbffc723692f0a60ab98151962f662d918acabbfadffe76",
+  "f07-03-spark-ui-sql.png": "a8d53267616a40bf88055e17fa73e8c42aa2568a2aa4094d692e28bd4b883e9e",
   "f11-01-jupyterlab-carga-incremental.png": "3e9943d3387a1909e6213041726d6dd844759e8a24be38afac01600e2aae9d08",
-  "f11-02-github-prs.png": "17fd193ab8cc8a7024a3cf8d00fedffe1c552dba7b23507e9775c53a85befded",
-  "f11-03-github-actions.png": "9c6155e389cb9a8d9f03460a1c59ca11aac47819b44516e31aa8fec0ec428c52"
+  "f11-02-github-prs.png": "1900cfec5a379eaea76e22b1552c8bccfcc592371aa66590bfcbe322baf970bf",
+  "f11-03-github-actions.png": "cfe89ff7821e9eaea5812199a571d3892c0cdfc1ed9444187f071c315246b098",
+  "f12-01-dashboard-resumen.png": "994d2af5d2a46794ba3472f0bc9ed4cbde316be1a414ba86f7ddc8d63ea1b87a",
+  "f12-02-dashboard-equipos.png": "e7f89404d0d1bd7e16339df475f1f402fd9926559ab1bf749e418332d9bf6ce6",
+  "f12-03-dashboard-campeones.png": "f7231b398b3d2e7a20fe4c97e5cc606e1acb8e0ef0a03710cc46f9ccbeb753e1",
+  "f12-04-dashboard-roles.png": "7f61ce663feb4cab3ecbb944c52db8f16edbf47251f47158d67fab87d4685f62",
+  "f12-05-dashboard-regiones.png": "6314df001d47b16028bc4c8c9aec3469b5d8ff326aaae7f059b5fc4a58807183",
+  "f12-06-dashboard-movil.png": "dd7541fc5ce02ab6faaf275b1eb8681cdc564af29bd038965ab6bb9b6813382d"
 }

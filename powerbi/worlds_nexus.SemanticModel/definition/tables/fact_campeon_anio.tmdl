@@ -1,0 +1,258 @@
+table fact_campeon_anio
+	lineageTag: 8c33db16-731b-59e0-a19c-98fc82cd2e4c
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 33d1a71e-81ca-5a73-a015-43a6291ead5f
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column sk_campeon
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 715db208-413e-569a-b71b-561506ba28ca
+		summarizeBy: none
+		sourceColumn: sk_campeon
+
+		annotation SummarizationSetBy = User
+
+	column rol
+		dataType: string
+		lineageTag: 98883b28-ebcd-5ff4-bec0-e1ccf6afc161
+		summarizeBy: none
+		sourceColumn: rol
+
+		annotation SummarizationSetBy = User
+
+	column partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: c6d2fd07-8f1b-52bd-bcae-5b75cbcdfc8a
+		summarizeBy: none
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = User
+
+	column pct_pick
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ef6c5c11-bc6c-55b2-a25c-d3b9f66d6e1e
+		summarizeBy: none
+		sourceColumn: pct_pick
+
+		annotation SummarizationSetBy = User
+
+	column pct_ban
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 66f90e18-9be1-5df3-8cea-0f82f11eeac3
+		summarizeBy: none
+		sourceColumn: pct_ban
+
+		annotation SummarizationSetBy = User
+
+	column pct_presencia
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d87b0ded-a014-5bcf-b2c9-cc4e33ac6e65
+		summarizeBy: none
+		sourceColumn: pct_presencia
+
+		annotation SummarizationSetBy = User
+
+	column pct_victorias
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9bfc154c-e222-52c6-851b-c29964c3933c
+		summarizeBy: none
+		sourceColumn: pct_victorias
+
+		annotation SummarizationSetBy = User
+
+	column pct_counter_pick
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4fce5b49-0a1c-56db-8b46-4242ef389b40
+		summarizeBy: none
+		sourceColumn: pct_counter_pick
+
+		annotation SummarizationSetBy = User
+
+	column kills
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 31aff5be-18f0-5c06-b555-daccf7f4b1f4
+		summarizeBy: none
+		sourceColumn: kills
+
+		annotation SummarizationSetBy = User
+
+	column muertes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8407964a-5bfb-5e4b-86e0-42c096972dda
+		summarizeBy: none
+		sourceColumn: muertes
+
+		annotation SummarizationSetBy = User
+
+	column asistencias
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b67f6656-8a08-5443-81d4-4fa054c0fc8d
+		summarizeBy: none
+		sourceColumn: asistencias
+
+		annotation SummarizationSetBy = User
+
+	column kda
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34c6a790-52b3-548c-8b9a-8c3a0ee7fa20
+		summarizeBy: none
+		sourceColumn: kda
+
+		annotation SummarizationSetBy = User
+
+	column pct_participacion_kills
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0eb5e87e-b3fc-5387-981f-fb721d825fa4
+		summarizeBy: none
+		sourceColumn: pct_participacion_kills
+
+		annotation SummarizationSetBy = User
+
+	column pct_muertes_equipo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 38a4d6a1-d5c9-5a90-ab40-a1c3b79c128d
+		summarizeBy: none
+		sourceColumn: pct_muertes_equipo
+
+		annotation SummarizationSetBy = User
+
+	column pct_primera_sangre
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e198a7dd-2cd6-53fd-821e-dc1ef1a73802
+		summarizeBy: none
+		sourceColumn: pct_primera_sangre
+
+		annotation SummarizationSetBy = User
+
+	column dif_oro_10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5465ae8b-34ae-5f7d-a305-7be055526feb
+		summarizeBy: none
+		sourceColumn: dif_oro_10
+
+		annotation SummarizationSetBy = User
+
+	column dif_xp_10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1b656906-6cc3-504c-967d-24637c66bd6a
+		summarizeBy: none
+		sourceColumn: dif_xp_10
+
+		annotation SummarizationSetBy = User
+
+	column dif_cs_10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 253eb2ec-8a6e-5ff9-b780-6b7c4b894e9a
+		summarizeBy: none
+		sourceColumn: dif_cs_10
+
+		annotation SummarizationSetBy = User
+
+	column cs_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b92ee2f1-2c4e-5035-b047-f5feea98c8c7
+		summarizeBy: none
+		sourceColumn: cs_min
+
+		annotation SummarizationSetBy = User
+
+	column pct_cs_post15
+		dataType: double
+		formatString: 0.0%
+		lineageTag: db14d155-9971-559e-b458-f614819ea512
+		summarizeBy: none
+		sourceColumn: pct_cs_post15
+
+		annotation SummarizationSetBy = User
+
+	column dano_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 88f0495f-e21e-567f-b230-41ea02ff2193
+		summarizeBy: none
+		sourceColumn: dano_min
+
+		annotation SummarizationSetBy = User
+
+	column pct_dano
+		dataType: double
+		formatString: 0.0%
+		lineageTag: baddca5e-4e02-57c5-9fa8-9528b1b60f7d
+		summarizeBy: none
+		sourceColumn: pct_dano
+
+		annotation SummarizationSetBy = User
+
+	column pct_oro
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ee232e8c-bd73-548b-9627-82bca6568a20
+		summarizeBy: none
+		sourceColumn: pct_oro
+
+		annotation SummarizationSetBy = User
+
+	column wards_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7672be94-5125-5cbb-93be-bbb4b44c3c04
+		summarizeBy: none
+		sourceColumn: wards_min
+
+		annotation SummarizationSetBy = User
+
+	column wards_limpiados_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: afee61a0-e2e1-5784-92c5-f4701aae8e1d
+		summarizeBy: none
+		sourceColumn: wards_limpiados_min
+
+		annotation SummarizationSetBy = User
+
+	column victorias_estimadas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6af47e11-56b8-5160-8c8c-5bcf7d899107
+		summarizeBy: none
+		sourceColumn: victorias_estimadas
+
+		annotation SummarizationSetBy = User
+
+	partition fact_campeon_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "fact_campeon_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"sk_campeon", Int64.Type}, {"rol", type text}, {"partidas", Int64.Type}, {"pct_pick", type number}, {"pct_ban", type number}, {"pct_presencia", type number}, {"pct_victorias", type number}, {"pct_counter_pick", type number}, {"kills", type number}, {"muertes", type number}, {"asistencias", type number}, {"kda", type number}, {"pct_participacion_kills", type number}, {"pct_muertes_equipo", type number}, {"pct_primera_sangre", type number}, {"dif_oro_10", type number}, {"dif_xp_10", type number}, {"dif_cs_10", type number}, {"cs_min", type number}, {"pct_cs_post15", type number}, {"dano_min", type number}, {"pct_dano", type number}, {"pct_oro", type number}, {"wards_min", type number}, {"wards_limpiados_min", type number}, {"victorias_estimadas", type number}}, "en-US"),
+				    SinTecnicas = Table.RemoveColumns(Tipado, {"_hash_registro"})
+				in
+				    SinTecnicas
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,44 @@
+relationship 6f5edd1b-550a-5a6e-82fd-b88df62f60fb
+	fromColumn: fact_equipo_anio.anio
+	toColumn: dim_anio.anio
+
+relationship 47d047f2-0ce9-55c4-9f3e-d713bc24bd87
+	fromColumn: fact_campeon_anio.anio
+	toColumn: dim_anio.anio
+
+relationship 8096f083-6593-5963-9e31-94ad5f989299
+	fromColumn: mart_equipo_anio.anio
+	toColumn: dim_anio.anio
+
+relationship 29cd3cb8-4814-5f07-be0e-409ec72af9f1
+	fromColumn: mart_campeon_anio.anio
+	toColumn: dim_anio.anio
+
+relationship a761e597-2684-590c-8f4f-522393001ba7
+	fromColumn: mart_rol_anio.anio
+	toColumn: dim_anio.anio
+
+relationship 218012eb-311e-56fe-825e-39eb77783001
+	fromColumn: mart_region_anio.anio
+	toColumn: dim_anio.anio
+
+relationship 79d717fe-2bcf-57c7-9906-72ca704449ea
+	fromColumn: fact_equipo_anio.sk_equipo
+	toColumn: dim_equipo.sk_equipo
+
+relationship 3c4e5d0b-7cc7-5631-b51c-fdbd73764377
+	fromColumn: fact_campeon_anio.sk_campeon
+	toColumn: dim_campeon.sk_campeon
+
+relationship cf59f3c4-c0dd-524a-a28a-5f9dc3df9d79
+	fromColumn: fact_campeon_anio.rol
+	toColumn: dim_rol.rol
+
+relationship 57349c48-84d7-566b-8b7f-99ef235efb61
+	fromColumn: mart_rol_anio.rol
+	toColumn: dim_rol.rol
+
+relationship 49ea0628-4d12-5eab-863e-bc1c7b7c8d87
+	fromColumn: mart_campeon_anio.rol
+	toColumn: dim_rol.rol
+

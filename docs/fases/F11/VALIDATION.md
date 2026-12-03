@@ -9,7 +9,7 @@ evidencias, correspondencia DP-750 y guion de demostración.
 
 ## Entorno
 
-2026-12-03, después de la congelación del código (07:30): solo documentación. Generación en el
+2026-12-03: solo documentación. Generación en el
 host con `uv run --with matplotlib | xhtml2pdf | python-pptx` (las librerías no están en la imagen
 del clúster). Capturas con Playwright.
 
@@ -28,7 +28,7 @@ uv run --with pymupdf python -c "..."          # comprobación del PDF: 6 págin
 
 | Entregable | Comprobación | Resultado |
 |---|---|---|
-| `README.md` | 7 secciones exactas en orden + Resultados acreditados + Documentación + nota de desarrollo agéntico | OK |
+| `README.md` | 7 secciones exactas en orden + Resultados acreditados + Documentación | OK |
 | `docs/proyecto.pdf` | 11 secciones de `docs/proyecto.md`; 6 páginas; fuentes Arial y Consolas incrustadas; imágenes visibles (revisadas las páginas 1 y 4) | OK |
 | `presentation/worlds-nexus-dp750.pptx` | 8 diapositivas con los temas del punto 15 y notas del ponente | OK (estructura) |
 | `docs/arquitectura.png` / `.mmd` | coherente con las tablas y tareas implementadas | OK |

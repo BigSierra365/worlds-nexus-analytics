@@ -1,0 +1,120 @@
+table mart_campeon_anio
+	lineageTag: 65a627ee-6fcd-5241-9049-5385555b935b
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 24c15e2e-9c3a-56e7-ab1c-59fb0249c935
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column campeon
+		dataType: string
+		lineageTag: e19ef1a0-a634-584f-a090-3243d0719e2d
+		summarizeBy: none
+		sourceColumn: campeon
+
+		annotation SummarizationSetBy = User
+
+	column rol
+		dataType: string
+		lineageTag: 4b0cab3f-300d-584e-ab87-593bbb396ee4
+		summarizeBy: none
+		sourceColumn: rol
+
+		annotation SummarizationSetBy = User
+
+	column partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5a6d2faf-66f2-5980-8d59-ad9301bfa3e9
+		summarizeBy: none
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = User
+
+	column victorias_estimadas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 355ab8ec-0fab-5915-8aa7-49ea41e0dbc2
+		summarizeBy: none
+		sourceColumn: victorias_estimadas
+
+		annotation SummarizationSetBy = User
+
+	column winrate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d43cdb91-d06d-50e8-b324-2fa9d00ba128
+		summarizeBy: none
+		sourceColumn: winrate
+
+		annotation SummarizationSetBy = User
+
+	column wilson_inf
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8d62ce2c-0ba4-5dbc-806f-3e15537f2e93
+		summarizeBy: none
+		sourceColumn: wilson_inf
+
+		annotation SummarizationSetBy = User
+
+	column wilson_sup
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ea365996-e69d-5d0b-9860-1fb194e0f96a
+		summarizeBy: none
+		sourceColumn: wilson_sup
+
+		annotation SummarizationSetBy = User
+
+	column pct_presencia
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 493c0fd5-7b0b-5c0e-af2c-14195c4e52c3
+		summarizeBy: none
+		sourceColumn: pct_presencia
+
+		annotation SummarizationSetBy = User
+
+	column pct_ban
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e47d2627-54ac-5346-9922-70af52e5535f
+		summarizeBy: none
+		sourceColumn: pct_ban
+
+		annotation SummarizationSetBy = User
+
+	column kda
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ecc50c7d-e220-5e98-96b2-c8862523d5e8
+		summarizeBy: none
+		sourceColumn: kda
+
+		annotation SummarizationSetBy = User
+
+	column dano_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e384728-63eb-566e-805e-58c4f09ab448
+		summarizeBy: none
+		sourceColumn: dano_min
+
+		annotation SummarizationSetBy = User
+
+	partition mart_campeon_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "mart_campeon_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"campeon", type text}, {"rol", type text}, {"partidas", Int64.Type}, {"victorias_estimadas", type number}, {"winrate", type number}, {"wilson_inf", type number}, {"wilson_sup", type number}, {"pct_presencia", type number}, {"pct_ban", type number}, {"kda", type number}, {"dano_min", type number}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table
