@@ -81,7 +81,7 @@ Esta comprobación queda *Pendiente* hasta que exista el `.pbix`.
 `generar_pbip.py` escribe un proyecto Power BI (`worlds_nexus.pbip`) con el mismo modelo, las mismas medidas en `_Medidas` y las 6 páginas descritas arriba ya maquetadas. No es imprescindible: el informe se puede construir entero con la guía anterior.
 
 - Los ficheros JSON del informe se validaron contra los esquemas publicados por Microsoft, y `comprobar_colisiones.py` no encuentra colisiones ni referencias rotas (evidencia en `docs/evidencias/FDASH/powerbi_colisiones.md`).
-- La primera versión no abría en Power BI Desktop por la colisión `Partidas`/`partidas`, ya corregida. Con la versión corregida, la apertura en Power BI Desktop está *Pendiente* de comprobar.
+- La primera versión no abría en Power BI Desktop por la colisión `Partidas`/`partidas`, ya corregida. La versión corregida abre en Power BI Desktop. Al abrirla, los objetos visuales salen vacíos hasta la primera actualización, porque el proyecto no guarda datos. Tras actualizar, el modelo carga las 10 tablas y las medidas dan los valores de la comprobación sugerida (evidencia en `docs/evidencias/FDASH/powerbi_refresco.md`).
 - Uso: `python powerbi/generar_pbip.py --ruta-datos <ruta absoluta de powerbi\datos\>`. Abre `worlds_nexus.pbip` con Power BI Desktop, pulsa Inicio > Actualizar (el proyecto no lleva datos) y guarda como `.pbix`. Si la ruta no es la de tu equipo: Transformar datos > Editar parámetros > `RutaDatos`.
 - `medidas.dax` lo escribe este mismo script: si cambias una medida, cámbiala en `generar_pbip.py` y vuelve a ejecutarlo.
 
