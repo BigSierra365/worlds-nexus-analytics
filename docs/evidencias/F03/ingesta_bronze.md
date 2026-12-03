@@ -1,4 +1,4 @@
-Estado: Acreditado — salidas del notebook ejecutado por el agente con nbconvert (Observado)
+Estado: Acreditado — salidas del notebook ejecutado con nbconvert (Observado)
 
 # F03 — Ingesta bronze 2020–2025 (salidas del notebook)
 

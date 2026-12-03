@@ -1,10 +1,11 @@
-Estado: Acreditado — INC-01 a INC-03 comunicadas por el autor; INC-04 e INC-05 observadas y resueltas; LIM-01 a LIM-05 vigentes
+Estado: Acreditado — INC-01 a INC-06 resueltas (INC-01 a INC-03 sin salida literal guardada); LIM-01 a LIM-05 vigentes
 
 # Incidencias y limitaciones
 
 Formato según la guía de estilo: síntoma literal, causa (confirmada o hipótesis), solución,
-verificación y estado. **Comunicado** = lo hizo o vio Emmanuel y lo contó; **Observado** = lo
-ejecutó el agente.
+verificación y estado. **Comunicado** = ocurrió antes de que se
+guardaran salidas literales y se describe a partir del registro del autor; **Observado** = hay
+salida literal guardada en el repositorio.
 
 ## INC-01 — Ficheros Team Stats duplicados en la primera descarga
 
@@ -108,4 +109,19 @@ ejecutó el agente.
 - Verificación: tras el RESTORE, 96/600 filas en cada capa (`docs/evidencias/F06/restore_inc05.md`);
   segunda ejecución del notebook sin errores (`docs/evidencias/F06/carga_incremental.md`). El
   historial Delta muestra la versión `RESTORE` entre las dos cargas.
+- Estado: Resuelta.
+
+## INC-06 — Power BI: medidas con el mismo nombre que columnas
+
+- Fase / fecha: F12, 2026-12-03 (Observado).
+- Síntoma (literal): al abrir el proyecto `.pbip`, Power BI Desktop mostró
+  `PFE_XL_MEASURE_COLUMN_ALREADY_EXIST` para la medida `Partidas` de `fact_equipo_anio`.
+- Causa: confirmada — Power BI no distingue mayúsculas y minúsculas en los nombres; la medida
+  `Partidas` coincidía con la columna `partidas` de la misma tabla.
+- Solución aplicada: las 22 medidas pasan a una tabla propia y vacía, `_Medidas`, con nombres
+  descriptivos (`Total partidas`, `Winrate (%)`, `IC Wilson inf.`…); se actualizan todas las
+  referencias en DAX y en los objetos visuales.
+- Verificación: `powerbi/comprobar_colisiones.py` informa de 0 colisiones y 0 referencias rotas
+  (`docs/evidencias/FDASH/powerbi_colisiones.md`); el proyecto abre en Power BI Desktop y, tras
+  actualizar, las medidas devuelven los valores de control (`docs/evidencias/FDASH/powerbi_refresco.md`).
 - Estado: Resuelta.

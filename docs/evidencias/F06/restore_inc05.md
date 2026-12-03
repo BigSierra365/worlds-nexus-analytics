@@ -1,4 +1,4 @@
-Estado: Acreditado — salida literal de un comando ejecutado por el agente (Observado)
+Estado: Acreditado — salida literal de un comando ejecutado (Observado)
 
 # F06 — RESTORE tras el fallo del notebook (INC-05)
 

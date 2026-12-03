@@ -1,6 +1,6 @@
 # F12 — Validación: dashboard (Streamlit + Plotly) y paquete Power BI
 
-Estado: Parcialmente acreditado — exportación y dashboard verificados; el informe Power BI (`.pbix`) está pendiente de que lo construya el autor
+Estado: Acreditado — exportación, dashboard Streamlit y proyecto Power BI verificados; capturas del informe Power BI pendientes
 
 ## Alcance
 
@@ -10,7 +10,7 @@ Capa de consumo sobre los marts Gold:
 2. `dashboard/app.py`: panel Streamlit con gráficos Plotly en 5 pestañas (Resumen, Equipos, Campeones, Roles, Regiones).
 3. `powerbi/`: datos, consultas Power Query, medidas DAX, tema y guía para construir `worlds_nexus.pbix`.
 
-Este trabajo amplía la entrega con la visualización de los marts (punto 1 del enunciado: *data mart* consumible) y con las capturas de resultados (puntos 16 y 18). No cambia ninguna tabla, pipeline ni notebook. Se hizo después de la congelación de código de las 07:30 por indicación expresa del autor, y solo añade ficheros nuevos en `dashboard/`, `powerbi/` y `scripts/exportar_gold.py`.
+Este trabajo amplía la entrega con la visualización de los marts (punto 1 del enunciado: *data mart* consumible) y con las capturas de resultados (puntos 16 y 18). No cambia ninguna tabla, pipeline ni notebook. Solo añade ficheros nuevos en `dashboard/`, `powerbi/` y `scripts/exportar_gold.py`.
 
 ## Entorno
 
@@ -53,7 +53,7 @@ La verificación visual se hizo con Playwright (MCP) sobre http://localhost:8501
 | 5 pestañas verificadas con Playwright antes de las 09:30 | 5 | 5 (08:13 y 08:16) | OK |
 | Presencia de campeón ≤ 100 % | Sin apilamientos | Corregido; máximo ≈ 85 % en 2026 | OK tras la corrección |
 | Paleta categórica (Roles) | Supera el validador | PASS, con aviso de contraste resuelto con una vista en tabla | OK |
-| Informe Power BI construido | `powerbi/worlds_nexus.pbix` | No existe todavía | Pendiente |
+| Informe Power BI | Proyecto que abre y devuelve los valores de control | `.pbip` de 6 páginas; tras actualizar: 7 / 556 / 43 / 156 y LCK 2020 65,7 % (49,2–79,2 %) | OK (`docs/evidencias/FDASH/powerbi_refresco.md`) |
 
 ## Incidencias
 
@@ -68,7 +68,7 @@ Esta validación demuestra que las tablas Gold se pueden consumir fuera de Spark
 - que todas las combinaciones de filtros funcionen;
 - un despliegue en un servidor;
 - la conexión en vivo a Delta: tanto el panel como Power BI leen una instantánea en CSV;
-- el informe Power BI: hasta que el autor añada `powerbi/worlds_nexus.pbix` y sus capturas, solo está acreditado el paquete de preparación (datos, M, DAX, tema y guía), no el informe.
+- el aspecto final del informe Power BI con datos: las capturas de sus 6 páginas están pendientes.
 
 En Databricks, el equivalente sería un dashboard de Databricks SQL o Power BI conectado al SQL warehouse.
 

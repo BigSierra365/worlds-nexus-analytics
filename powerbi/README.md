@@ -1,6 +1,6 @@
 # Paquete Power BI — Worlds Nexus
 
-Estado: **Parcialmente acreditado.** Los datos, las medidas, el tema y la guía de construcción están preparados y revisados. El informe `worlds_nexus.pbix` y sus capturas los construye el autor en Power BI Desktop; hasta que estén en el repositorio, el informe figura como *Pendiente*.
+Estado: **Acreditado.** El proyecto `worlds_nexus.pbip` (6 páginas) abre en Power BI Desktop y, tras actualizar, sus medidas devuelven los valores de control. Las capturas del informe están *Pendientes*.
 
 ## Por qué CSV y no conexión directa
 

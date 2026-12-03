@@ -1,3 +1,5 @@
+Estado: Acreditado — comprobación estática ejecutada; salidas literales (Observado)
+
 # Power BI: colisiones de nombre entre medidas y columnas
 
 Fecha: 2026-12-03, 10:35–10:45 (Europe/Madrid). Rama `001-f12-dashboard`, worktree local `wn-f12`.

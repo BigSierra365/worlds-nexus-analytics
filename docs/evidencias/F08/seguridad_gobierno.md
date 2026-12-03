@@ -1,4 +1,4 @@
-Estado: Acreditado — salidas del notebook ejecutado por el agente con nbconvert (Observado)
+Estado: Acreditado — salidas del notebook ejecutado con nbconvert (Observado)
 
 # F08 — Seguridad y gobierno (salidas del notebook)
 

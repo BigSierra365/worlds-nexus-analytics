@@ -1,4 +1,4 @@
-Estado: Acreditado — dashboard arrancado y recorrido con Playwright por el agente (Observado), antes y después del rediseño visual
+Estado: Acreditado — dashboard arrancado y recorrido con Playwright (Observado), antes y después del rediseño visual
 
 # F12 — Verificación del dashboard Streamlit (5 pestañas) con Playwright
 

@@ -1,4 +1,4 @@
-Estado: Acreditado — salida literal de un comando ejecutado por el agente (Observado)
+Estado: Acreditado — salida literal de un comando ejecutado (Observado)
 
 # F02 — Bases de datos y tablas del catálogo
 

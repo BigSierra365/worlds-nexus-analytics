@@ -45,4 +45,4 @@ Aplicado con `sql/03_seguridad.sql` y comprobado en `notebooks/06_seguridad_gobi
 | 5 | Intento de `GRANT` | `ParseException: [INVALID_STATEMENT_OR_CLAUSE] The statement or clause: GRANT is not valid. SQLSTATE: 42601` | Que Spark OSS no tiene permisos SQL (LIM-03) | — |
 
 Sin secretos: el proyecto no usa credenciales; `.env` está en `.gitignore` y cada PR pasa la
-comprobación de privacidad (`docs/evidencias/FNN/privacidad.md`).
+comprobación de privacidad (`docs/evidencias/F00/privacidad.md` a `docs/evidencias/F11/privacidad.md`, una por fase).

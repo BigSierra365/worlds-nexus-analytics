@@ -1,3 +1,5 @@
+Estado: Acreditado — refresco del modelo y consultas DAX ejecutados; salida literal (Observado)
+
 # Evidencia — Carga de datos del proyecto Power BI (`.pbip`)
 
 Fecha: 2026-12-03 · Rama `001-f12-dashboard`

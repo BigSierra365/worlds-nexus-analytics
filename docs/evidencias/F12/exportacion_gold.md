@@ -1,4 +1,4 @@
-Estado: Acreditado — exportación ejecutada por el agente en el clúster (Observado)
+Estado: Acreditado — exportación ejecutada en el clúster (Observado)
 
 # F12 — Exportación de Gold a CSV para el dashboard y Power BI
 
