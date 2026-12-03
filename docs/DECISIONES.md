@@ -60,3 +60,45 @@ Formato: contexto → decisión → consecuencias.
 - Decisión: bronze con `LOCATION /opt/datos/bronze/<bd>/<tabla>`; el resto en el warehouse.
 - Consecuencias: bronze se puede volver a registrar desde su ruta; el resto se reconstruye con
   `--full-refresh`.
+
+## D-08 — Filas de campeones solo baneados
+
+- Contexto: cada año hay entre 2 y 7 filas con `Pos = "-"`, GP = 0 y métricas `"-"` (campeones
+  baneados que nunca se eligieron).
+- Decisión: se conservan con `posicion = 'ninguna'`, métricas nulas; cuentan para baneos y
+  presencia y quedan fuera de winrate y Wilson. R3 (`GP > 0`) no se les aplica.
+- Consecuencias: no se pierden filas (leídas = válidas + cuarentena) ni hay falsos rechazos.
+
+## D-09 — Reglas de parseo y tipos de silver
+
+- Contexto: porcentajes como texto (`"45%"`), vacíos, `"-"` y negativos.
+- Decisión: porcentaje = quitar `%`, `try_cast` a `decimal(9,4)` y dividir entre 100;
+  `""`/`"-"` → nulo; un valor no vacío que no se puede convertir es un fallo **R2**. Tipos:
+  `int`, `decimal(8,2)` y `decimal(9,4)` (algo más anchos que los del contrato inicial, para que
+  ningún valor válido se pierda por desbordamiento).
+- Consecuencias: el parseo nunca rompe la carga; los errores van a cuarentena con la columna.
+
+## D-10 — Sin UDF de Python
+
+- Contexto: los workers no tienen el paquete `src/`.
+- Decisión: solo funciones nativas (`pyspark.sql.functions`, funciones de orden superior como
+  `F.filter` y `F.exists`); las funciones del proyecto devuelven expresiones `Column` que se
+  construyen en el driver.
+- Consecuencias: el plan lo optimiza Catalyst y no hay errores `ModuleNotFoundError` en los
+  executors.
+
+## D-11 — Orden y alcance de las reglas R4 y R6
+
+- Contexto: R4 (cruce de partidas) y R6 (rangos) son reglas por año.
+- Decisión: se evalúan solo sobre las filas que pasan las reglas por fila (R1, R2, R3, R5, R7);
+  si fallan, todas las filas de ese año (de ambas entidades) van a cuarentena.
+- Consecuencias: unas pocas filas sucias no invalidan un año entero, pero un año inconsistente
+  (como en INC-01) nunca llega a gold.
+
+## D-12 — Fichero corregido y MERGE por hash de negocio
+
+- Contexto: re-ejecutar no debe duplicar y un fichero corregido debe actualizar solo lo que cambia.
+- Decisión: silver lee la versión más reciente de cada fichero de bronze; `MERGE` por clave de
+  negocio que solo actualiza si cambia `_hash_registro` (SHA-256 de las columnas de negocio).
+- Consecuencias: repetir una carga da 0 inserciones y 0 actualizaciones; un fichero corregido
+  actualiza solo sus filas modificadas.
