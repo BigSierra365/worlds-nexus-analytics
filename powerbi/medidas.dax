@@ -57,3 +57,46 @@ Presencia campeon = MAX ( fact_campeon_anio[pct_presencia] )
 Partidas Main Event = SUM ( dim_anio[num_partidas] )
 
 Ediciones = DISTINCTCOUNT ( dim_anio[anio] )
+
+// ===== Medidas añadidas en el proyecto generado (powerbi/generar_pbip.py) =====
+// El modelo de worlds_nexus.SemanticModel ya las incluye; aquí se copian para la construcción manual.
+
+// Tabla fact_equipo_anio
+Oro a los 15 =
+DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[dif_oro_15] * fact_equipo_anio[partidas] ), [Partidas] )
+
+Duracion media (min) =
+DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[duracion_media_min] * fact_equipo_anio[partidas] ), [Partidas] )
+
+// Tabla fact_campeon_anio (intervalo aproximado: las victorias de campeón son estimadas)
+Wilson inferior campeon =
+VAR n = [Partidas campeon]
+VAR p = [Winrate campeon]
+VAR z = 1.96
+RETURN
+    IF (
+        n > 0,
+        ( p + z * z / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z * z / ( 4 * n * n ) ) )
+            / ( 1 + z * z / n )
+    )
+
+Wilson superior campeon =
+VAR n = [Partidas campeon]
+VAR p = [Winrate campeon]
+VAR z = 1.96
+RETURN
+    IF (
+        n > 0,
+        ( p + z * z / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z * z / ( 4 * n * n ) ) )
+            / ( 1 + z * z / n )
+    )
+
+Ban campeon = MAX ( fact_campeon_anio[pct_ban] )
+
+// Tabla dim_anio
+Campeones por edicion = SUM ( dim_anio[num_campeones_distintos] )
+
+// Tabla mart_rol_anio
+Concentracion top 3 = AVERAGE ( mart_rol_anio[concentracion_top3] )
+
+KDA ponderado = AVERAGE ( mart_rol_anio[kda_ponderado] )

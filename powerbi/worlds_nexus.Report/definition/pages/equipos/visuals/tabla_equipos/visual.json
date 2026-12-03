@@ -1,0 +1,241 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tabla_equipos",
+  "position": {
+    "x": 644,
+    "y": 426,
+    "z": 2200,
+    "height": 258,
+    "width": 612,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_equipo"
+                    }
+                  },
+                  "Property": "equipo"
+                }
+              },
+              "queryRef": "dim_equipo.equipo",
+              "nativeQueryRef": "equipo",
+              "displayName": "Equipo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_equipo"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_equipo.region",
+              "nativeQueryRef": "region",
+              "displayName": "Región"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Partidas"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Partidas",
+              "nativeQueryRef": "Partidas",
+              "displayName": "Partidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Victorias"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Victorias",
+              "nativeQueryRef": "Victorias",
+              "displayName": "Victorias"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Winrate"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Winrate",
+              "nativeQueryRef": "Winrate",
+              "displayName": "Winrate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Wilson inferior"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Wilson inferior",
+              "nativeQueryRef": "Wilson inferior",
+              "displayName": "IC 95 % inf."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Wilson superior"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Wilson superior",
+              "nativeQueryRef": "Wilson superior",
+              "displayName": "IC 95 % sup."
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_equipo_anio"
+                  }
+                },
+                "Property": "Wilson inferior"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por equipo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por equipo'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnFormatting": [
+        {
+          "properties": {
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#2C4E7A'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#E84057'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#3A4560'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_equipo_anio.Winrate"
+          }
+        }
+      ]
+    }
+  }
+}

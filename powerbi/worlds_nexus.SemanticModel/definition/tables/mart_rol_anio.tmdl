@@ -1,0 +1,141 @@
+table mart_rol_anio
+	lineageTag: 0a241dcf-0d45-580d-ab4a-1d688700d637
+
+	/// Parte de las partidas del rol que jugaron sus 3 campeones más usados.
+	measure 'Concentracion top 3' = AVERAGE ( mart_rol_anio[concentracion_top3] )
+		formatString: 0.0%
+		displayFolder: Roles
+		lineageTag: cf48425a-498e-5757-a426-66b0397f852b
+
+	/// KDA del rol ponderado por partidas.
+	measure 'KDA ponderado' = AVERAGE ( mart_rol_anio[kda_ponderado] )
+		formatString: #,0.00
+		displayFolder: Roles
+		lineageTag: f88e5a66-2248-57e9-a72a-2077dce1acde
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a0c144dd-bb41-5d4d-91ed-8ed46c1779d7
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column rol
+		dataType: string
+		lineageTag: 2864847e-049b-5fea-848d-69281b1d5e8e
+		summarizeBy: none
+		sourceColumn: rol
+
+		annotation SummarizationSetBy = User
+
+	column partidas_rol
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0a12775c-fa2d-5d1c-8443-da56317eaff0
+		summarizeBy: none
+		sourceColumn: partidas_rol
+
+		annotation SummarizationSetBy = User
+
+	column campeones_distintos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 093a4b4d-253e-5791-95c5-d284f818d557
+		summarizeBy: none
+		sourceColumn: campeones_distintos
+
+		annotation SummarizationSetBy = User
+
+	column concentracion_top3
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4781e9a8-4e67-5e6d-b079-786390ba5d03
+		summarizeBy: none
+		sourceColumn: concentracion_top3
+
+		annotation SummarizationSetBy = User
+
+	column kda_ponderado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2d044bd8-ff3d-53e9-abab-0045e2d8f398
+		summarizeBy: none
+		sourceColumn: kda_ponderado
+
+		annotation SummarizationSetBy = User
+
+	column dano_min_ponderado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 99d3145a-c8d7-527e-ac1e-a45081d0fbe3
+		summarizeBy: none
+		sourceColumn: dano_min_ponderado
+
+		annotation SummarizationSetBy = User
+
+	column cs_min_ponderado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3c830223-7cb8-5511-b9f2-fdcb2b1d8272
+		summarizeBy: none
+		sourceColumn: cs_min_ponderado
+
+		annotation SummarizationSetBy = User
+
+	column campeon_mas_jugado
+		dataType: string
+		lineageTag: d870a740-20ea-5dae-abf3-da72bc107701
+		summarizeBy: none
+		sourceColumn: campeon_mas_jugado
+
+		annotation SummarizationSetBy = User
+
+	column partidas_campeon_mas_jugado
+		dataType: int64
+		formatString: #,0
+		lineageTag: 26aabcbc-6ffa-5645-b814-7a3466c6e979
+		summarizeBy: none
+		sourceColumn: partidas_campeon_mas_jugado
+
+		annotation SummarizationSetBy = User
+
+	column winrate_campeon_mas_jugado
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e77370fb-bb0b-5cd4-85a9-1491b665e250
+		summarizeBy: none
+		sourceColumn: winrate_campeon_mas_jugado
+
+		annotation SummarizationSetBy = User
+
+	column wilson_inf
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e5519f07-4f6a-552b-abf8-b1102a4714da
+		summarizeBy: none
+		sourceColumn: wilson_inf
+
+		annotation SummarizationSetBy = User
+
+	column wilson_sup
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 202da871-37b9-5eb3-b48e-d7e2a5909d59
+		summarizeBy: none
+		sourceColumn: wilson_sup
+
+		annotation SummarizationSetBy = User
+
+	partition mart_rol_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "mart_rol_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"rol", type text}, {"partidas_rol", Int64.Type}, {"campeones_distintos", Int64.Type}, {"concentracion_top3", type number}, {"kda_ponderado", type number}, {"dano_min_ponderado", type number}, {"cs_min_ponderado", type number}, {"campeon_mas_jugado", type text}, {"partidas_campeon_mas_jugado", Int64.Type}, {"winrate_campeon_mas_jugado", type number}, {"wilson_inf", type number}, {"wilson_sup", type number}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

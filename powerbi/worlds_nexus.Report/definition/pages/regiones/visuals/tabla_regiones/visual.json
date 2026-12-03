@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tabla_regiones",
+  "position": {
+    "x": 792,
+    "y": 464,
+    "z": 1800,
+    "height": 220,
+    "width": 464,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_equipo"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_equipo.region",
+              "nativeQueryRef": "region",
+              "displayName": "Región"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Equipos participantes"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Equipos participantes",
+              "nativeQueryRef": "Equipos participantes",
+              "displayName": "Equipos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Partidas"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Partidas",
+              "nativeQueryRef": "Partidas",
+              "displayName": "Partidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Winrate"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Winrate",
+              "nativeQueryRef": "Winrate",
+              "displayName": "Winrate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Wilson inferior"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Wilson inferior",
+              "nativeQueryRef": "Wilson inferior",
+              "displayName": "IC inf."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_equipo_anio"
+                    }
+                  },
+                  "Property": "Wilson superior"
+                }
+              },
+              "queryRef": "fact_equipo_anio.Wilson superior",
+              "nativeQueryRef": "Wilson superior",
+              "displayName": "IC sup."
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_equipo_anio"
+                  }
+                },
+                "Property": "Wilson inferior"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle del año elegido'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle del año elegido'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tabla_roles",
+  "position": {
+    "x": 24,
+    "y": 464,
+    "z": 1800,
+    "height": 220,
+    "width": 1232,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_anio"
+                    }
+                  },
+                  "Property": "anio"
+                }
+              },
+              "queryRef": "dim_anio.anio",
+              "nativeQueryRef": "anio",
+              "displayName": "Año"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_rol"
+                    }
+                  },
+                  "Property": "nombre_rol"
+                }
+              },
+              "queryRef": "dim_rol.nombre_rol",
+              "nativeQueryRef": "nombre_rol",
+              "displayName": "Rol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_rol_anio"
+                    }
+                  },
+                  "Property": "campeon_mas_jugado"
+                }
+              },
+              "queryRef": "mart_rol_anio.campeon_mas_jugado",
+              "nativeQueryRef": "campeon_mas_jugado",
+              "displayName": "Campeón más jugado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_rol_anio"
+                    }
+                  },
+                  "Property": "partidas_campeon_mas_jugado"
+                }
+              },
+              "queryRef": "mart_rol_anio.partidas_campeon_mas_jugado",
+              "nativeQueryRef": "partidas_campeon_mas_jugado",
+              "displayName": "Partidas"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_rol_anio"
+                    }
+                  },
+                  "Property": "winrate_campeon_mas_jugado"
+                }
+              },
+              "queryRef": "mart_rol_anio.winrate_campeon_mas_jugado",
+              "nativeQueryRef": "winrate_campeon_mas_jugado",
+              "displayName": "Winrate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_rol_anio"
+                    }
+                  },
+                  "Property": "wilson_inf"
+                }
+              },
+              "queryRef": "mart_rol_anio.wilson_inf",
+              "nativeQueryRef": "wilson_inf",
+              "displayName": "IC 95 % inf."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_rol_anio"
+                    }
+                  },
+                  "Property": "wilson_sup"
+                }
+              },
+              "queryRef": "mart_rol_anio.wilson_sup",
+              "nativeQueryRef": "wilson_sup",
+              "displayName": "IC 95 % sup."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_rol_anio"
+                    }
+                  },
+                  "Property": "campeones_distintos"
+                }
+              },
+              "queryRef": "mart_rol_anio.campeones_distintos",
+              "nativeQueryRef": "campeones_distintos",
+              "displayName": "Campeones distintos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_anio"
+                  }
+                },
+                "Property": "anio"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Campeón más jugado por rol y año'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Campeón más jugado por rol y año'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

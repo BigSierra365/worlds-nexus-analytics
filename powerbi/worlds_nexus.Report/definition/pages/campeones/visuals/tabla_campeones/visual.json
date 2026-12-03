@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tabla_campeones",
+  "position": {
+    "x": 644,
+    "y": 464,
+    "z": 2200,
+    "height": 220,
+    "width": 612,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_campeon"
+                    }
+                  },
+                  "Property": "campeon"
+                }
+              },
+              "queryRef": "dim_campeon.campeon",
+              "nativeQueryRef": "campeon",
+              "displayName": "Campeón"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_campeon_anio"
+                    }
+                  },
+                  "Property": "Partidas campeon"
+                }
+              },
+              "queryRef": "fact_campeon_anio.Partidas campeon",
+              "nativeQueryRef": "Partidas campeon",
+              "displayName": "Selecciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_campeon_anio"
+                    }
+                  },
+                  "Property": "Presencia campeon"
+                }
+              },
+              "queryRef": "fact_campeon_anio.Presencia campeon",
+              "nativeQueryRef": "Presencia campeon",
+              "displayName": "Presencia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_campeon_anio"
+                    }
+                  },
+                  "Property": "Winrate campeon"
+                }
+              },
+              "queryRef": "fact_campeon_anio.Winrate campeon",
+              "nativeQueryRef": "Winrate campeon",
+              "displayName": "Winrate (aprox.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_campeon_anio"
+                    }
+                  },
+                  "Property": "Wilson inferior campeon"
+                }
+              },
+              "queryRef": "fact_campeon_anio.Wilson inferior campeon",
+              "nativeQueryRef": "Wilson inferior campeon",
+              "displayName": "IC 95 % inf."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_campeon_anio"
+                    }
+                  },
+                  "Property": "Wilson superior campeon"
+                }
+              },
+              "queryRef": "fact_campeon_anio.Wilson superior campeon",
+              "nativeQueryRef": "Wilson superior campeon",
+              "displayName": "IC 95 % sup."
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_campeon_anio"
+                  }
+                },
+                "Property": "Partidas campeon"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por campeón'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle por campeón'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnFormatting": [
+        {
+          "properties": {
+            "dataBars": {
+              "positiveColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#2C4E7A'"
+                      }
+                    }
+                  }
+                }
+              },
+              "negativeColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#E84057'"
+                      }
+                    }
+                  }
+                }
+              },
+              "axisColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#3A4560'"
+                      }
+                    }
+                  }
+                }
+              },
+              "reverseDirection": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "hideText": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_campeon_anio.Presencia campeon"
+          }
+        }
+      ]
+    }
+  }
+}

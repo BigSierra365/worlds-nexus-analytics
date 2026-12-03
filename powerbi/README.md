@@ -1,6 +1,6 @@
 # Paquete Power BI — Worlds Nexus
 
-Estado: **Parcialmente acreditado.** Los datos, las consultas, las medidas y el tema están preparados y revisados. El informe `worlds_nexus.pbix` y sus capturas los construye el autor en Power BI Desktop: hasta que estén en el repositorio, el informe figura como *Pendiente*.
+Estado: **Parcialmente acreditado.** Los datos, las consultas, las medidas, el tema y el proyecto `worlds_nexus.pbip` (modelo e informe de 6 páginas) están generados y validados contra los esquemas JSON publicados por Microsoft. Falta abrirlo en Power BI Desktop, actualizar los datos y guardar `worlds_nexus.pbix` con sus capturas: hasta entonces, el informe renderizado figura como *Pendiente*.
 
 ## Por qué CSV y no conexión directa
 
@@ -14,11 +14,33 @@ En Azure Databricks, Power BI se conectaría al SQL warehouse con el conector de
 | `datos/manifiesto.json` | Fecha de exportación, filas en Spark y en CSV, columnas y SHA-256 de cada fichero |
 | `consultas_powerquery.m` | Parámetro `RutaDatos`, función `fnCargarCsv` y una consulta por tabla, con los tipos fijados en cultura `en-US` |
 | `medidas.dax` | Partidas, victorias, winrate e intervalo de Wilson (z = 1,96) recalculados con los filtros activos, más presencia y recuentos |
-| `tema_worlds_nexus.json` | Paleta (la misma que el dashboard de Streamlit) y tipografías |
-| `worlds_nexus.pbix` | *Pendiente*: lo añade el autor |
+| `tema_worlds_nexus.json` | Tema oscuro con la paleta del dashboard de Streamlit (azul noche, dorado y cian) |
+| `generar_pbip.py` | Genera el proyecto Power BI a partir de los CSV y de `consultas_powerquery.m` |
+| `worlds_nexus.pbip` | Proyecto Power BI: se abre con Power BI Desktop |
+| `worlds_nexus.SemanticModel/` | Modelo semántico en TMDL: 10 tablas, 11 relaciones y 22 medidas |
+| `worlds_nexus.Report/` | Informe en formato PBIR: 6 páginas y el tema |
+| `worlds_nexus.pbix` | *Pendiente*: se guarda desde Power BI Desktop |
 | `capturas/` | *Pendiente*: capturas del informe, con los nombres propuestos más abajo |
 
-## Construcción del informe (Power BI Desktop)
+## Abrir el informe generado (recomendado)
+
+1. Si hace falta, regenera el proyecto desde la raíz del repositorio: `python powerbi/generar_pbip.py --ruta-datos <ruta absoluta de powerbi\datos\>`. Sin el argumento, usa la carpeta `datos` junto al script.
+2. Abre `powerbi/worlds_nexus.pbip` con Power BI Desktop. El proyecto no incluye datos: pulsa **Inicio > Actualizar**. Si la ruta no es la de tu equipo, cambia el parámetro en **Transformar datos > Editar parámetros > RutaDatos**.
+3. Comprueba las cifras de la sección *Comprobación sugerida*.
+4. **Archivo > Guardar como > Archivo de Power BI (.pbix)** → `powerbi/worlds_nexus.pbix`.
+
+| Página | Contenido |
+|---|---|
+| Resumen | 4 KPI (ediciones, partidas, equipos, campeones), partidas y campeones por edición, winrate por región en todo el periodo y una guía de lectura |
+| Equipos | Segmentadores de año (2026 por defecto) y región; 4 KPI; winrate de los 16 primeros equipos ordenados por el límite inferior de Wilson; dispersión oro a los 15 frente a winrate; tabla con IC 95 % |
+| Campeones | Segmentadores de año y rol; 4 KPI; top 15 por presencia; winrate aproximado de los 15 más jugados; tabla de detalle |
+| Roles | Concentración del top 3 y KDA ponderado por rol y año; campeón más jugado por rol y año con IC 95 % |
+| Regiones | Matriz región × edición con escala divergente centrada en el 50 %; winrate y detalle del año elegido |
+| Metodología | Origen, modelo, Wilson, límites y aviso de no afiliación |
+
+Los segmentadores de año, región y rol se sincronizan entre páginas. Diseño: lienzo 1280 × 720, fondo `#0A1428`, tarjetas `#0F1F3A` con borde `#3A4560`, títulos en dorado `#C8AA6E`, Segoe UI. No usa material de Riot Games.
+
+## Construcción manual (alternativa)
 
 1. **Parámetro.** Inicio > Transformar datos > Administrar parámetros > Nuevo: `RutaDatos`, de tipo Texto, con la ruta absoluta de `powerbi\datos\` terminada en `\`.
 2. **Consultas.** Crea una consulta en blanco por bloque de `consultas_powerquery.m`: primero `fnCargarCsv` y después las 10 tablas, con el mismo nombre. La cultura `en-US` es necesaria: con la configuración regional española, `0.5` se leería como `5`. Las columnas técnicas `_hash_registro` se eliminan en la propia consulta.
