@@ -1,4 +1,4 @@
-Estado: Parcialmente acreditado — catálogo creado y comprobado en F02; modelo gold (F05) y diagrama (F11) pendientes
+Estado: Parcialmente acreditado — catálogo (F02) y modelo gold (F05) comprobados; orquestación (F07) y diagrama (F11) pendientes
 
 # Arquitectura
 
@@ -60,6 +60,24 @@ Desde PySpark: `worlds_nexus.ops.crear_sesion(cfg)` (Hive activado) y
 - **Silver, gold y ops gestionadas:** su ciclo de vida lo controla el pipeline; `--full-refresh`
   las reconstruye desde bronze, así que no hace falta conservarlas fuera del catálogo.
 
+## Modelo de datos (gold)
+
+| Tabla | Grano / clave | Contenido | Filas (reales 2020–2025) |
+|---|---|---|---|
+| `dim_anio` | `anio` | equipos, partidas y campeones distintos por año | 6 |
+| `dim_equipo` | `sk_equipo = xxhash64(equipo)` | equipo, región, primer y último año, participaciones | 39 |
+| `dim_campeon` | `sk_campeon = xxhash64(campeon)` | campeón, primer y último año | 152 |
+| `dim_rol` | `rol` | nombre y orden del rol (`ninguna` = solo baneado) | 6 |
+| `fact_equipo_anio` | (`anio`, `sk_equipo`) | medidas del equipo en el año | 96 |
+| `fact_campeon_anio` | (`anio`, `sk_campeon`, `rol`) | medidas del campeón por rol y año | 600 |
+| `mart_equipo_anio` | (`anio`, `equipo`) | winrate, Wilson, partidas, kills/muertes por partida, ranking | 96 |
+| `mart_campeon_anio` | (`anio`, `campeon`, `rol`) | winrate (estimado), Wilson, partidas, presencia, ban, KDA, daño | 600 |
+| `mart_rol_anio` | (`anio`, `rol`) | diversidad, concentración top 3, medias ponderadas, campeón más jugado con Wilson | 30 |
+| `mart_region_anio` | (`anio`, `region`) | equipos, partidas, winrate, Wilson, mejor equipo | 37 |
+| `vw_resumen_anio` | vista | resumen por año con el mejor equipo (Wilson, ≥ 5 partidas) | — |
+
+Evidencia: `docs/evidencias/F05/gold_marts.md` y `docs/evidencias/F05/reconciliacion.md`.
+
 ## Pendiente
 
-Modelo dimensional y marts (F05), orquestación (F07) y diagrama `docs/arquitectura.png` (F11).
+Orquestación (F07) y diagrama `docs/arquitectura.png` (F11).

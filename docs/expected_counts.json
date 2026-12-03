@@ -323,5 +323,32 @@
       }
     }
   },
-  "esperado_pipeline": {}
+  "esperado_pipeline": {
+    "real": {
+      "anios": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "origen": "Observado en F05 (notebook 04_consultas_origen_resultado.ipynb) tras la ejecución de silver 20261203T030909-5cb25e; se actualiza en F06 con 2026",
+      "tablas": {
+        "wn_silver.equipo_anio": 96,
+        "wn_silver.campeon_anio": 600,
+        "wn_gold.dim_anio": 6,
+        "wn_gold.dim_equipo": 39,
+        "wn_gold.dim_campeon": 152,
+        "wn_gold.dim_rol": 6,
+        "wn_gold.fact_equipo_anio": 96,
+        "wn_gold.fact_campeon_anio": 600,
+        "wn_gold.mart_equipo_anio": 96,
+        "wn_gold.mart_campeon_anio": 600,
+        "wn_gold.mart_rol_anio": 30,
+        "wn_gold.mart_region_anio": 37
+      },
+      "cuarentena_datos_reales": 0
+    }
+  }
 }

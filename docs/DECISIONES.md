@@ -102,3 +102,32 @@ Formato: contexto → decisión → consecuencias.
   negocio que solo actualiza si cambia `_hash_registro` (SHA-256 de las columnas de negocio).
 - Consecuencias: repetir una carga da 0 inserciones y 0 actualizaciones; un fichero corregido
   actualiza solo sus filas modificadas.
+
+## D-13 — Intervalo de Wilson al 95 % para los winrates
+
+- Contexto: en un Worlds un equipo o campeón juega entre 1 y 21 partidas; un 100 % con 1 partida no
+  significa lo mismo que con 20.
+- Decisión: todos los marts muestran `winrate`, `wilson_inf`, `wilson_sup` (z = 1,96, configurable)
+  y las partidas jugadas; los rankings se ordenan por `wilson_inf`. Las victorias de campeones se
+  estiman como `round(W% × GP)` porque el origen solo publica el W% redondeado.
+- Consecuencias: con 1 partida ganada el intervalo es [0,2065; 1,0]; el ranking no premia muestras
+  pequeñas. Alternativas descartadas: aproximación normal (da límites fuera de [0, 1]) y
+  Clopper-Pearson (necesita cuantiles beta no nativos).
+
+## D-14 — `mart_rol_anio` muestra el winrate del campeón más jugado
+
+- Contexto: en cada partida hay un ganador por rol, así que el winrate agregado de un rol es ≈ 50 %
+  por construcción y no aporta nada.
+- Decisión: el mart por rol muestra partidas, diversidad (`campeones_distintos`),
+  `concentracion_top3`, medias ponderadas por partidas (KDA, daño y CS por minuto) y el campeón más
+  jugado con su winrate e intervalo de Wilson.
+- Consecuencias: el mart responde a «¿qué rol está más concentrado?» y «¿qué rinde el pick más
+  repetido?».
+
+## D-15 — Dimensiones y marts se reescriben; hechos con MERGE
+
+- Contexto: las dimensiones y los marts son derivados pequeños y completos de silver.
+- Decisión: dimensiones y marts con `overwrite`; hechos con `MERGE` por grano (`anio`, `sk_*`) y
+  hash del registro. Claves sustitutas deterministas con `xxhash64` del nombre.
+- Consecuencias: una reconstrucción produce las mismas claves; el historial de los hechos muestra las
+  inserciones y actualizaciones de cada carga.
