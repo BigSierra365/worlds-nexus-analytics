@@ -1,4 +1,4 @@
-Estado: Pendiente — protocolo escrito; la ejecución desde una copia limpia (F10) no se hizo antes de la congelación del código (07:30)
+Estado: Acreditado — protocolo ejecutado desde una copia limpia el 2026-12-03 (docs/fases/F10/VALIDATION.md)
 
 # Prueba reproducible
 
@@ -34,9 +34,8 @@ docker exec -w /opt/proyecto -e PYTHONPATH=/opt/proyecto/src nexus-jupyter pytho
 - `generar-referencia`: 14 ficheros reales con los SHA-256 de `DATA_NOTICE.md`; R4 cuadra en los 7
   años (la referencia ya versionada no cambia salvo la fecha de generación).
 - `pytest`: 39 tests pasados.
-- Pipeline con `sample`: código de salida 0 y la línea `Verificación: 26 OK, 0 KO` (o el número
-  equivalente de comprobaciones, todas OK).
-- Pipeline con `real` (2020–2026 desde cero): código de salida 0 y todas las comprobaciones OK.
+- Pipeline con `sample`: código de salida 0 y la línea `Verificación: 25 OK, 0 KO`.
+- Pipeline con `real` (2020–2026 desde cero): código de salida 0 y `Verificación: 37 OK, 0 KO`.
 
 ## Criterio de aceptación
 
@@ -44,6 +43,8 @@ Las dos ejecuciones del pipeline terminan con código 0 y sin comprobaciones KO.
 
 ## Lo que está acreditado y lo que no
 
-- **Observado en el equipo del autor:** todos los pasos anteriores por separado durante F01–F09.
-- **No demostrado:** la ejecución completa desde un clon limpio y en otro equipo, y el job Spark
-  opcional del CI (F10 no se ejecutó antes de la congelación del código).
+- **Acreditado (F10):** todos los pasos anteriores, más los 8 notebooks en orden, desde una copia
+  limpia con lago y metastore vacíos (proyecto Compose aparte, `wn-repro`). Resultados y salidas
+  literales en `docs/fases/F10/VALIDATION.md` y `docs/evidencias/F10/reproduccion_limpia.md`.
+- **No demostrado:** la ejecución en otro equipo o sistema operativo, la construcción de la imagen
+  sin caché y el job Spark opcional del CI.

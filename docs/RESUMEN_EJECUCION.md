@@ -1,6 +1,6 @@
-Estado: Acreditado — registro de la ejecución del prompt 2 (una línea por fase); F10 y F12 no ejecutadas
+Estado: Acreditado — resumen de las fases del proyecto (una línea por fase)
 
-# Resumen de la ejecución (F00–F11)
+# Resumen de la ejecución (F00–F12)
 
 | Fase | Estado | PR | Requisitos cubiertos | Límites |
 |---|---|---|---|---|
@@ -14,14 +14,12 @@ Estado: Acreditado — registro de la ejecución del prompt 2 (una línea por fa
 | F06 Carga incremental | Acreditado | #9 | D.1, D.2, D.3, E.1 | Segunda carga preparada; INC-05 recuperada con RESTORE |
 | F08 Seguridad y gobierno | Parcialmente acreditado | #10 | B.1 | LIM-03: sin permisos efectivos, una identidad |
 | F09 Optimización | Acreditado | #11 | G.1, G.2, G.3 | Volumen pequeño: mejora 0,82× observada, no benchmark |
-| F10 Reproducción limpia y CI | No ejecutada | — | H.3 (parcial), H.4 (No demostrado) | Condición de parada: a las 07:30 se congeló el código; queda el protocolo en docs/PRUEBA_REPRODUCIBLE.md |
+| F10 Reproducción limpia | Acreditado | — | H.4, #17, #18 | Mismo equipo; imagen en caché; job Spark del CI no activado |
 | F11 Documentación final | Acreditado | #12 | #2, #3, #11–#19 | Maquetación del PPTX no revisada en render |
-| F12 Extra Streamlit | No ejecutada | — | — | Opcional; sin tiempo |
+| F12 Dashboards (Streamlit y Power BI) | Acreditado | #13, #14 | #1 (consumo), #16, #18 | Instantánea CSV, no Delta en vivo; capturas de Power BI pendientes |
 
-## Motivo de parada
+## Pendiente
 
-Se aplicó la condición «son las 07:30: congela el código y pasa solo a documentación». F09 se
-fusionó a las 07:42 (el código estaba terminado antes de las 07:30; el retraso fue el commit, que
-el hook rechazó por superar 72 caracteres). Después solo se hizo F11. Pendiente para el autor:
-ejecutar la prueba de `docs/PRUEBA_REPRODUCIBLE.md` en un clon limpio, verificar la región de `LYON`
-y `LØS` y registrar la fecha de descarga de `raw/`.
+- Verificar la región de `LYON` y `LØS` (2026) en `config/equipos_region.csv`.
+- Registrar la fecha de descarga de `raw/` en `DATA_NOTICE.md`.
+- Capturas de las 6 páginas del informe Power BI.
