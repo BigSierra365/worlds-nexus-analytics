@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "worlds_nexus"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ba1acb0c-1ff8-53b9-bb8b-5c29361c72ba"
+  }
+}

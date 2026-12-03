@@ -1,0 +1,4 @@
+# Ficheros locales que Power BI Desktop crea al abrir o guardar el proyecto
+# (caché de datos, ajustes y diseño del diagrama); el generador es la fuente de verdad.
+**/.pbi/
+**/diagramLayout.json

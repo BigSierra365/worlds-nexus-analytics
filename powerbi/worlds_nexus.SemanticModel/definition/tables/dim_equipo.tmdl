@@ -1,0 +1,67 @@
+table dim_equipo
+	lineageTag: 3356abb3-dc33-581f-800b-3b48f1f8631f
+
+	column sk_equipo
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 35b9e2d7-0539-5b0c-8e14-285c5f88c3b8
+		summarizeBy: none
+		sourceColumn: sk_equipo
+
+		annotation SummarizationSetBy = User
+
+	column equipo
+		dataType: string
+		lineageTag: 151dd461-ad32-5924-8ed6-a354878e3ddd
+		summarizeBy: none
+		sourceColumn: equipo
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: cde4b418-3f46-5a8e-af93-34e08033b584
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column primer_anio
+		dataType: int64
+		formatString: 0
+		lineageTag: f7d209cd-9d64-588c-b4c7-afe094bf2149
+		summarizeBy: none
+		sourceColumn: primer_anio
+
+		annotation SummarizationSetBy = User
+
+	column ultimo_anio
+		dataType: int64
+		formatString: 0
+		lineageTag: b90b6dea-bf44-530f-b77c-b3546fdbe334
+		summarizeBy: none
+		sourceColumn: ultimo_anio
+
+		annotation SummarizationSetBy = User
+
+	column num_participaciones
+		dataType: int64
+		formatString: #,0
+		lineageTag: ce52f94a-4ce2-5e9e-a8fa-1c4a2a942938
+		summarizeBy: none
+		sourceColumn: num_participaciones
+
+		annotation SummarizationSetBy = User
+
+	partition dim_equipo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_equipo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"sk_equipo", Int64.Type}, {"equipo", type text}, {"region", type text}, {"primer_anio", Int64.Type}, {"ultimo_anio", Int64.Type}, {"num_participaciones", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

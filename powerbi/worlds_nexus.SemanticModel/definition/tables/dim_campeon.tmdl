@@ -1,0 +1,50 @@
+table dim_campeon
+	lineageTag: 021e4b29-dbfd-5e1a-afb0-212e067842b1
+
+	column sk_campeon
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6fecc3a4-31f1-5aa3-8bc7-ebf5c24a3a95
+		summarizeBy: none
+		sourceColumn: sk_campeon
+
+		annotation SummarizationSetBy = User
+
+	column campeon
+		dataType: string
+		lineageTag: 1019b1c3-afad-539e-a892-b3f85e477aa9
+		summarizeBy: none
+		sourceColumn: campeon
+
+		annotation SummarizationSetBy = User
+
+	column primer_anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 40f07fdc-e8a2-5f74-a307-b55e6078ce35
+		summarizeBy: none
+		sourceColumn: primer_anio
+
+		annotation SummarizationSetBy = User
+
+	column ultimo_anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 37699036-3bca-583c-b5e1-76169148a0bc
+		summarizeBy: none
+		sourceColumn: ultimo_anio
+
+		annotation SummarizationSetBy = User
+
+	partition dim_campeon = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "dim_campeon.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"sk_campeon", Int64.Type}, {"campeon", type text}, {"primer_anio", Int64.Type}, {"ultimo_anio", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table

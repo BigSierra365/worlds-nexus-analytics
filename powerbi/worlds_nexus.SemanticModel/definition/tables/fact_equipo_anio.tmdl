@@ -1,0 +1,295 @@
+table fact_equipo_anio
+	lineageTag: 497278e7-bc49-5fd1-a2ca-6bb9ee75fd38
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c5a904c-bc62-51d1-8902-c41e7864a5ea
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column sk_equipo
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7ab74b03-ce8e-5117-a950-8b4171123c4f
+		summarizeBy: none
+		sourceColumn: sk_equipo
+
+		annotation SummarizationSetBy = User
+
+	column partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5239f9ae-450f-5cb3-bda4-89edcc94d2a3
+		summarizeBy: none
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = User
+
+	column victorias
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42630016-5851-59aa-aa6a-d43b4e4c8b43
+		summarizeBy: none
+		sourceColumn: victorias
+
+		annotation SummarizationSetBy = User
+
+	column derrotas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7ea40f0a-43cf-505a-97f3-cdbbe6803ba6
+		summarizeBy: none
+		sourceColumn: derrotas
+
+		annotation SummarizationSetBy = User
+
+	column duracion_media_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9e477167-57f8-59c6-9153-50f9673a83fb
+		summarizeBy: none
+		sourceColumn: duracion_media_min
+
+		annotation SummarizationSetBy = User
+
+	column kills
+		dataType: int64
+		formatString: #,0
+		lineageTag: c46f860a-d4e7-5a86-bf9c-915bcaf1018f
+		summarizeBy: none
+		sourceColumn: kills
+
+		annotation SummarizationSetBy = User
+
+	column muertes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4a235ed8-672f-57b0-92cc-745d041a507b
+		summarizeBy: none
+		sourceColumn: muertes
+
+		annotation SummarizationSetBy = User
+
+	column ratio_kd
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b4a6231b-0479-5569-afa5-786dee8ec85b
+		summarizeBy: none
+		sourceColumn: ratio_kd
+
+		annotation SummarizationSetBy = User
+
+	column kills_combinadas_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 89f7f08b-0afa-543b-8b6c-4eb6b5543d65
+		summarizeBy: none
+		sourceColumn: kills_combinadas_min
+
+		annotation SummarizationSetBy = User
+
+	column gpr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b60b25a9-d55c-5cd5-9fd3-bb6c259ebc37
+		summarizeBy: none
+		sourceColumn: gpr
+
+		annotation SummarizationSetBy = User
+
+	column dif_oro_gastado_pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c27d4a0c-4bf4-537d-b1f8-59ca125e0454
+		summarizeBy: none
+		sourceColumn: dif_oro_gastado_pct
+
+		annotation SummarizationSetBy = User
+
+	column rating_juego_temprano
+		dataType: double
+		formatString: #,0.00
+		lineageTag: df9f352d-48e8-5482-9157-d6ccc65f75b4
+		summarizeBy: none
+		sourceColumn: rating_juego_temprano
+
+		annotation SummarizationSetBy = User
+
+	column rating_juego_medio_tardio
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f79f1cb7-db43-5ffa-a5b8-9e8bfadfce2b
+		summarizeBy: none
+		sourceColumn: rating_juego_medio_tardio
+
+		annotation SummarizationSetBy = User
+
+	column dif_oro_15
+		dataType: int64
+		formatString: #,0
+		lineageTag: 625ea433-ce90-5ead-b8d8-6a52cae041de
+		summarizeBy: none
+		sourceColumn: dif_oro_15
+
+		annotation SummarizationSetBy = User
+
+	column pct_primera_sangre
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 621b7b51-c4b0-58e9-8d5a-ec403a98086a
+		summarizeBy: none
+		sourceColumn: pct_primera_sangre
+
+		annotation SummarizationSetBy = User
+
+	column pct_primera_torre
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 91945f5b-6e9f-55cc-a844-7db4bef94423
+		summarizeBy: none
+		sourceColumn: pct_primera_torre
+
+		annotation SummarizationSetBy = User
+
+	column pct_primeras_tres_torres
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 83f51a21-80c8-566f-957a-312863a4f562
+		summarizeBy: none
+		sourceColumn: pct_primeras_tres_torres
+
+		annotation SummarizationSetBy = User
+
+	column placas_por_partida
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 461c02eb-d6f6-527b-acf4-45d6f7825bc3
+		summarizeBy: none
+		sourceColumn: placas_por_partida
+
+		annotation SummarizationSetBy = User
+
+	column pct_heraldo
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 56a8285a-ab96-5df4-832b-0d0618340b9d
+		summarizeBy: none
+		sourceColumn: pct_heraldo
+
+		annotation SummarizationSetBy = User
+
+	column pct_larvas
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f4b23454-837a-5258-be42-c84ce46e743d
+		summarizeBy: none
+		sourceColumn: pct_larvas
+
+		annotation SummarizationSetBy = User
+
+	column pct_primer_dragon
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 59e8595c-5c07-5253-af46-bba48df6cbe7
+		summarizeBy: none
+		sourceColumn: pct_primer_dragon
+
+		annotation SummarizationSetBy = User
+
+	column pct_dragones
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c28610f9-4b74-55af-9626-5df8945a8978
+		summarizeBy: none
+		sourceColumn: pct_dragones
+
+		annotation SummarizationSetBy = User
+
+	column pct_dragon_ancestral
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 0200f33b-86d1-5108-8b2b-4f90bd552201
+		summarizeBy: none
+		sourceColumn: pct_dragon_ancestral
+
+		annotation SummarizationSetBy = User
+
+	column pct_primer_baron
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9305aee5-94fe-5031-b3cc-e28add509978
+		summarizeBy: none
+		sourceColumn: pct_primer_baron
+
+		annotation SummarizationSetBy = User
+
+	column pct_barones
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9f79c548-bef5-5f5a-ae9e-b391418bcce8
+		summarizeBy: none
+		sourceColumn: pct_barones
+
+		annotation SummarizationSetBy = User
+
+	column pct_control_linea
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2c03c4c6-09bf-5a0c-a8b1-6f885da4ef2d
+		summarizeBy: none
+		sourceColumn: pct_control_linea
+
+		annotation SummarizationSetBy = User
+
+	column pct_control_jungla
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d55e875d-d607-5a6e-9857-84440f71f0be
+		summarizeBy: none
+		sourceColumn: pct_control_jungla
+
+		annotation SummarizationSetBy = User
+
+	column wards_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7be2a212-86c6-5eb8-837c-d53c600ad5f3
+		summarizeBy: none
+		sourceColumn: wards_min
+
+		annotation SummarizationSetBy = User
+
+	column wards_control_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 98b6cc80-144f-5e1c-a58e-2b0e65db850e
+		summarizeBy: none
+		sourceColumn: wards_control_min
+
+		annotation SummarizationSetBy = User
+
+	column wards_limpiados_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1077b197-ff0b-5f67-9f11-cf5291dbb97c
+		summarizeBy: none
+		sourceColumn: wards_limpiados_min
+
+		annotation SummarizationSetBy = User
+
+	partition fact_equipo_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "fact_equipo_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"sk_equipo", Int64.Type}, {"partidas", Int64.Type}, {"victorias", Int64.Type}, {"derrotas", Int64.Type}, {"duracion_media_min", type number}, {"kills", Int64.Type}, {"muertes", Int64.Type}, {"ratio_kd", type number}, {"kills_combinadas_min", type number}, {"gpr", type number}, {"dif_oro_gastado_pct", type number}, {"rating_juego_temprano", type number}, {"rating_juego_medio_tardio", type number}, {"dif_oro_15", Int64.Type}, {"pct_primera_sangre", type number}, {"pct_primera_torre", type number}, {"pct_primeras_tres_torres", type number}, {"placas_por_partida", type number}, {"pct_heraldo", type number}, {"pct_larvas", type number}, {"pct_primer_dragon", type number}, {"pct_dragones", type number}, {"pct_dragon_ancestral", type number}, {"pct_primer_baron", type number}, {"pct_barones", type number}, {"pct_control_linea", type number}, {"pct_control_jungla", type number}, {"wards_min", type number}, {"wards_control_min", type number}, {"wards_limpiados_min", type number}}, "en-US"),
+				    SinTecnicas = Table.RemoveColumns(Tipado, {"_hash_registro"})
+				in
+				    SinTecnicas
+
+	annotation PBI_ResultType = Table

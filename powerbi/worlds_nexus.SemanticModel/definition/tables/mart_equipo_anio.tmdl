@@ -1,0 +1,129 @@
+table mart_equipo_anio
+	lineageTag: 505d328a-afee-5cb0-bc6b-291d0dda0ab8
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ecacf43-aed1-543d-ac0e-1b726825753e
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = User
+
+	column equipo
+		dataType: string
+		lineageTag: 17bde371-03ba-503c-941a-32e493124275
+		summarizeBy: none
+		sourceColumn: equipo
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 4eb061d2-9caf-5adc-94f4-f423e334c2ea
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4c4ea4e4-8313-5fda-8337-4d1fd13f6b8c
+		summarizeBy: none
+		sourceColumn: partidas
+
+		annotation SummarizationSetBy = User
+
+	column victorias
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0a1df409-ae62-5d82-aa36-1ea33e2c1f3d
+		summarizeBy: none
+		sourceColumn: victorias
+
+		annotation SummarizationSetBy = User
+
+	column winrate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5ee44359-1c8d-5d2b-ba39-60d45c4fa309
+		summarizeBy: none
+		sourceColumn: winrate
+
+		annotation SummarizationSetBy = User
+
+	column wilson_inf
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 13659faf-656b-5957-a9d4-f4514b8ddcf7
+		summarizeBy: none
+		sourceColumn: wilson_inf
+
+		annotation SummarizationSetBy = User
+
+	column wilson_sup
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c9c3f9a2-2a16-507b-bbe5-f67a71d4dbcc
+		summarizeBy: none
+		sourceColumn: wilson_sup
+
+		annotation SummarizationSetBy = User
+
+	column kills_por_partida
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6c3c722d-e216-57b3-836f-322d1a61d4f2
+		summarizeBy: none
+		sourceColumn: kills_por_partida
+
+		annotation SummarizationSetBy = User
+
+	column muertes_por_partida
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a080b882-efa7-50b8-840c-54e87c238831
+		summarizeBy: none
+		sourceColumn: muertes_por_partida
+
+		annotation SummarizationSetBy = User
+
+	column dif_oro_15
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7b63a5ed-143d-50b5-9cd7-a54fc0378fe5
+		summarizeBy: none
+		sourceColumn: dif_oro_15
+
+		annotation SummarizationSetBy = User
+
+	column duracion_media_min
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4046f70-8f11-5908-8a03-3c29cfc501d0
+		summarizeBy: none
+		sourceColumn: duracion_media_min
+
+		annotation SummarizationSetBy = User
+
+	column ranking_winrate_anio
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5fba3f39-803a-5c64-a99e-30ab2b2eb625
+		summarizeBy: none
+		sourceColumn: ranking_winrate_anio
+
+		annotation SummarizationSetBy = User
+
+	partition mart_equipo_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "mart_equipo_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipado = Table.TransformColumnTypes(Cabeceras, {{"anio", Int64.Type}, {"equipo", type text}, {"region", type text}, {"partidas", Int64.Type}, {"victorias", Int64.Type}, {"winrate", type number}, {"wilson_inf", type number}, {"wilson_sup", type number}, {"kills_por_partida", type number}, {"muertes_por_partida", type number}, {"dif_oro_15", Int64.Type}, {"duracion_media_min", type number}, {"ranking_winrate_anio", Int64.Type}}, "en-US")
+				in
+				    Tipado
+
+	annotation PBI_ResultType = Table
