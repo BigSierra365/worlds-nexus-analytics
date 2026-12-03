@@ -1,0 +1,101 @@
+# Clúster Spark local para Worlds Nexus Analytics (master + 3 workers + JupyterLab).
+# Ejecutar SIEMPRE desde esta carpeta:  cd docker  &&  docker compose up -d
+name: worlds-nexus
+
+x-spark: &spark
+  image: spark-curso:4.1.4-delta
+  volumes:
+    - ../data/lake:/opt/datos
+    - ..:/opt/proyecto:ro
+
+x-worker: &worker
+  <<: *spark
+  depends_on:
+    - spark-master
+
+services:
+
+  spark-master:
+    <<: *spark
+    build: .
+    container_name: nexus-master
+    hostname: spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master",
+              "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
+    ports:
+      - "127.0.0.1:8080:8080"     # interfaz web del master
+
+  spark-worker-1:
+    <<: *worker
+    container_name: nexus-worker-1
+    hostname: spark-worker-1
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "2g",
+              "--webui-port", "8081", "--work-dir", "/opt/spark/work-dir"]
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  spark-worker-2:
+    <<: *worker
+    container_name: nexus-worker-2
+    hostname: spark-worker-2
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "2g",
+              "--webui-port", "8081", "--work-dir", "/opt/spark/work-dir"]
+    ports:
+      - "127.0.0.1:8082:8081"
+
+  spark-worker-3:
+    <<: *worker
+    container_name: nexus-worker-3
+    hostname: spark-worker-3
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker",
+              "spark://spark-master:7077", "--cores", "2", "--memory", "2g",
+              "--webui-port", "8081", "--work-dir", "/opt/spark/work-dir"]
+    ports:
+      - "127.0.0.1:8083:8081"
+
+  jupyter:
+    image: spark-curso:4.1.4-delta
+    container_name: nexus-jupyter
+    hostname: jupyter
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--ServerApp.root_dir=/opt/proyecto/notebooks"]
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-spark}
+      JDK_JAVA_OPTIONS: >-
+        -Duser.home=/home/spark
+        -Dlog4j2.configurationFile=/opt/spark/conf/log4j2.properties
+        --add-opens=java.base/java.lang=ALL-UNNAMED
+        --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+        --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+        --add-opens=java.base/java.io=ALL-UNNAMED
+        --add-opens=java.base/java.net=ALL-UNNAMED
+        --add-opens=java.base/java.nio=ALL-UNNAMED
+        --add-opens=java.base/java.util=ALL-UNNAMED
+        --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+        --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED
+        --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED
+        --add-opens=java.base/sun.nio.ch=ALL-UNNAMED
+        --add-opens=java.base/sun.nio.cs=ALL-UNNAMED
+        --add-opens=java.base/sun.security.action=ALL-UNNAMED
+        --add-opens=java.base/sun.util.calendar=ALL-UNNAMED
+        --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED
+        -Djdk.reflect.useDirectMethodHandle=false
+        -Dio.netty.tryReflectionSetAccessible=true
+    ports:
+      - "127.0.0.1:8888:8888"     # JupyterLab
+      - "127.0.0.1:4040:4040"     # UI de la primera aplicación de Spark
+      - "127.0.0.1:4041:4041"     # UI de la segunda aplicación de Spark
+    volumes:
+      - ..:/opt/proyecto              # el proyecto entero (código, notebooks, raw) en lectura/escritura
+      - ../data/lake:/opt/datos
+      - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - metastore:/opt/metastore
+    depends_on:
+      - spark-worker-1
+      - spark-worker-2
+      - spark-worker-3
+
+volumes:
+  metastore:
