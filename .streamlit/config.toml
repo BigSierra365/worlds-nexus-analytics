@@ -1,0 +1,27 @@
+# Tema del dashboard Worlds Nexus (dashboard/app.py).
+# Streamlit lee este fichero si el panel se lanza desde la raíz del repositorio.
+
+[client]
+# Oculta el menú de desarrollo y el botón «Deploy».
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+backgroundColor = "#0A1428"
+secondaryBackgroundColor = "#0F1F3A"
+primaryColor = "#C8AA6E"
+textColor = "#F0E6D2"
+# Acento cian para enlaces
+linkColor = "#0AC8B9"
+borderColor = "#3A4560"
+baseRadius = "10px"
+# Inter para el texto y Cinzel para los títulos (Google Fonts); sin red, la alternativa del sistema.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Cinzel:https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap, serif"
+
+[theme.sidebar]
+backgroundColor = "#0F1F3A"
+secondaryBackgroundColor = "#0A1428"
