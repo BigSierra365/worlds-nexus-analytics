@@ -41,15 +41,15 @@ Estados permitidos: `Acreditado` · `Parcialmente acreditado` · `No demostrado`
 | D | Demostrar segunda carga y cómo evita duplicados/pérdidas | Tabla antes/después con métricas MERGE (inserted/updated) | F06 | Pendiente | | |
 | E | ≥2 reglas documentadas y qué ocurre al incumplirlas | R1–R8; fichero sucio de prueba → cuarentena / parada | F04, F06 | Acreditado | docs/CALIDAD_Y_SEGURIDAD.md; docs/evidencias/F04/silver_calidad.md | Casos construidos; datos reales sin rechazos |
 | E | Separación válidos/rechazados; métricas; pruebas automáticas; schema drift | `cuarentena`, `calidad_metricas`, pytest, R8 | F04 | Acreditado | wn_silver.cuarentena/calidad_metricas; tests/test_calidad.py; docs/evidencias/F04/ |  |
-| F | Tareas y orden | `run_pipeline.py` + `jobs/configuracion.md` (DAG) | F07 | Pendiente | | No es Lakeflow Jobs |
-| F | Ejecución completa y resultado | Run real con `wn_ops.pipeline_ejecuciones` | F07 | Pendiente | | |
-| F | Error o entrada incorrecta | `--fallo-forzado` + fichero sucio; reintentos | F07 | Pendiente | | |
-| F | Observar estado | Tabla de ejecuciones, logs, Spark UI (captura) | F07 | Pendiente | | |
-| F | (valorado) disparador/programación/reintentos | Reintentos implementados; programación documentada (Programador de tareas / bucle) | F07 | Pendiente | | |
+| F | Tareas y orden | `run_pipeline.py` + `jobs/configuracion.md` (DAG) | F07 | Acreditado | docs/fases/F07/VALIDATION.md; docs/evidencias/F07/; jobs/configuracion.md | No es Lakeflow Jobs |
+| F | Ejecución completa y resultado | Run real con `wn_ops.pipeline_ejecuciones` | F07 | Acreditado | docs/fases/F07/VALIDATION.md; docs/evidencias/F07/; jobs/configuracion.md | No es Lakeflow Jobs |
+| F | Error o entrada incorrecta | `--fallo-forzado` + fichero sucio; reintentos | F07 | Acreditado | docs/fases/F07/VALIDATION.md; docs/evidencias/F07/; jobs/configuracion.md | No es Lakeflow Jobs |
+| F | Observar estado | Tabla de ejecuciones, logs, Spark UI (captura) | F07 | Acreditado | docs/fases/F07/VALIDATION.md; docs/evidencias/F07/; jobs/configuracion.md | No es Lakeflow Jobs |
+| F | (valorado) disparador/programación/reintentos | Reintentos implementados; programación documentada (Programador de tareas / bucle) | F07 | Parcialmente acreditado | docs/evidencias/F07/run_reintento.md; jobs/configuracion.md | Reintentos ejecutados; programación solo documentada |
 | G | Estado inicial: tiempo, plan, operaciones costosas, tamaño | `explain("formatted")`, métricas Spark UI/REST, tiempos | F09 | Pendiente | | Volumen pequeño |
 | G | Mejora justificada y comparación antes/después | Poda de columnas, broadcast de dims, `shuffle.partitions`, `OPTIMIZE`/`ZORDER` | F09 | Pendiente | | Mejora puede ser nula; se reporta igual |
 | G | No `VACUUM` sin entender retención | Explicación; no se ejecuta con < 168 h | F09 | Pendiente | | |
 | H | Git/GitHub, ramas y PR | Rama por fase, PR squash | todas | Parcialmente acreditado | PR #1 y PR de F00 | Se completa con una rama y PR por fase |
-| H | Código reutilizable, config separada, parámetros | `src/`, `config/`, `--dataset`, `--anios` | F00, F07 | Parcialmente acreditado | config/pipeline.yaml; src/worlds_nexus/io.py | Parámetros CLI del pipeline en F07 |
+| H | Código reutilizable, config separada, parámetros | `src/`, `config/`, `--dataset`, `--anios` | F00, F07 | Acreditado | config/pipeline.yaml; src/worlds_nexus/; jobs/configuracion.md (parámetros CLI) | Parámetros CLI del pipeline en F07 |
 | H | Pruebas unitarias/integración/e2e | pytest (sin Spark + Spark) + CI | F04, F10 | Parcialmente acreditado | tests/ (30 tests); .github/workflows/ci.yml; docs/evidencias/F04/pytest.md | e2e en F07; CI Spark en F10 |
 | H | Reproducir parte significativa desde el repo + config manual | `PRUEBA_REPRODUCIBLE.md`; ejecución limpia desde `git archive` con `data/sample`; `verify.py` | F10 | Pendiente | | No probado en otro equipo |
