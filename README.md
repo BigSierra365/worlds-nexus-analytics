@@ -151,14 +151,31 @@ uv run --no-project --python 3.12 --with-requirements dashboard/requirements.txt
 
 Pestañas: Resumen, Equipos, Campeones, Roles y Regiones, con el winrate siempre acompañado de su
 intervalo de Wilson y una vista en tabla en cada pestaña ([`dashboard/README.md`](dashboard/README.md)).
+Los filtros (año, región, rol y partidas mínimas) están en la barra lateral y se aplican a todas las
+pestañas donde tienen sentido. El tema oscuro está en `.streamlit/config.toml`, así que el panel se
+lanza desde la raíz del repositorio. El diseño es propio: no usa logos, imágenes ni tipografías de
+Riot Games.
 Para Power BI, [`powerbi/README.md`](powerbi/README.md) explica cómo construir el informe con los
 CSV, las consultas Power Query, las medidas DAX y el tema incluidos.
 
-![Dashboard: winrate por región y año](docs/assets/screenshots/f12-05-dashboard-regiones.png)
+![Dashboard: pestaña Resumen](docs/assets/screenshots/f12-01-dashboard-resumen.png)
 
-*Pestaña Regiones del dashboard: mapa de calor del winrate por región y año y winrate de 2026 con
-Wilson. Lee la exportación CSV de Gold del 2026-12-03 a las 08:08, no Delta en vivo; solo se
-verificaron los filtros por defecto.*
+*Pestaña Resumen: indicadores de las 7 ediciones (556 partidas, 43 equipos, 156 campeones),
+partidas por edición con el año del filtro resaltado y campeones distintos por edición.*
+
+![Dashboard: pestaña Campeones](docs/assets/screenshots/f12-03-dashboard-campeones.png)
+
+*Pestaña Campeones (2026): top 15 por presencia y winrate por campeón y rol con su intervalo de
+Wilson, junto al aviso de que ese intervalo es aproximado (victorias estimadas).*
+
+![Dashboard: pestaña Regiones](docs/assets/screenshots/f12-05-dashboard-regiones.png)
+
+*Pestaña Regiones: mapa de calor del winrate por región y año y winrate de 2026 con Wilson.*
+
+Las tres capturas leen la exportación CSV de Gold del 2026-12-03 a las 08:08, no Delta en vivo. Con
+Playwright se comprobó un filtro de la barra lateral en cada pestaña y un caso sin filas, no todas
+las combinaciones ([evidencia](docs/evidencias/F12/dashboard_playwright.md)). Hay también una
+[captura a 390 px de ancho](docs/assets/screenshots/f12-06-dashboard-movil.png).
 
 ## Conclusiones
 
