@@ -331,24 +331,25 @@
         2022,
         2023,
         2024,
-        2025
+        2025,
+        2026
       ],
-      "origen": "Observado en F05 (notebook 04_consultas_origen_resultado.ipynb) tras la ejecución de silver 20261203T030909-5cb25e; se actualiza en F06 con 2026",
+      "origen": "Observado en F06 (notebook 05_carga_incremental.ipynb) tras la carga 2b",
       "tablas": {
-        "wn_silver.equipo_anio": 96,
-        "wn_silver.campeon_anio": 600,
-        "wn_gold.dim_anio": 6,
-        "wn_gold.dim_equipo": 39,
-        "wn_gold.dim_campeon": 152,
+        "wn_silver.equipo_anio": 112,
+        "wn_silver.campeon_anio": 708,
+        "wn_gold.dim_anio": 7,
+        "wn_gold.dim_equipo": 43,
+        "wn_gold.dim_campeon": 156,
         "wn_gold.dim_rol": 6,
-        "wn_gold.fact_equipo_anio": 96,
-        "wn_gold.fact_campeon_anio": 600,
-        "wn_gold.mart_equipo_anio": 96,
-        "wn_gold.mart_campeon_anio": 600,
-        "wn_gold.mart_rol_anio": 30,
-        "wn_gold.mart_region_anio": 37
+        "wn_gold.fact_equipo_anio": 112,
+        "wn_gold.fact_campeon_anio": 708,
+        "wn_gold.mart_equipo_anio": 112,
+        "wn_gold.mart_campeon_anio": 708,
+        "wn_gold.mart_rol_anio": 35,
+        "wn_gold.mart_region_anio": 43
       },
-      "cuarentena_datos_reales": 0
+      "cuarentena_carga2": 3
     }
   }
 }

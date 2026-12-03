@@ -139,3 +139,13 @@ Formato: contexto → decisión → consecuencias.
   tarea, `--fallo-forzado` (solo falla el primer intento), códigos de salida distintos por tipo de
   error y registro en `<p>ops`. La programación se documenta con el Programador de tareas.
 - Consecuencias: un único comando reproduce el job; no hay UI de jobs ni alertas.
+
+## D-17 — Segunda carga preparada y carpeta de entrada que sustituye ficheros
+
+- Contexto: no hay una segunda descarga real; hay que demostrar año nuevo, corrección, duplicado y
+  filas sucias sin tocar `raw/`.
+- Decisión: `scripts/preparar_carga_incremental.py` crea `data/lake/entrada/carga2/` con
+  `teams_2026` (+3 filas sucias), `champions_2026`, `teams_2025` corregido (AGT de 100 Thieves
+  30,8 → 30,9) y, en la carga 2a, `teams_2027` (copia de `teams_2025`). Con `--entrada`, un fichero
+  de esa carpeta sustituye al de `raw/` con el mismo nombre.
+- Consecuencias: la demostración es reproducible y deja un manifiesto con SHA-256.
