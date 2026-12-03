@@ -1,4 +1,4 @@
-Estado: Parcialmente acreditado — INC-01 a INC-03 comunicadas por Emmanuel antes de la sesión del agente; las nuevas se añaden al cerrar cada fase
+Estado: Acreditado — INC-01 a INC-03 comunicadas por el autor; INC-04 e INC-05 observadas y resueltas; LIM-01 a LIM-05 vigentes
 
 # Incidencias y limitaciones
 
@@ -58,7 +58,7 @@ ejecutó el agente.
 - Descripción: sin Unity Catalog, Spark OSS con metastore Hive no aplica permisos.
 - Impacto: la seguridad se demuestra con vistas restringidas y metadatos, con una sola identidad.
 - Mitigación: vistas por rol, comentarios, propiedades de tabla y linaje (F08). Intento real de
-  `GRANT SELECT ON TABLE wn_gold.vw_caster_equipo_anio TO \`caster\`` (Observado, F08):
+  `GRANT SELECT ON TABLE wn_gold.vw_caster_equipo_anio TO caster` (Observado, F08):
   `ParseException: [INVALID_STATEMENT_OR_CLAUSE] The statement or clause: GRANT is not valid.
   SQLSTATE: 42601` (`docs/evidencias/F08/seguridad_gobierno.md`).
 - Mejora futura: Unity Catalog OSS o Databricks.

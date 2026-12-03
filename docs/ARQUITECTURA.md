@@ -1,4 +1,4 @@
-Estado: Parcialmente acreditado — catálogo (F02) y modelo gold (F05) comprobados; orquestación (F07) y diagrama (F11) pendientes
+Estado: Acreditado — catálogo (F02), modelo gold (F05), orquestación (F07) y diagrama (F11)
 
 # Arquitectura
 
@@ -78,6 +78,6 @@ Desde PySpark: `worlds_nexus.ops.crear_sesion(cfg)` (Hive activado) y
 
 Evidencia: `docs/evidencias/F05/gold_marts.md` y `docs/evidencias/F05/reconciliacion.md`.
 
-## Pendiente
+## Orquestación y diagrama
 
-Orquestación (F07) y diagrama `docs/arquitectura.png` (F11).
+Orquestación: `jobs/configuracion.md` (F07). Diagrama: `docs/arquitectura.png` (fuente `docs/arquitectura.mmd`).

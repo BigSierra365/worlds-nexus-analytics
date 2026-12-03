@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph Origen
+    R["raw/ — 14 CSV de Oracle's Elixir<br/>(Team y Champion Stats 2020–2026)"]
+    S["data/sample/ — muestra sintética"]
+    E["data/lake/entrada/ — carga 2 y pruebas"]
+  end
+  subgraph Clúster["Clúster Spark 4.1.4 + Delta 4.3.0 (Docker: master + 3 workers + JupyterLab)"]
+    B["wn_bronze — teams_raw, champions_raw<br/>(EXTERNAS, texto + SHA-256)"]
+    SV["wn_silver — equipo_anio, campeon_anio<br/>cuarentena, calidad_metricas"]
+    G["wn_gold — dim_anio, dim_equipo, dim_campeon, dim_rol<br/>fact_equipo_anio, fact_campeon_anio"]
+    M["wn_gold — mart_equipo_anio, mart_campeon_anio<br/>mart_rol_anio, mart_region_anio + vistas vw_*"]
+    O["wn_ops — pipeline_ejecuciones, pipeline_tareas, linaje"]
+  end
+  R & S & E -->|"ingesta_bronze (R8)"| B
+  B -->|"validar_silver (R1–R7, MERGE)"| SV
+  SV -->|"construir_gold"| G
+  G -->|"publicar_marts (Wilson)"| M
+  M -->|"verificar"| O
+  P["run_pipeline.py<br/>(orquestador)"] -.registra.-> O
