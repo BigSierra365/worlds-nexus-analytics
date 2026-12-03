@@ -1,12 +1,13 @@
-Estado: Acreditado — 12 capturas inventariadas; hashes en manifest-sha256.json
+Estado: Acreditado — 13 capturas inventariadas; hashes en manifest-sha256.json
 
 # Inventario de capturas
 
 | Fichero | Fecha | URL | Qué muestra | Qué NO acredita | Fase |
 |---|---|---|---|---|---|
-| `f01-01-master-ui.png` | 2026-12-03 | http://localhost:8080 | UI del master Spark 4.1.4: 3 workers vivos (2 núcleos, 2 GB), 0 aplicaciones en marcha y las aplicaciones terminadas (`smoke-delta`, `00_entorno`) con 3 núcleos y 1024 MiB por executor | Que los workers sean máquinas físicas distintas (son contenedores en el mismo equipo) | F01 |
-| `f07-01-spark-ui-jobs.png` | 2026-12-03 | http://localhost:4040/jobs/ | Spark UI de la ejecución `20261203T033521-4b7276` del pipeline (muestra, con reintento) durante `--pausa-ui`: 264 jobs completados, operaciones Delta (UPDATE de `pipeline_ejecuciones`) | Rendimiento ni que la ejecución sea correcta (eso lo acreditan la verificación y las tablas de ops) | F07 |
-| `f07-02-spark-ui-executors.png` | 2026-12-03 | http://localhost:4040/executors/ | Driver `jupyter` y 3 executors (172.19.0.3/.4/.5) de 1 núcleo, con tareas repartidas (2686, 2263 y 2141) | Que los executors estén en máquinas físicas distintas | F07 |
+| `f01-01-master-ui.png` | 2026-12-03 11:41 | http://localhost:8080 | Master de Spark 4.1.4 durante el pipeline con datos reales desde la copia limpia (F10): 3 workers vivos de 2 núcleos y 2 GB, 3 núcleos en uso por la aplicación | Que los workers sean máquinas físicas distintas (son contenedores en el mismo equipo) | F10 |
+| `f07-01-spark-ui-jobs.png` | 2026-12-03 11:41 | http://localhost:4040/jobs/ | Spark UI de la ejecución `20261203T103620-42c341` (datos reales, `--full-refresh`) durante `--pausa-ui`: jobs completados | Rendimiento ni que la ejecución sea correcta (eso lo acreditan la verificación, 37 OK, y las tablas de ops) | F10 |
+| `f07-02-spark-ui-executors.png` | 2026-12-03 11:41 | http://localhost:4040/executors/ | Driver `jupyter` y 3 executors de 1 núcleo (172.19.0.3/.4/.5) con 5882 tareas completadas, repartidas 2361 / 2056 / 1465 | Que los executors estén en máquinas físicas distintas | F10 |
+| `f07-03-spark-ui-sql.png` | 2026-12-03 11:41 | http://localhost:4040/SQL/ | Pestaña SQL / DataFrame de la misma ejecución: consultas y operaciones Delta del pipeline | Rendimiento | F10 |
 | `f11-01-jupyterlab-carga-incremental.png` | 2026-12-03 | http://localhost:8888/lab (notebook 05) | JupyterLab con el notebook `05_carga_incremental.ipynb` ejecutado: tabla antes/después y historial del MERGE (16 insertadas, 1 actualizada) | Que la segunda carga sea una descarga real (está preparada a partir de los ficheros reales) | F11 |
 | `f11-02-github-prs.png` | 2026-12-03 | GitHub, PR cerrados | 11 PR fusionados (uno por fase), con la comprobación del CI en verde | Calidad del código (solo que existió el flujo rama → PR → CI) | F11 |
 | `f11-03-github-actions.png` | 2026-12-03 | GitHub, Actions | Ejecuciones del workflow CI (ruff + pytest sin Spark) | Que los tests con Spark se ejecuten en el CI (no lo hacen: F10 pendiente) | F11 |
@@ -22,3 +23,5 @@ herramientas; los pies de captura están en español.
 
 Corrección (F12): la cabecera de este inventario decía «7 capturas» cuando había 6; con las 5 del dashboard son 11.
 Las capturas `f12-*` se sustituyeron tras el rediseño visual del dashboard (rama `feat/dashboard-diseno`). Se tomaron con una ventana de 1440 × 2600 px (Campeones, 1440 × 3200 px porque es más alta; móvil, 390 × 2200 px a escala 2×) y después se recortó solo el margen vacío inferior (con Pillow), sin modificar el contenido. Los hashes corresponden a la versión recortada.
+
+Actualización (2026-12-03, entrega): las capturas de Spark se repitieron durante la reproducción desde una copia limpia (F10); las de GitHub (`f11-02`, `f11-03`) y las del dashboard (`f12-*`) se volvieron a tomar con Playwright (dashboard a 1440 px de ancho, recortado solo el margen inferior vacío; móvil a 390 px y escala 2×). Las capturas del informe Power BI están pendientes.
