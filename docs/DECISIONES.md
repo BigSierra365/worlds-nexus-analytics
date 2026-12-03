@@ -149,3 +149,13 @@ Formato: contexto → decisión → consecuencias.
   30,8 → 30,9) y, en la carga 2a, `teams_2027` (copia de `teams_2025`). Con `--entrada`, un fichero
   de esa carpeta sustituye al de `raw/` con el mismo nombre.
 - Consecuencias: la demostración es reproducible y deja un manifiesto con SHA-256.
+
+## D-18 — Optimización: qué se aplica y qué no
+
+- Contexto: consulta representativa sobre ~700 filas (`sql/04_optimizacion.sql`), medida en F09.
+- Decisión: se mantiene AQE y el broadcast automático de las dimensiones (desactivarlos multiplicó
+  el tiempo por 1,83 y las tareas de 157 a 955); `spark.sql.shuffle.partitions = 6` se documenta como
+  ajuste para este volumen (0,82 del tiempo inicial en la observación); `OPTIMIZE ... ZORDER BY
+  (anio)` se demuestra pero no aporta con 1 fichero; `VACUUM` solo en `DRY RUN` con 168 h.
+- Consecuencias: el valor por defecto del pipeline no cambia (`spark.shuffle_partitions: null` en la
+  configuración) porque la mejora es pequeña y depende del volumen.
