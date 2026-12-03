@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Duracion media (min)"
+                  "Property": "Duración media (min)"
                 }
               },
-              "queryRef": "fact_equipo_anio.Duracion media (min)",
-              "nativeQueryRef": "Duracion media (min)",
+              "queryRef": "_Medidas.Duración media (min)",
+              "nativeQueryRef": "Duración media (min)",
               "displayName": "Duración media (min)"
             }
           ]

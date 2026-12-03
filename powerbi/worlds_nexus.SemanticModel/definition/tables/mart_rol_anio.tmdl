@@ -1,18 +1,6 @@
 table mart_rol_anio
 	lineageTag: 0a241dcf-0d45-580d-ab4a-1d688700d637
 
-	/// Parte de las partidas del rol que jugaron sus 3 campeones más usados.
-	measure 'Concentracion top 3' = AVERAGE ( mart_rol_anio[concentracion_top3] )
-		formatString: 0.0%
-		displayFolder: Roles
-		lineageTag: cf48425a-498e-5757-a426-66b0397f852b
-
-	/// KDA del rol ponderado por partidas.
-	measure 'KDA ponderado' = AVERAGE ( mart_rol_anio[kda_ponderado] )
-		formatString: #,0.00
-		displayFolder: Roles
-		lineageTag: f88e5a66-2248-57e9-a72a-2077dce1acde
-
 	column anio
 		dataType: int64
 		formatString: 0

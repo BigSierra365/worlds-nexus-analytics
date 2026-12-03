@@ -40,14 +40,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart_rol_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Concentracion top 3"
+                  "Property": "Concentración top 3 (%)"
                 }
               },
-              "queryRef": "mart_rol_anio.Concentracion top 3",
-              "nativeQueryRef": "Concentracion top 3",
+              "queryRef": "_Medidas.Concentración top 3 (%)",
+              "nativeQueryRef": "Concentración top 3 (%)",
               "displayName": "Concentración top 3"
             }
           ]

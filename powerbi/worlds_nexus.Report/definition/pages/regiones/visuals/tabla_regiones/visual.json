@@ -35,13 +35,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Equipos participantes"
                 }
               },
-              "queryRef": "fact_equipo_anio.Equipos participantes",
+              "queryRef": "_Medidas.Equipos participantes",
               "nativeQueryRef": "Equipos participantes",
               "displayName": "Equipos"
             },
@@ -50,14 +50,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Partidas"
+                  "Property": "Total partidas"
                 }
               },
-              "queryRef": "fact_equipo_anio.Partidas",
-              "nativeQueryRef": "Partidas",
+              "queryRef": "_Medidas.Total partidas",
+              "nativeQueryRef": "Total partidas",
               "displayName": "Partidas"
             },
             {
@@ -65,14 +65,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Winrate"
+                  "Property": "Winrate (%)"
                 }
               },
-              "queryRef": "fact_equipo_anio.Winrate",
-              "nativeQueryRef": "Winrate",
+              "queryRef": "_Medidas.Winrate (%)",
+              "nativeQueryRef": "Winrate (%)",
               "displayName": "Winrate"
             },
             {
@@ -80,14 +80,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Wilson inferior"
+                  "Property": "IC Wilson inf."
                 }
               },
-              "queryRef": "fact_equipo_anio.Wilson inferior",
-              "nativeQueryRef": "Wilson inferior",
+              "queryRef": "_Medidas.IC Wilson inf.",
+              "nativeQueryRef": "IC Wilson inf.",
               "displayName": "IC inf."
             },
             {
@@ -95,14 +95,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Wilson superior"
+                  "Property": "IC Wilson sup."
                 }
               },
-              "queryRef": "fact_equipo_anio.Wilson superior",
-              "nativeQueryRef": "Wilson superior",
+              "queryRef": "_Medidas.IC Wilson sup.",
+              "nativeQueryRef": "IC Wilson sup.",
               "displayName": "IC sup."
             }
           ]
@@ -115,10 +115,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "fact_equipo_anio"
+                    "Entity": "_Medidas"
                   }
                 },
-                "Property": "Wilson inferior"
+                "Property": "IC Wilson inf."
               }
             },
             "direction": "Descending"

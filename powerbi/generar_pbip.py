@@ -147,47 +147,47 @@ def wilson(n: str, p: str, signo: str) -> str:
 
 MEDIDAS = [
     (
-        "fact_equipo_anio",
-        "Partidas",
+        "_Medidas",
+        "Total partidas",
         "SUM ( fact_equipo_anio[partidas] )",
         "#,0",
         "Equipos",
         "Partidas jugadas por los equipos del filtro.",
     ),
     (
-        "fact_equipo_anio",
-        "Victorias",
+        "_Medidas",
+        "Total victorias",
         "SUM ( fact_equipo_anio[victorias] )",
         "#,0",
         "Equipos",
         "Victorias de los equipos del filtro.",
     ),
     (
-        "fact_equipo_anio",
-        "Winrate",
-        "DIVIDE ( [Victorias], [Partidas] )",
+        "_Medidas",
+        "Winrate (%)",
+        "DIVIDE ( [Total victorias], [Total partidas] )",
         "0.0%",
         "Equipos",
         "Victorias / partidas, recalculado con los filtros activos.",
     ),
     (
-        "fact_equipo_anio",
-        "Wilson inferior",
-        wilson("[Partidas]", "[Winrate]", "-"),
+        "_Medidas",
+        "IC Wilson inf.",
+        wilson("[Total partidas]", "[Winrate (%)]", "-"),
         "0.0%",
         "Equipos",
         "Límite inferior del intervalo de Wilson al 95 % (z = 1,96).",
     ),
     (
-        "fact_equipo_anio",
-        "Wilson superior",
-        wilson("[Partidas]", "[Winrate]", "+"),
+        "_Medidas",
+        "IC Wilson sup.",
+        wilson("[Total partidas]", "[Winrate (%)]", "+"),
         "0.0%",
         "Equipos",
         "Límite superior del intervalo de Wilson al 95 % (z = 1,96).",
     ),
     (
-        "fact_equipo_anio",
+        "_Medidas",
         "Equipos participantes",
         "DISTINCTCOUNT ( fact_equipo_anio[sk_equipo] )",
         "#,0",
@@ -195,71 +195,71 @@ MEDIDAS = [
         "Equipos distintos en el filtro.",
     ),
     (
-        "fact_equipo_anio",
+        "_Medidas",
         "Kills por partida",
-        "DIVIDE ( SUM ( fact_equipo_anio[kills] ), [Partidas] )",
+        "DIVIDE ( SUM ( fact_equipo_anio[kills] ), [Total partidas] )",
         "#,0.0",
         "Equipos",
         "Kills totales / partidas.",
     ),
     (
-        "fact_equipo_anio",
-        "Oro a los 15",
-        "DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[dif_oro_15] * fact_equipo_anio[partidas] ), [Partidas] )",
+        "_Medidas",
+        "Oro a los 15 (media)",
+        "DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[dif_oro_15] * fact_equipo_anio[partidas] ), [Total partidas] )",
         "+#,0;-#,0;0",
         "Equipos",
         "Diferencia media de oro al minuto 15, ponderada por partidas.",
     ),
     (
-        "fact_equipo_anio",
-        "Duracion media (min)",
-        "DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[duracion_media_min] * fact_equipo_anio[partidas] ), [Partidas] )",
+        "_Medidas",
+        "Duración media (min)",
+        "DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[duracion_media_min] * fact_equipo_anio[partidas] ), [Total partidas] )",
         "#,0.0",
         "Equipos",
         "Duración media de las partidas, ponderada por partidas.",
     ),
     (
-        "fact_campeon_anio",
-        "Partidas campeon",
+        "_Medidas",
+        "Partidas de campeón",
         "SUM ( fact_campeon_anio[partidas] )",
         "#,0",
         "Campeones",
         "Partidas en las que se eligió el campeón (suma de todos sus roles).",
     ),
     (
-        "fact_campeon_anio",
-        "Victorias estimadas campeon",
+        "_Medidas",
+        "Victorias estimadas de campeón",
         "SUM ( fact_campeon_anio[victorias_estimadas] )",
         "#,0",
         "Campeones",
         "Victorias estimadas a partir del porcentaje de victorias (LIM-01).",
     ),
     (
-        "fact_campeon_anio",
-        "Winrate campeon",
-        "DIVIDE ( [Victorias estimadas campeon], [Partidas campeon] )",
+        "_Medidas",
+        "Winrate campeón (%)",
+        "DIVIDE ( [Victorias estimadas de campeón], [Partidas de campeón] )",
         "0.0%",
         "Campeones",
         "Winrate aproximado del campeón.",
     ),
     (
-        "fact_campeon_anio",
-        "Wilson inferior campeon",
-        wilson("[Partidas campeon]", "[Winrate campeon]", "-"),
+        "_Medidas",
+        "IC Wilson inf. campeón",
+        wilson("[Partidas de campeón]", "[Winrate campeón (%)]", "-"),
         "0.0%",
         "Campeones",
         "Intervalo aproximado: las victorias son estimadas.",
     ),
     (
-        "fact_campeon_anio",
-        "Wilson superior campeon",
-        wilson("[Partidas campeon]", "[Winrate campeon]", "+"),
+        "_Medidas",
+        "IC Wilson sup. campeón",
+        wilson("[Partidas de campeón]", "[Winrate campeón (%)]", "+"),
         "0.0%",
         "Campeones",
         "Intervalo aproximado: las victorias son estimadas.",
     ),
     (
-        "fact_campeon_anio",
+        "_Medidas",
         "Campeones distintos",
         "DISTINCTCOUNT ( fact_campeon_anio[sk_campeon] )",
         "#,0",
@@ -268,23 +268,23 @@ MEDIDAS = [
     ),
     # La presencia se repite en cada rol (grano anio, campeon, rol): máximo, no suma.
     (
-        "fact_campeon_anio",
-        "Presencia campeon",
+        "_Medidas",
+        "Presencia (%)",
         "MAX ( fact_campeon_anio[pct_presencia] )",
         "0.0%",
         "Campeones",
         "Porcentaje de partidas en que el campeón fue elegido o baneado.",
     ),
     (
-        "fact_campeon_anio",
-        "Ban campeon",
+        "_Medidas",
+        "Ban rate (%)",
         "MAX ( fact_campeon_anio[pct_ban] )",
         "0.0%",
         "Campeones",
         "Porcentaje de partidas en que el campeón fue baneado.",
     ),
     (
-        "dim_anio",
+        "_Medidas",
         "Partidas Main Event",
         "SUM ( dim_anio[num_partidas] )",
         "#,0",
@@ -292,7 +292,7 @@ MEDIDAS = [
         "Partidas del Main Event (suma de dim_anio).",
     ),
     (
-        "dim_anio",
+        "_Medidas",
         "Ediciones",
         "DISTINCTCOUNT ( dim_anio[anio] )",
         "0",
@@ -300,23 +300,23 @@ MEDIDAS = [
         "Ediciones de Worlds.",
     ),
     (
-        "dim_anio",
-        "Campeones por edicion",
+        "_Medidas",
+        "Campeones por edición",
         "SUM ( dim_anio[num_campeones_distintos] )",
         "#,0",
         "Resumen",
         "Campeones distintos (elegidos o baneados) en cada edición.",
     ),
     (
-        "mart_rol_anio",
-        "Concentracion top 3",
+        "_Medidas",
+        "Concentración top 3 (%)",
         "AVERAGE ( mart_rol_anio[concentracion_top3] )",
         "0.0%",
         "Roles",
         "Parte de las partidas del rol que jugaron sus 3 campeones más usados.",
     ),
     (
-        "mart_rol_anio",
+        "_Medidas",
         "KDA ponderado",
         "AVERAGE ( mart_rol_anio[kda_ponderado] )",
         "#,0.00",
@@ -354,6 +354,32 @@ def nombre_tmdl(nombre: str) -> str:
     )
 
 
+# Todas las medidas viven en una tabla propia sin columnas de datos: así ninguna medida puede
+# coincidir con el nombre de una columna de su tabla (Power BI no distingue mayúsculas).
+TABLA_MEDIDAS = "_Medidas"
+
+
+def escribir_dax() -> None:
+    """medidas.dax para la construcción manual: mismas medidas, nombres y fórmulas que el modelo."""
+    out = [
+        "// Medidas DAX del informe Worlds Nexus. Lo genera powerbi/generar_pbip.py: no lo edites a mano.",
+        f"// Todas se crean en la tabla {TABLA_MEDIDAS} (Inicio > Especificar datos > tabla de una columna",
+        f"// llamada {TABLA_MEDIDAS}); así ninguna medida coincide con el nombre de una columna.",
+        "// Modelado > Nueva medida, una por bloque; aplica el formato indicado en Herramientas de medición.",
+        "// Los winrates se recalculan como victorias / partidas con los filtros activos. El intervalo de",
+        "// Wilson usa z = 1,96 (95 %), el mismo valor que calidad.wilson_z en config/pipeline.yaml.",
+        "// Presencia y ban se repiten en cada rol (grano anio, campeon, rol): se toma el máximo, no la suma.",
+    ]
+    carpeta = None
+    for _, nombre, dax, fmt, carp, desc in MEDIDAS:
+        if carp != carpeta:
+            out += ["", f"// ===== Tabla: {TABLA_MEDIDAS} · carpeta {carp} ====="]
+            carpeta = carp
+        out += ["", f"// {desc} Formato: {fmt}"]
+        out.append(f"{nombre} =\n{dax}" if "\n" in dax else f"{nombre} = {dax}")
+    escribir(RAIZ / "medidas.dax", "\n".join(out) + "\n")
+
+
 def tabla_tmdl(tabla: str, cols: list[tuple[str, str]]) -> str:
     quitar_hash = tabla.startswith("fact_")
     cols_modelo = [(c, t) for c, t in cols if c != "_hash_registro"]
@@ -379,7 +405,11 @@ def tabla_tmdl(tabla: str, cols: list[tuple[str, str]]) -> str:
         fmt = formato_columna(col, tipo)
         if fmt:
             out.append(f"\t\tformatString: {fmt}")
-        if col.startswith("sk_") or (tabla == "dim_rol" and col == "orden"):
+        if (
+            col.startswith("sk_")
+            or (tabla == "dim_rol" and col == "orden")
+            or tabla == TABLA_MEDIDAS
+        ):
             out.append("\t\tisHidden")
         out.append(f"\t\tlineageTag: {guid('c:' + tabla + '.' + col)}")
         out.append("\t\tsummarizeBy: none")
@@ -388,7 +418,12 @@ def tabla_tmdl(tabla: str, cols: list[tuple[str, str]]) -> str:
             out.append("\t\tsortByColumn: orden")
         out += ["", "\t\tannotation SummarizationSetBy = User", ""]
     out += [f"\tpartition {tabla} = m", "\t\tmode: import", "\t\tsource ="]
-    out += ["\t\t\t\t" + linea for linea in particion_m(tabla, cols, quitar_hash)]
+    if tabla == TABLA_MEDIDAS:
+        # Tabla vacía con una columna oculta: solo aloja las medidas.
+        fuente = ["#table(type table [auxiliar = Int64.Type], {})"]
+    else:
+        fuente = particion_m(tabla, cols, quitar_hash)
+    out += ["\t\t\t\t" + linea for linea in fuente]
     out += ["", "\tannotation PBI_ResultType = Table", ""]
     return "\n".join(out)
 
@@ -397,7 +432,7 @@ def generar_modelo(ruta_datos: str) -> None:
     base = RAIZ / f"{NOMBRE}.SemanticModel"
     if base.exists():
         shutil.rmtree(base)
-    tablas = leer_consultas()
+    tablas = {TABLA_MEDIDAS: [("auxiliar", "Int64.Type")], **leer_consultas()}
     orden = list(tablas)
     escribir(
         base / ".platform",
@@ -1103,7 +1138,7 @@ def pagina_resumen() -> Pagina:
         300,
         lineas(
             ANIO,
-            M["Campeones por edicion"],
+            M["Campeones por edición"],
             "Campeones distintos",
             None,
             "Campeones distintos por edición",
@@ -1121,16 +1156,16 @@ def pagina_resumen() -> Pagina:
             "clusteredBarChart",
             REGION,
             "Región",
-            M["Winrate"],
+            M["Winrate (%)"],
             "Winrate",
             "Winrate por región (2020–2026)",
             "Ordenado por el límite inferior de Wilson al 95 %",
             tooltips=[
-                (M["Partidas"], "Partidas"),
-                (M["Wilson inferior"], "IC 95 % inf."),
-                (M["Wilson superior"], "IC 95 % sup."),
+                (M["Total partidas"], "Partidas"),
+                (M["IC Wilson inf."], "IC 95 % inf."),
+                (M["IC Wilson sup."], "IC 95 % sup."),
             ],
-            orden=M["Wilson inferior"],
+            orden=M["IC Wilson inf."],
             eje_0_1=True,
         ),
     )
@@ -1190,9 +1225,9 @@ def pagina_equipos() -> Pagina:
     p.add("seg_region", 232, 88, 200, 56, segmentador(REGION, "Región", "region"))
     kpis = [
         ("Equipos participantes", "Equipos"),
-        ("Partidas", "Partidas"),
+        ("Total partidas", "Partidas"),
         ("Kills por partida", "Kills por partida"),
-        ("Duracion media (min)", "Duración media (min)"),
+        ("Duración media (min)", "Duración media (min)"),
     ]
     for i, (m, etiqueta) in enumerate(kpis):
         p.add(f"kpi_{i + 1}", 440 + i * 206, 88, 198, 56, tarjeta(M[m], etiqueta))
@@ -1206,19 +1241,19 @@ def pagina_equipos() -> Pagina:
             "clusteredBarChart",
             EQUIPO,
             "Equipo",
-            M["Winrate"],
+            M["Winrate (%)"],
             "Winrate",
             "Winrate por equipo",
             "Ordenado por el límite inferior del intervalo de Wilson al 95 % (16 primeros)",
             tooltips=[
-                (M["Partidas"], "Partidas"),
-                (M["Wilson inferior"], "IC 95 % inf."),
-                (M["Wilson superior"], "IC 95 % sup."),
+                (M["Total partidas"], "Partidas"),
+                (M["IC Wilson inf."], "IC 95 % inf."),
+                (M["IC Wilson sup."], "IC 95 % sup."),
             ],
-            orden=M["Wilson inferior"],
+            orden=M["IC Wilson inf."],
             eje_0_1=True,
         ),
-        filtros=[filtro_topn("topn_equipos", "dim_equipo", "equipo", M["Wilson inferior"], 16)],
+        filtros=[filtro_topn("topn_equipos", "dim_equipo", "equipo", M["IC Wilson inf."], 16)],
     )
     p.add(
         "oro_vs_winrate",
@@ -1232,10 +1267,12 @@ def pagina_equipos() -> Pagina:
                 "queryState": {
                     "Category": {"projections": [proy(EQUIPO, "Equipo", True)]},
                     "X": {
-                        "projections": [proy(M["Oro a los 15"], "Diferencia de oro al minuto 15")]
+                        "projections": [
+                            proy(M["Oro a los 15 (media)"], "Diferencia de oro al minuto 15")
+                        ]
                     },
-                    "Y": {"projections": [proy(M["Winrate"], "Winrate")]},
-                    "Size": {"projections": [proy(M["Partidas"], "Partidas")]},
+                    "Y": {"projections": [proy(M["Winrate (%)"], "Winrate")]},
+                    "Size": {"projections": [proy(M["Total partidas"], "Partidas")]},
                 }
             },
             "objects": {
@@ -1260,15 +1297,15 @@ def pagina_equipos() -> Pagina:
             [
                 (EQUIPO, "Equipo"),
                 (REGION, "Región"),
-                (M["Partidas"], "Partidas"),
-                (M["Victorias"], "Victorias"),
-                (M["Winrate"], "Winrate"),
-                (M["Wilson inferior"], "IC 95 % inf."),
-                (M["Wilson superior"], "IC 95 % sup."),
+                (M["Total partidas"], "Partidas"),
+                (M["Total victorias"], "Victorias"),
+                (M["Winrate (%)"], "Winrate"),
+                (M["IC Wilson inf."], "IC 95 % inf."),
+                (M["IC Wilson sup."], "IC 95 % sup."),
             ],
             "Detalle por equipo",
-            [(M["Wilson inferior"], "Descending")],
-            barras_en=M["Winrate"],
+            [(M["IC Wilson inf."], "Descending")],
+            barras_en=M["Winrate (%)"],
         ),
     )
     return p
@@ -1283,9 +1320,9 @@ def pagina_campeones() -> Pagina:
     p.add("seg_rol", 232, 88, 200, 56, segmentador(NOMBRE_ROL, "Rol", "rol"))
     kpis = [
         ("Campeones distintos", "Campeones distintos"),
-        ("Partidas campeon", "Selecciones"),
-        ("Presencia campeon", "Presencia máxima"),
-        ("Ban campeon", "Ban máximo"),
+        ("Partidas de campeón", "Selecciones"),
+        ("Presencia (%)", "Presencia máxima"),
+        ("Ban rate (%)", "Ban máximo"),
     ]
     for i, (m, etiqueta) in enumerate(kpis):
         p.add(f"kpi_{i + 1}", 440 + i * 206, 88, 198, 56, tarjeta(M[m], etiqueta))
@@ -1299,16 +1336,14 @@ def pagina_campeones() -> Pagina:
             "clusteredBarChart",
             CAMPEON,
             "Campeón",
-            M["Presencia campeon"],
+            M["Presencia (%)"],
             "Presencia",
             "Los 15 campeones con más presencia",
             "Elegido o baneado; incluye campeones solo baneados",
-            tooltips=[(M["Ban campeon"], "Ban"), (M["Partidas campeon"], "Selecciones")],
+            tooltips=[(M["Ban rate (%)"], "Ban"), (M["Partidas de campeón"], "Selecciones")],
             eje_0_1=True,
         ),
-        filtros=[
-            filtro_topn("topn_presencia", "dim_campeon", "campeon", M["Presencia campeon"], 15)
-        ],
+        filtros=[filtro_topn("topn_presencia", "dim_campeon", "campeon", M["Presencia (%)"], 15)],
     )
     p.add(
         "winrate_top15",
@@ -1320,20 +1355,22 @@ def pagina_campeones() -> Pagina:
             "clusteredBarChart",
             CAMPEON,
             "Campeón",
-            M["Winrate campeon"],
+            M["Winrate campeón (%)"],
             "Winrate (aprox.)",
             "Winrate de los 15 campeones más jugados",
             "Intervalo aproximado: las victorias de campeón se estiman del dato agregado",
             tooltips=[
-                (M["Partidas campeon"], "Selecciones"),
-                (M["Wilson inferior campeon"], "IC 95 % inf."),
-                (M["Wilson superior campeon"], "IC 95 % sup."),
+                (M["Partidas de campeón"], "Selecciones"),
+                (M["IC Wilson inf. campeón"], "IC 95 % inf."),
+                (M["IC Wilson sup. campeón"], "IC 95 % sup."),
             ],
-            orden=M["Wilson inferior campeon"],
+            orden=M["IC Wilson inf. campeón"],
             color_barra=CIAN,
             eje_0_1=True,
         ),
-        filtros=[filtro_topn("topn_jugados", "dim_campeon", "campeon", M["Partidas campeon"], 15)],
+        filtros=[
+            filtro_topn("topn_jugados", "dim_campeon", "campeon", M["Partidas de campeón"], 15)
+        ],
     )
     p.add(
         "tabla_campeones",
@@ -1344,15 +1381,15 @@ def pagina_campeones() -> Pagina:
         tabla(
             [
                 (CAMPEON, "Campeón"),
-                (M["Partidas campeon"], "Selecciones"),
-                (M["Presencia campeon"], "Presencia"),
-                (M["Winrate campeon"], "Winrate (aprox.)"),
-                (M["Wilson inferior campeon"], "IC 95 % inf."),
-                (M["Wilson superior campeon"], "IC 95 % sup."),
+                (M["Partidas de campeón"], "Selecciones"),
+                (M["Presencia (%)"], "Presencia"),
+                (M["Winrate campeón (%)"], "Winrate (aprox.)"),
+                (M["IC Wilson inf. campeón"], "IC 95 % inf."),
+                (M["IC Wilson sup. campeón"], "IC 95 % sup."),
             ],
             "Detalle por campeón",
-            [(M["Partidas campeon"], "Descending")],
-            barras_en=M["Presencia campeon"],
+            [(M["Partidas de campeón"], "Descending")],
+            barras_en=M["Presencia (%)"],
         ),
     )
     return p
@@ -1422,7 +1459,7 @@ def pagina_roles() -> Pagina:
         300,
         lineas(
             ANIO,
-            M["Concentracion top 3"],
+            M["Concentración top 3 (%)"],
             "Concentración top 3",
             NOMBRE_ROL,
             "Concentración del top 3 por rol",
@@ -1495,7 +1532,7 @@ def pagina_regiones() -> Pagina:
             ]
         ),
     )
-    winrate = M["Winrate"]
+    winrate = M["Winrate (%)"]
     p.add(
         "matriz_region_anio",
         24,
@@ -1582,11 +1619,11 @@ def pagina_regiones() -> Pagina:
             "Winrate por región en el año elegido",
             "Ordenado por el límite inferior de Wilson al 95 %",
             tooltips=[
-                (M["Partidas"], "Partidas"),
-                (M["Wilson inferior"], "IC 95 % inf."),
-                (M["Wilson superior"], "IC 95 % sup."),
+                (M["Total partidas"], "Partidas"),
+                (M["IC Wilson inf."], "IC 95 % inf."),
+                (M["IC Wilson sup."], "IC 95 % sup."),
             ],
-            orden=M["Wilson inferior"],
+            orden=M["IC Wilson inf."],
             eje_0_1=True,
         ),
     )
@@ -1600,13 +1637,13 @@ def pagina_regiones() -> Pagina:
             [
                 (REGION, "Región"),
                 (M["Equipos participantes"], "Equipos"),
-                (M["Partidas"], "Partidas"),
+                (M["Total partidas"], "Partidas"),
                 (winrate, "Winrate"),
-                (M["Wilson inferior"], "IC inf."),
-                (M["Wilson superior"], "IC sup."),
+                (M["IC Wilson inf."], "IC inf."),
+                (M["IC Wilson sup."], "IC sup."),
             ],
             "Detalle del año elegido",
-            [(M["Wilson inferior"], "Descending")],
+            [(M["IC Wilson inf."], "Descending")],
         ),
     )
     p.interacciones.append(
@@ -1830,6 +1867,7 @@ def main() -> None:
     if not ruta.endswith("\\"):
         ruta += "\\"
     generar_modelo(ruta)
+    escribir_dax()
     generar_informe()
     escribir(
         RAIZ / f"{NOMBRE}.pbip",

@@ -40,13 +40,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart_rol_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "KDA ponderado"
                 }
               },
-              "queryRef": "mart_rol_anio.KDA ponderado",
+              "queryRef": "_Medidas.KDA ponderado",
               "nativeQueryRef": "KDA ponderado",
               "displayName": "KDA ponderado"
             }

@@ -40,14 +40,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Winrate campeon"
+                  "Property": "Winrate campeón (%)"
                 }
               },
-              "queryRef": "fact_campeon_anio.Winrate campeon",
-              "nativeQueryRef": "Winrate campeon",
+              "queryRef": "_Medidas.Winrate campeón (%)",
+              "nativeQueryRef": "Winrate campeón (%)",
               "displayName": "Winrate (aprox.)"
             }
           ]
@@ -59,14 +59,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Partidas campeon"
+                  "Property": "Partidas de campeón"
                 }
               },
-              "queryRef": "fact_campeon_anio.Partidas campeon",
-              "nativeQueryRef": "Partidas campeon",
+              "queryRef": "_Medidas.Partidas de campeón",
+              "nativeQueryRef": "Partidas de campeón",
               "displayName": "Selecciones"
             },
             {
@@ -74,14 +74,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Wilson inferior campeon"
+                  "Property": "IC Wilson inf. campeón"
                 }
               },
-              "queryRef": "fact_campeon_anio.Wilson inferior campeon",
-              "nativeQueryRef": "Wilson inferior campeon",
+              "queryRef": "_Medidas.IC Wilson inf. campeón",
+              "nativeQueryRef": "IC Wilson inf. campeón",
               "displayName": "IC 95 % inf."
             },
             {
@@ -89,14 +89,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Wilson superior campeon"
+                  "Property": "IC Wilson sup. campeón"
                 }
               },
-              "queryRef": "fact_campeon_anio.Wilson superior campeon",
-              "nativeQueryRef": "Wilson superior campeon",
+              "queryRef": "_Medidas.IC Wilson sup. campeón",
+              "nativeQueryRef": "IC Wilson sup. campeón",
               "displayName": "IC 95 % sup."
             }
           ]
@@ -109,10 +109,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "fact_campeon_anio"
+                    "Entity": "_Medidas"
                   }
                 },
-                "Property": "Wilson inferior campeon"
+                "Property": "IC Wilson inf. campeón"
               }
             },
             "direction": "Descending"
@@ -279,7 +279,7 @@
                       },
                       {
                         "Name": "m",
-                        "Entity": "fact_campeon_anio",
+                        "Entity": "_Medidas",
                         "Type": 0
                       }
                     ],
@@ -306,7 +306,7 @@
                                 "Source": "m"
                               }
                             },
-                            "Property": "Partidas campeon"
+                            "Property": "Partidas de campeón"
                           }
                         }
                       }

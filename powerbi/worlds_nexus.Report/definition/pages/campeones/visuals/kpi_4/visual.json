@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Ban campeon"
+                  "Property": "Ban rate (%)"
                 }
               },
-              "queryRef": "fact_campeon_anio.Ban campeon",
-              "nativeQueryRef": "Ban campeon",
+              "queryRef": "_Medidas.Ban rate (%)",
+              "nativeQueryRef": "Ban rate (%)",
               "displayName": "Ban máximo"
             }
           ]

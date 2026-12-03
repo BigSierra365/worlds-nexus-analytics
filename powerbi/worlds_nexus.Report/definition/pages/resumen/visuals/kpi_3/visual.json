@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Equipos participantes"
                 }
               },
-              "queryRef": "fact_equipo_anio.Equipos participantes",
+              "queryRef": "_Medidas.Equipos participantes",
               "nativeQueryRef": "Equipos participantes",
               "displayName": "Equipos distintos"
             }

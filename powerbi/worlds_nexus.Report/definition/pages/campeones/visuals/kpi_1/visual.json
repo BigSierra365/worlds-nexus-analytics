@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Campeones distintos"
                 }
               },
-              "queryRef": "fact_campeon_anio.Campeones distintos",
+              "queryRef": "_Medidas.Campeones distintos",
               "nativeQueryRef": "Campeones distintos",
               "displayName": "Campeones distintos"
             }

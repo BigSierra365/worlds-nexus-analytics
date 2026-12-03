@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Partidas campeon"
+                  "Property": "Partidas de campeón"
                 }
               },
-              "queryRef": "fact_campeon_anio.Partidas campeon",
-              "nativeQueryRef": "Partidas campeon",
+              "queryRef": "_Medidas.Partidas de campeón",
+              "nativeQueryRef": "Partidas de campeón",
               "displayName": "Selecciones"
             }
           ]

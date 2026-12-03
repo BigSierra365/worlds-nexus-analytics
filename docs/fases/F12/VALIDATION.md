@@ -57,7 +57,7 @@ La verificación visual se hizo con Playwright (MCP) sobre http://localhost:8501
 
 ## Incidencias
 
-- **Presencia de campeón apilada por encima del 100 %** (defecto del dashboard, detectado en la revisión visual y corregido antes de confirmar el código). El grano de `mart_campeon_anio` es (anio, campeon, rol) y `pct_presencia` se repite en cada rol. Detalle en `docs/evidencias/F12/dashboard_playwright.md`, incidencia 1. La medida DAX `Presencia campeon` usa `MAX` por la misma razón.
+- **Presencia de campeón apilada por encima del 100 %** (defecto del dashboard, detectado en la revisión visual y corregido antes de confirmar el código). El grano de `mart_campeon_anio` es (anio, campeon, rol) y `pct_presencia` se repite en cada rol. Detalle en `docs/evidencias/F12/dashboard_playwright.md`, incidencia 1. La medida DAX `Presencia (%)` usa `MAX` por la misma razón.
 - **Rutas `/opt/...` reescritas por Git Bash.** El primer `docker exec` falló con `OCI runtime exec failed: exec failed: Cwd must be an absolute path`, porque Git Bash convierte las rutas POSIX. Se resolvió con `MSYS_NO_PATHCONV=1`. Con PowerShell no ocurre.
 - **Temporización de los clics en Playwright.** Alguna pestaña necesitó más de un clic para quedar seleccionada. No se asoció a ningún error de la app (ver evidencia).
 

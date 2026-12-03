@@ -60,14 +60,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Winrate"
+                  "Property": "Winrate (%)"
                 }
               },
-              "queryRef": "fact_equipo_anio.Winrate",
-              "nativeQueryRef": "Winrate",
+              "queryRef": "_Medidas.Winrate (%)",
+              "nativeQueryRef": "Winrate (%)",
               "displayName": "Winrate"
             }
           ]
@@ -87,10 +87,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "fact_equipo_anio"
+                              "Entity": "_Medidas"
                             }
                           },
-                          "Property": "Winrate"
+                          "Property": "Winrate (%)"
                         }
                       },
                       "FillRule": {
@@ -154,7 +154,7 @@
                 }
               }
             ],
-            "metadata": "fact_equipo_anio.Winrate"
+            "metadata": "_Medidas.Winrate (%)"
           }
         }
       ]

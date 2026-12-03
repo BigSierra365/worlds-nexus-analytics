@@ -8,8 +8,9 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["RutaDatos", "dim_anio", "dim_equipo", "dim_campeon", "dim_rol", "fact_equipo_anio", "fact_campeon_anio", "mart_equipo_anio", "mart_campeon_anio", "mart_rol_anio", "mart_region_anio"]
+annotation PBI_QueryOrder = ["RutaDatos", "_Medidas", "dim_anio", "dim_equipo", "dim_campeon", "dim_rol", "fact_equipo_anio", "fact_campeon_anio", "mart_equipo_anio", "mart_campeon_anio", "mart_rol_anio", "mart_region_anio"]
 
+ref table _Medidas
 ref table dim_anio
 ref table dim_equipo
 ref table dim_campeon

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_campeon_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Presencia campeon"
+                  "Property": "Presencia (%)"
                 }
               },
-              "queryRef": "fact_campeon_anio.Presencia campeon",
-              "nativeQueryRef": "Presencia campeon",
+              "queryRef": "_Medidas.Presencia (%)",
+              "nativeQueryRef": "Presencia (%)",
               "displayName": "Presencia máxima"
             }
           ]

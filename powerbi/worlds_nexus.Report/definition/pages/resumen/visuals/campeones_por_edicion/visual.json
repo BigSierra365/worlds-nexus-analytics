@@ -40,14 +40,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Campeones por edicion"
+                  "Property": "Campeones por edición"
                 }
               },
-              "queryRef": "dim_anio.Campeones por edicion",
-              "nativeQueryRef": "Campeones por edicion",
+              "queryRef": "_Medidas.Campeones por edición",
+              "nativeQueryRef": "Campeones por edición",
               "displayName": "Campeones distintos"
             }
           ]

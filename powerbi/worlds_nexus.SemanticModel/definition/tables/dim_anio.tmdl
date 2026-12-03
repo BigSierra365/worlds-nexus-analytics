@@ -1,24 +1,6 @@
 table dim_anio
 	lineageTag: f3d42fa2-670f-53e3-aef0-b3e1f7175851
 
-	/// Partidas del Main Event (suma de dim_anio).
-	measure 'Partidas Main Event' = SUM ( dim_anio[num_partidas] )
-		formatString: #,0
-		displayFolder: Resumen
-		lineageTag: e673483f-482f-5a3a-898c-c20b0e651124
-
-	/// Ediciones de Worlds.
-	measure Ediciones = DISTINCTCOUNT ( dim_anio[anio] )
-		formatString: 0
-		displayFolder: Resumen
-		lineageTag: 453c8871-6061-5da1-b7ae-6c69e511e091
-
-	/// Campeones distintos (elegidos o baneados) en cada edición.
-	measure 'Campeones por edicion' = SUM ( dim_anio[num_campeones_distintos] )
-		formatString: #,0
-		displayFolder: Resumen
-		lineageTag: 9585ae2e-3797-52a1-b667-ed78004139a3
-
 	column anio
 		dataType: int64
 		formatString: 0

@@ -40,14 +40,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Oro a los 15"
+                  "Property": "Oro a los 15 (media)"
                 }
               },
-              "queryRef": "fact_equipo_anio.Oro a los 15",
-              "nativeQueryRef": "Oro a los 15",
+              "queryRef": "_Medidas.Oro a los 15 (media)",
+              "nativeQueryRef": "Oro a los 15 (media)",
               "displayName": "Diferencia de oro al minuto 15"
             }
           ]
@@ -59,14 +59,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Winrate"
+                  "Property": "Winrate (%)"
                 }
               },
-              "queryRef": "fact_equipo_anio.Winrate",
-              "nativeQueryRef": "Winrate",
+              "queryRef": "_Medidas.Winrate (%)",
+              "nativeQueryRef": "Winrate (%)",
               "displayName": "Winrate"
             }
           ]
@@ -78,14 +78,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Partidas"
+                  "Property": "Total partidas"
                 }
               },
-              "queryRef": "fact_equipo_anio.Partidas",
-              "nativeQueryRef": "Partidas",
+              "queryRef": "_Medidas.Total partidas",
+              "nativeQueryRef": "Total partidas",
               "displayName": "Partidas"
             }
           ]

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_equipo_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Kills por partida"
                 }
               },
-              "queryRef": "fact_equipo_anio.Kills por partida",
+              "queryRef": "_Medidas.Kills por partida",
               "nativeQueryRef": "Kills por partida",
               "displayName": "Kills por partida"
             }

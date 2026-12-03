@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Ediciones"
                 }
               },
-              "queryRef": "dim_anio.Ediciones",
+              "queryRef": "_Medidas.Ediciones",
               "nativeQueryRef": "Ediciones",
               "displayName": "Ediciones"
             }

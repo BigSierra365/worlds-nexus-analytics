@@ -1,20 +1,26 @@
-// Medidas DAX del informe Worlds Nexus.
-// Crear en la tabla indicada: Modelado > Nueva medida, una por bloque.
-// Las medidas de winrate se recalculan a partir de SUM(victorias) / SUM(partidas), así respetan
-// cualquier filtro (región, año, equipo). El intervalo de Wilson usa z = 1,96 (95 %), el mismo
-// valor que calidad.wilson_z en config/pipeline.yaml.
+// Medidas DAX del informe Worlds Nexus. Lo genera powerbi/generar_pbip.py: no lo edites a mano.
+// Todas se crean en la tabla _Medidas (Inicio > Especificar datos > tabla de una columna
+// llamada _Medidas); así ninguna medida coincide con el nombre de una columna.
+// Modelado > Nueva medida, una por bloque; aplica el formato indicado en Herramientas de medición.
+// Los winrates se recalculan como victorias / partidas con los filtros activos. El intervalo de
+// Wilson usa z = 1,96 (95 %), el mismo valor que calidad.wilson_z en config/pipeline.yaml.
+// Presencia y ban se repiten en cada rol (grano anio, campeon, rol): se toma el máximo, no la suma.
 
-// ===== Tabla: fact_equipo_anio =====
+// ===== Tabla: _Medidas · carpeta Equipos =====
 
-Partidas = SUM ( fact_equipo_anio[partidas] )
+// Partidas jugadas por los equipos del filtro. Formato: #,0
+Total partidas = SUM ( fact_equipo_anio[partidas] )
 
-Victorias = SUM ( fact_equipo_anio[victorias] )
+// Victorias de los equipos del filtro. Formato: #,0
+Total victorias = SUM ( fact_equipo_anio[victorias] )
 
-Winrate = DIVIDE ( [Victorias], [Partidas] )
+// Victorias / partidas, recalculado con los filtros activos. Formato: 0.0%
+Winrate (%) = DIVIDE ( [Total victorias], [Total partidas] )
 
-Wilson inferior =
-VAR n = [Partidas]
-VAR p = [Winrate]
+// Límite inferior del intervalo de Wilson al 95 % (z = 1,96). Formato: 0.0%
+IC Wilson inf. =
+VAR n = [Total partidas]
+VAR p = [Winrate (%)]
 VAR z = 1.96
 RETURN
     IF (
@@ -23,9 +29,10 @@ RETURN
             / ( 1 + z * z / n )
     )
 
-Wilson superior =
-VAR n = [Partidas]
-VAR p = [Winrate]
+// Límite superior del intervalo de Wilson al 95 % (z = 1,96). Formato: 0.0%
+IC Wilson sup. =
+VAR n = [Total partidas]
+VAR p = [Winrate (%)]
 VAR z = 1.96
 RETURN
     IF (
@@ -34,44 +41,33 @@ RETURN
             / ( 1 + z * z / n )
     )
 
+// Equipos distintos en el filtro. Formato: #,0
 Equipos participantes = DISTINCTCOUNT ( fact_equipo_anio[sk_equipo] )
 
-Kills por partida = DIVIDE ( SUM ( fact_equipo_anio[kills] ), [Partidas] )
+// Kills totales / partidas. Formato: #,0.0
+Kills por partida = DIVIDE ( SUM ( fact_equipo_anio[kills] ), [Total partidas] )
 
-// ===== Tabla: fact_campeon_anio =====
+// Diferencia media de oro al minuto 15, ponderada por partidas. Formato: +#,0;-#,0;0
+Oro a los 15 (media) = DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[dif_oro_15] * fact_equipo_anio[partidas] ), [Total partidas] )
 
-Partidas campeon = SUM ( fact_campeon_anio[partidas] )
+// Duración media de las partidas, ponderada por partidas. Formato: #,0.0
+Duración media (min) = DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[duracion_media_min] * fact_equipo_anio[partidas] ), [Total partidas] )
 
-Victorias estimadas campeon = SUM ( fact_campeon_anio[victorias_estimadas] )
+// ===== Tabla: _Medidas · carpeta Campeones =====
 
-Winrate campeon = DIVIDE ( [Victorias estimadas campeon], [Partidas campeon] )
+// Partidas en las que se eligió el campeón (suma de todos sus roles). Formato: #,0
+Partidas de campeón = SUM ( fact_campeon_anio[partidas] )
 
-Campeones distintos = DISTINCTCOUNT ( fact_campeon_anio[sk_campeon] )
+// Victorias estimadas a partir del porcentaje de victorias (LIM-01). Formato: #,0
+Victorias estimadas de campeón = SUM ( fact_campeon_anio[victorias_estimadas] )
 
-// La presencia es un dato del campeón que se repite en cada rol (grano anio, campeon, rol):
-// se toma el máximo, no la suma (ver docs/evidencias/F12/dashboard_playwright.md, incidencia 1).
-Presencia campeon = MAX ( fact_campeon_anio[pct_presencia] )
+// Winrate aproximado del campeón. Formato: 0.0%
+Winrate campeón (%) = DIVIDE ( [Victorias estimadas de campeón], [Partidas de campeón] )
 
-// ===== Tabla: dim_anio =====
-
-Partidas Main Event = SUM ( dim_anio[num_partidas] )
-
-Ediciones = DISTINCTCOUNT ( dim_anio[anio] )
-
-// ===== Medidas añadidas en el proyecto generado (powerbi/generar_pbip.py) =====
-// El modelo de worlds_nexus.SemanticModel ya las incluye; aquí se copian para la construcción manual.
-
-// Tabla fact_equipo_anio
-Oro a los 15 =
-DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[dif_oro_15] * fact_equipo_anio[partidas] ), [Partidas] )
-
-Duracion media (min) =
-DIVIDE ( SUMX ( fact_equipo_anio, fact_equipo_anio[duracion_media_min] * fact_equipo_anio[partidas] ), [Partidas] )
-
-// Tabla fact_campeon_anio (intervalo aproximado: las victorias de campeón son estimadas)
-Wilson inferior campeon =
-VAR n = [Partidas campeon]
-VAR p = [Winrate campeon]
+// Intervalo aproximado: las victorias son estimadas. Formato: 0.0%
+IC Wilson inf. campeón =
+VAR n = [Partidas de campeón]
+VAR p = [Winrate campeón (%)]
 VAR z = 1.96
 RETURN
     IF (
@@ -80,9 +76,10 @@ RETURN
             / ( 1 + z * z / n )
     )
 
-Wilson superior campeon =
-VAR n = [Partidas campeon]
-VAR p = [Winrate campeon]
+// Intervalo aproximado: las victorias son estimadas. Formato: 0.0%
+IC Wilson sup. campeón =
+VAR n = [Partidas de campeón]
+VAR p = [Winrate campeón (%)]
 VAR z = 1.96
 RETURN
     IF (
@@ -91,12 +88,30 @@ RETURN
             / ( 1 + z * z / n )
     )
 
-Ban campeon = MAX ( fact_campeon_anio[pct_ban] )
+// Incluye los campeones que solo fueron baneados (rol «ninguna»). Formato: #,0
+Campeones distintos = DISTINCTCOUNT ( fact_campeon_anio[sk_campeon] )
 
-// Tabla dim_anio
-Campeones por edicion = SUM ( dim_anio[num_campeones_distintos] )
+// Porcentaje de partidas en que el campeón fue elegido o baneado. Formato: 0.0%
+Presencia (%) = MAX ( fact_campeon_anio[pct_presencia] )
 
-// Tabla mart_rol_anio
-Concentracion top 3 = AVERAGE ( mart_rol_anio[concentracion_top3] )
+// Porcentaje de partidas en que el campeón fue baneado. Formato: 0.0%
+Ban rate (%) = MAX ( fact_campeon_anio[pct_ban] )
 
+// ===== Tabla: _Medidas · carpeta Resumen =====
+
+// Partidas del Main Event (suma de dim_anio). Formato: #,0
+Partidas Main Event = SUM ( dim_anio[num_partidas] )
+
+// Ediciones de Worlds. Formato: 0
+Ediciones = DISTINCTCOUNT ( dim_anio[anio] )
+
+// Campeones distintos (elegidos o baneados) en cada edición. Formato: #,0
+Campeones por edición = SUM ( dim_anio[num_campeones_distintos] )
+
+// ===== Tabla: _Medidas · carpeta Roles =====
+
+// Parte de las partidas del rol que jugaron sus 3 campeones más usados. Formato: 0.0%
+Concentración top 3 (%) = AVERAGE ( mart_rol_anio[concentracion_top3] )
+
+// KDA del rol ponderado por partidas. Formato: #,0.00
 KDA ponderado = AVERAGE ( mart_rol_anio[kda_ponderado] )

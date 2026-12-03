@@ -40,13 +40,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_anio"
+                      "Entity": "_Medidas"
                     }
                   },
                   "Property": "Partidas Main Event"
                 }
               },
-              "queryRef": "dim_anio.Partidas Main Event",
+              "queryRef": "_Medidas.Partidas Main Event",
               "nativeQueryRef": "Partidas Main Event",
               "displayName": "Partidas"
             }
