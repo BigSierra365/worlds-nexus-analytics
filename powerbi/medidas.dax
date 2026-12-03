@@ -1,0 +1,59 @@
+// Medidas DAX del informe Worlds Nexus.
+// Crear en la tabla indicada: Modelado > Nueva medida, una por bloque.
+// Las medidas de winrate se recalculan a partir de SUM(victorias) / SUM(partidas), así respetan
+// cualquier filtro (región, año, equipo). El intervalo de Wilson usa z = 1,96 (95 %), el mismo
+// valor que calidad.wilson_z en config/pipeline.yaml.
+
+// ===== Tabla: fact_equipo_anio =====
+
+Partidas = SUM ( fact_equipo_anio[partidas] )
+
+Victorias = SUM ( fact_equipo_anio[victorias] )
+
+Winrate = DIVIDE ( [Victorias], [Partidas] )
+
+Wilson inferior =
+VAR n = [Partidas]
+VAR p = [Winrate]
+VAR z = 1.96
+RETURN
+    IF (
+        n > 0,
+        ( p + z * z / ( 2 * n ) - z * SQRT ( p * ( 1 - p ) / n + z * z / ( 4 * n * n ) ) )
+            / ( 1 + z * z / n )
+    )
+
+Wilson superior =
+VAR n = [Partidas]
+VAR p = [Winrate]
+VAR z = 1.96
+RETURN
+    IF (
+        n > 0,
+        ( p + z * z / ( 2 * n ) + z * SQRT ( p * ( 1 - p ) / n + z * z / ( 4 * n * n ) ) )
+            / ( 1 + z * z / n )
+    )
+
+Equipos participantes = DISTINCTCOUNT ( fact_equipo_anio[sk_equipo] )
+
+Kills por partida = DIVIDE ( SUM ( fact_equipo_anio[kills] ), [Partidas] )
+
+// ===== Tabla: fact_campeon_anio =====
+
+Partidas campeon = SUM ( fact_campeon_anio[partidas] )
+
+Victorias estimadas campeon = SUM ( fact_campeon_anio[victorias_estimadas] )
+
+Winrate campeon = DIVIDE ( [Victorias estimadas campeon], [Partidas campeon] )
+
+Campeones distintos = DISTINCTCOUNT ( fact_campeon_anio[sk_campeon] )
+
+// La presencia es un dato del campeón que se repite en cada rol (grano anio, campeon, rol):
+// se toma el máximo, no la suma (ver docs/evidencias/F12/dashboard_playwright.md, incidencia 1).
+Presencia campeon = MAX ( fact_campeon_anio[pct_presencia] )
+
+// ===== Tabla: dim_anio =====
+
+Partidas Main Event = SUM ( dim_anio[num_partidas] )
+
+Ediciones = DISTINCTCOUNT ( dim_anio[anio] )

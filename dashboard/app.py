@@ -265,6 +265,10 @@ with t_rol:
         fig.update_traces(line=dict(width=2), marker=dict(size=8))
         fig.update_layout(xaxis=dict(type="category"), yaxis=dict(tickformat=fmt), **PLANTILLA)
         col.plotly_chart(fig, width="stretch")
+    tabla(
+        mr[["anio", "nombre_rol", "concentracion_top3", "kda_ponderado", "partidas_rol"]],
+        "tabla_roles_series",
+    )
     anio_rol = st.selectbox("Año", anios, index=len(anios) - 1, key="anio_rol")
     sel = mr[mr["anio"] == anio_rol][
         [
