@@ -159,3 +159,17 @@ Formato: contexto → decisión → consecuencias.
   (anio)` se demuestra pero no aporta con 1 fichero; `VACUUM` solo en `DRY RUN` con 168 h.
 - Consecuencias: el valor por defecto del pipeline no cambia (`spark.shuffle_partitions: null` en la
   configuración) porque la mejora es pequeña y depende del volumen.
+
+## D-19 — Dashboard y Power BI sobre una exportación CSV de Gold
+
+- Contexto: el autor pide un dashboard obligatorio (Streamlit con Plotly) y un paquete Power BI
+  después de la congelación del código; el metastore Derby solo admite una sesión Spark, `streamlit`
+  no está en la imagen y Power BI Desktop no lee Delta de un metastore Hive dentro de Docker.
+- Decisión: `scripts/exportar_gold.py` exporta las 10 tablas de `wn_gold` a CSV en una sola sesión
+  Spark (cerrada con `spark.stop()`), con un manifiesto de filas y SHA-256. El dashboard se ejecuta en
+  el host sin Spark y Power BI usa los mismos CSV. No se tocan los pipelines, los notebooks ni la
+  imagen Docker.
+- Consecuencias: el consumo es una instantánea y hay que repetir la exportación tras cada carga. El
+  winrate de Power BI se recalcula con DAX (Wilson con z = 1,96, igual que el pipeline) para respetar
+  los filtros. En Databricks, el equivalente sería un dashboard de Databricks SQL o Power BI
+  conectado al SQL warehouse.

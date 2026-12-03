@@ -15,7 +15,8 @@ Práctica 17 (DP-750).
   `raw/`, publicados sin modificar con atribución y SHA-256 (`DATA_NOTICE.md`).
 - **Resultado:** modelo medallion (bronze → silver → gold) con 8 reglas de calidad, cuarentena,
   modelo dimensional y 4 marts, carga incremental con MERGE, orquestación con reintentos y
-  registro, gobierno con vistas por rol y optimización medida.
+  registro, gobierno con vistas por rol y optimización medida. Los marts se consumen en un
+  dashboard Streamlit + Plotly de 5 pestañas y en un paquete preparado para Power BI.
 
 ### Correspondencia con las áreas de DP-750
 
@@ -35,6 +36,7 @@ flowchart LR
   S -->|construir_gold| G["wn_gold<br/>dim_* · fact_*"]
   G -->|publicar_marts · Wilson| M["wn_gold<br/>mart_* · vw_*"]
   M -->|verificar| O["wn_ops<br/>ejecuciones, tareas, linaje"]
+  M -->|exportar_gold.py · CSV| D["dashboard/ (Streamlit + Plotly)<br/>powerbi/ (Power Query + DAX)"]
 ```
 
 Diagrama completo: [`docs/arquitectura.png`](docs/arquitectura.png) (fuente
@@ -53,6 +55,7 @@ como bases de datos Hive con prefijo `wn_` (sin Unity Catalog, ver LIM-03 y LIM-
 | Configuración | YAML (`config/pipeline.yaml`) y CSV de mapeo |
 | Pruebas y calidad de código | pytest, ruff, GitHub Actions |
 | Figuras | matplotlib (solo sobre datos de gold ya agregados) |
+| Visualización | Streamlit 1.68 + Plotly 7.2 (dashboard); Power BI Desktop (paquete en `powerbi/`) |
 | Desarrollo | Git/GitHub (rama y PR por fase), Claude Code + Spec Kit |
 
 ## Instalación y configuración
@@ -73,6 +76,7 @@ docker exec nexus-jupyter python3 /opt/proyecto/docker/smoke_test_delta.py   # S
 | Spark master | http://localhost:8080 | workers y aplicaciones (debe haber 0 en marcha antes de lanzar otra) |
 | Spark UI de la aplicación | http://localhost:4040 | jobs, etapas y executors de la aplicación activa |
 | JupyterLab | http://localhost:8888 | notebooks del proyecto (token en `docker/.env`) |
+| Dashboard Streamlit | http://localhost:8501 | panel de 5 pestañas sobre los marts (se lanza en el host, sin Spark) |
 
 Configuración manual: rutas, años, prefijos del catálogo y umbrales en `config/pipeline.yaml`;
 mapeo equipo → región en `config/equipos_region.csv`. **Una sola sesión Spark a la vez** (el
@@ -136,6 +140,26 @@ diferencias significativas entre regiones: los intervalos se solapan en varios a
 *Spark UI durante una ejecución del pipeline: 3 executors de 1 núcleo con tareas repartidas. No
 acredita que los executors estén en máquinas físicas distintas (son contenedores).*
 
+### Dashboard y Power BI
+
+```bash
+# 1) Exportar Gold a CSV (una sola sesión Spark, que se cierra al terminar)
+docker exec -w /opt/proyecto -e PYTHONPATH=/opt/proyecto/src nexus-jupyter   python3 scripts/exportar_gold.py --dataset real
+# 2) Lanzar el dashboard en el host (sin Spark) y abrir http://localhost:8501
+uv run --no-project --python 3.12 --with-requirements dashboard/requirements.txt   streamlit run dashboard/app.py --server.port 8501
+```
+
+Pestañas: Resumen, Equipos, Campeones, Roles y Regiones, con el winrate siempre acompañado de su
+intervalo de Wilson y una vista en tabla en cada pestaña ([`dashboard/README.md`](dashboard/README.md)).
+Para Power BI, [`powerbi/README.md`](powerbi/README.md) explica cómo construir el informe con los
+CSV, las consultas Power Query, las medidas DAX y el tema incluidos.
+
+![Dashboard: winrate por región y año](docs/assets/screenshots/f12-05-dashboard-regiones.png)
+
+*Pestaña Regiones del dashboard: mapa de calor del winrate por región y año y winrate de 2026 con
+Wilson. Lee la exportación CSV de Gold del 2026-12-03 a las 08:08, no Delta en vivo; solo se
+verificaron los filtros por defecto.*
+
 ## Conclusiones
 
 - El pipeline carga los 14 ficheros sin perder ni duplicar filas: la conciliación CSV ↔ bronze ↔
@@ -156,7 +180,9 @@ filas sucias de prueba en cuarentena), 7 años con partidas cuadradas entre equi
 (76–83 por año), 4 marts (112, 708, 35 y 43 filas). Segunda carga: +16 equipos y +108 campeones de
 2026, 1 fila actualizada por un fichero corregido, duplicado rechazado con código de salida 2.
 Orquestación: ejecuciones con salida 0, 1 y 2 registradas, y un reintento que se recupera. 39 tests
-automáticos en verde. Detalle y límites en [`docs/INDICE_EVIDENCIAS.md`](docs/INDICE_EVIDENCIAS.md) y
+automáticos en verde. Dashboard: 10 tablas Gold exportadas con las mismas filas que en Spark, y
+las 5 pestañas verificadas con Playwright sin errores ([`docs/fases/F12/VALIDATION.md`](docs/fases/F12/VALIDATION.md)).
+Detalle y límites en [`docs/INDICE_EVIDENCIAS.md`](docs/INDICE_EVIDENCIAS.md) y
 en cada `docs/fases/FNN/VALIDATION.md`.
 
 ## Documentación
@@ -174,6 +200,7 @@ en cada `docs/fases/FNN/VALIDATION.md`.
   capturas: [`docs/assets/screenshots/INVENTARIO.md`](docs/assets/screenshots/INVENTARIO.md)
 - [`docs/RESUMEN_ESPECIFICACION.md`](docs/RESUMEN_ESPECIFICACION.md) y
   [`docs/RESUMEN_EJECUCION.md`](docs/RESUMEN_EJECUCION.md)
+- [`dashboard/README.md`](dashboard/README.md) y [`powerbi/README.md`](powerbi/README.md): consumo de los marts
 - [`DATA_NOTICE.md`](DATA_NOTICE.md): fuente, atribución y SHA-256 de los datos
 
 ## Desarrollo agéntico
