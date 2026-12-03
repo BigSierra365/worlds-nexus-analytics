@@ -30,13 +30,13 @@ Estados permitidos: `Acreditado` · `Parcialmente acreditado` · `No demostrado`
 | A | Catálogos, esquemas y tablas; convenciones; ≥1 tabla y vista; managed vs external | `wn_bronze/silver/gold/ops`; bronze externa, resto managed; `vw_*` | F02 | Acreditado | sql/01_catalogo_y_tablas.sql; docs/evidencias/F02/; docs/ARQUITECTURA.md | Hive ≠ Unity Catalog |
 | A | Mostrar qué se creó, cómo se accede y por qué | `SHOW DATABASES/TABLES`, `DESCRIBE EXTENDED` guardados | F02 | Acreditado | docs/evidencias/F02/show_catalogo.md; describe_extended_*.md; docs/ARQUITECTURA.md |  |
 | B | ≥2 medidas de seguridad/gobierno con demostración verificable | (1) vistas restringidas por rol (columnas/filas); (2) `COMMENT` en tablas y columnas; (3) `TBLPROPERTIES` owner/etiquetas/clasificación; (4) tabla de linaje; (5) intento real de `GRANT` con error capturado | F08 | Pendiente | | LIM-03 (una sola identidad) |
-| C | Fuente identificable; carga con notebooks PySpark/SQL | 14 CSV; `notebooks/01_ingesta_bronze.ipynb` | F03 | Pendiente | | |
+| C | Fuente identificable; carga con notebooks PySpark/SQL | 14 CSV; `notebooks/01_ingesta_bronze.ipynb` | F03 | Acreditado | notebooks/01_ingesta_bronze.ipynb; docs/evidencias/F03/ingesta_bronze.md |  |
 | C | Tipos, nulos y duplicados | Esquema explícito, parseo de %, vacíos → null, R1 | F04 | Pendiente | | |
 | C | ≥2 transformaciones significativas | Normalización %, derivación de año/región, joins con dims, agregaciones por rol/región, Wilson | F04–F05 | Pendiente | | |
-| C | Escritura Delta | Todas las capas | F03–F05 | Pendiente | | |
+| C | Escritura Delta | Todas las capas | F03–F05 | Parcialmente acreditado | docs/evidencias/F03/ingesta_bronze.md (bronze Delta) | Silver/gold en F04–F05 |
 | C | Consultas origen vs resultado | Recuentos y sumas CSV ↔ bronze ↔ silver ↔ gold | F05 | Pendiente | | |
 | C | Explicar 5 puntos (procedencia, errores, transformaciones, estructura final, comprobación) | `docs/fases/F04/TECNICA.md` + README | F04 | Pendiente | | |
-| D | Delta + MERGE + segunda carga + deduplicación + claves | Carga 1: 2020–2025; Carga 2: 2026 + fichero corregido + fichero duplicado | F06 | Pendiente | | |
+| D | Delta + MERGE + segunda carga + deduplicación + claves | Carga 1: 2020–2025; Carga 2: 2026 + fichero corregido + fichero duplicado | F06 | Parcialmente acreditado | docs/evidencias/F03/ingesta_bronze.md (idempotencia bronze) | MERGE y segunda carga en F04–F06 |
 | D | Modelado dimensional; Medallion; historial | dims/facts/marts; `DESCRIBE HISTORY`; `VERSION AS OF` | F05–F06 | Pendiente | | |
 | D | Demostrar segunda carga y cómo evita duplicados/pérdidas | Tabla antes/después con métricas MERGE (inserted/updated) | F06 | Pendiente | | |
 | E | ≥2 reglas documentadas y qué ocurre al incumplirlas | R1–R8; fichero sucio de prueba → cuarentena / parada | F04, F06 | Pendiente | | |

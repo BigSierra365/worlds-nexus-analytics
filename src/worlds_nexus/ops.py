@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 import re
+import uuid
+from datetime import datetime
 from pathlib import Path
 
 from worlds_nexus import io as wio
 
 RUTA_SQL_CATALOGO = wio.RAIZ_REPO / "sql" / "01_catalogo_y_tablas.sql"
+
+
+def nuevo_id_ejecucion() -> str:
+    """Identificador de ejecución: AAAAMMDDTHHMMSS-xxxxxx."""
+    return f"{datetime.now():%Y%m%dT%H%M%S}-{uuid.uuid4().hex[:6]}"
 
 
 def prefijo(cfg: dict, dataset: str) -> str:
