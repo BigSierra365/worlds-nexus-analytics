@@ -188,3 +188,39 @@ def test_silver_merge_idempotente_y_correccion(spark, tmp_path):
     r2 = silver.construir_silver(spark, cfg, "sample", "e2", [2020])
     assert r2["equipo_anio"] == {"operacion": "merge", "insertadas": 0, "actualizadas": 0}
     assert spark.table("wn_test_s_silver.equipo_anio").count() == 8
+
+
+# --- gold: Wilson -------------------------------------------------------------------------------
+
+def test_wilson_referencia_valores_conocidos():
+    from worlds_nexus.gold import wilson_referencia
+
+    assert wilson_referencia(0, 0) is None
+    inf, sup = wilson_referencia(1, 1)
+    assert round(inf, 4) == 0.2065 and sup == pytest.approx(1.0)
+    inf, sup = wilson_referencia(10, 20)
+    assert round(inf, 4) == 0.2993 and round(sup, 4) == 0.7007
+    inf, sup = wilson_referencia(0, 5)
+    assert inf == pytest.approx(0.0, abs=1e-12) and round(sup, 4) == 0.4345
+    # siempre dentro de [0, 1] y más estrecho con más partidas
+    a = wilson_referencia(6, 10)
+    b = wilson_referencia(60, 100)
+    assert 0 <= a[0] < b[0] < b[1] < a[1] <= 1
+
+
+@pytest.mark.spark
+def test_wilson_columna_igual_a_referencia(spark):
+    from pyspark.sql import functions as F
+
+    from worlds_nexus.gold import wilson, wilson_referencia
+
+    casos = [(1, 1), (10, 20), (0, 5), (13, 20), (0, 0)]
+    df = spark.createDataFrame(casos, "v int, n int")
+    filas = df.select("v", "n", *wilson(F.col("v"), F.col("n"), 1.96)).collect()
+    for r in filas:
+        ref = wilson_referencia(r.v, r.n)
+        if ref is None:
+            assert r.wilson_inf is None and r.wilson_sup is None
+        else:
+            assert abs(r.wilson_inf - round(ref[0], 4)) < 1e-9
+            assert abs(r.wilson_sup - round(ref[1], 4)) < 1e-9

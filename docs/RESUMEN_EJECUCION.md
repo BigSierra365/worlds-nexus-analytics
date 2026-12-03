@@ -9,3 +9,4 @@ Estado: Parcialmente acreditado — registro de la ejecución del prompt 2 (una 
 | F02 Catálogo | Acreditado | #4 | A.2, A.3 | Hive ≠ Unity Catalog |
 | F03 Bronze 2020–2025 | Acreditado | #5 | C.1; C.4, D.1 (parciales) | Bronze no acredita calidad |
 | F04 Silver + calidad | Acreditado | #6 | C.2, C.6, E.1, E.2; C.3, H.3 (parciales) | Reglas probadas con casos construidos |
+| F05 Gold + marts | Acreditado | #7 | #1, C.3, C.4, C.5; D.2 (parcial) | Victorias de campeones estimadas |
